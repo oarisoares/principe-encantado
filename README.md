@@ -4,6 +4,16 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.8.1 — Livro de missões, coleção real e interface de aventura
+
+- 78 objetivos nas nove torres. Metas de conclusão, moedas acumuladas, todas as moedas físicas do cenário em uma única tentativa, três fragmentos em uma tentativa, seis fragmentos acumulados, três tentativas e derrotas por categoria de inimigo (guardas, magos, arqueiros e chefões, conforme a presença real na torre). A quantidade de moedas físicas exclui bônus de combate. Cada torre tem um selo colecionável por cumprir todas as metas.
+- 14 medalhas de campanha, entre tesouros, combate, persistência e maestria; quatro capas cosméticas exclusivas liberadas automaticamente: Tesouro ancestral (100 moedas coletadas), Sentinela de aço (20 guardas comuns), Conquistador real (3 selos) e Lenda dos reinos (9 selos). Não podem ser adquiridas com moeda/gema antes da conquista.
+- Contadores de campanha são atualizados ao iniciar partida, coletar itens, derrotar inimigos ou vencer a torre. O progresso acumulado permanece mesmo em derrota ou saída; o saldo das moedas da tentativa continua sujeito à conclusão. Usar coração extra não inicia outra tentativa. Oficina e minigames não alimentam estes contadores de torre. Conquistas aparecem em avisos de jogo e resumos pós-partida.
+- Menu inicial com arte de reino, avatar equipado, título de fantasia, carteira de moedas/gemas/corações, botão principal de aventura e seis atalhos ilustrados; preferências e instalação em área própria. Mapa com trilha sinuosa e nós de torres, status, selos e contagem de missões; ao selecionar uma torre abre sua ficha de desafios antes da escolha de personagem e filme. A seleção anterior de personagem foi preservada.
+- Salão de conquistas com medalhas, metas, progresso e recompensas. Guarda-roupa com abas Heróis, Loja e Conquistas. Identidade visual aplicada a recompensas diárias, minigames, cinema, resultados e páginas de opções; reutiliza arte da campanha e ícones vetoriais próprios.
+- Save local v11, incluindo progresso por torre no backup. A migração aproveita as conclusões e os melhores resultados de fragmentos conhecidos; totais históricos de moedas, inimigos e tentativas que não estavam registrados passam a ser contabilizados agora. Não inventa progresso passado. Não inclui personagens jogáveis novos nesta versão.
+- Validação: 12 testes unitários de missões, 21 verificações de integração simulada e conferência dos totais reais de moedas/inimigos das nove torres; testes de restauração e limites dos contadores, sintaxe dos scripts e bloqueio das skins especiais. Ainda requer inspeção visual real em iOS, Android e PC e partidas completas para ajustar dificuldade, layout e recompensa.
+
 ## V0.8.0 — Habilidades, check-in, minigames e loja de gemas
 
 - Sapo: impulso de salto 735 (antes 830), velocidade 245 e redução de 10% na força de impacto. Coelho: mantém impulso 910 e velocidade 262. Raposa: impulso 775 (antes 875), velocidade 335 e aceleração/frenagem 25% maior. Descrições das habilidades ficam visíveis no guarda-roupa.
