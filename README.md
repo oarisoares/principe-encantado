@@ -4,6 +4,15 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.7.2 — Continuidade, narração e cenografia
+
+- Cada torre abre seu filme correspondente, inclusive ao escolher uma fase anterior no mapa. O menu identifica a torre selecionada.
+- O progresso e os desbloqueios anteriores são mantidos. A escolha da torre fica salva; reiniciar após derrota não repete o filme.
+- Narração ativada por padrão na migração do save para v8. O controle ON/OFF é persistente e incluído no backup. A reprodução é solicitada no clique que inicia o filme; se falhar, permanecem as legendas.
+- Nove cenários cinematográficos próprios, desenhados em camadas, com luz, profundidade e partículas: capela, salão da maldição, torre do relógio, torre real, castelo externo, dunas/oásis, palácio lunar, floresta e templo esmeralda. Cache de até seis cenários em memória.
+- Mantidos os personagens e animações da V0.7. Cenários 2D renderizados em tempo real, não vídeos pré-renderizados.
+- Testes simulados de sintaxe, rotas das nove torres, seleção anterior, bloqueio de fase, narração e desenho dos ambientes. Validação visual, áudio real, performance e dispositivos físicos ainda pendentes.
+
 ## V0.7.1 — Atalho e tela cheia
 
 - PWA instalável em navegadores compatíveis, manifesto, ícones 180/192/512 e service worker sem cache persistente. Internet necessária.
