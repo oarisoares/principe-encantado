@@ -4,6 +4,15 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.8.4 — Abertura e bônus de sequência
+
+- Abertura visual de cinco segundos, em toda a área da janela do navegador: apresentação Astra Games, castelo ao fundo, partículas, coroa e revelação do título. Transição automática para o menu, sem botão de pular e com os controles bloqueados durante a abertura. Executada uma vez por carregamento do documento, não ao retornar de uma partida. Respeita a preferência por movimento reduzido. O tempo nominal é de cinco segundos; o navegador pode atrasar temporizadores quando a página está suspensa.
+- Ajuda por persistência: após três derrotas completas consecutivas na mesma torre, a próxima tentativa recebe um coração temporário; após seis derrotas, recebe dois. A ajuda permanece nas novas tentativas daquela torre até uma vitória, que zera o contador. Reiniciar ou abandonar voluntariamente uma tentativa não conta como derrota completa.
+- Vitória de primeira: concluir uma torre inédita na primeira tentativa registrada concede um coração temporário na próxima torre; uma sequência de duas ou mais vitórias inéditas de primeira concede dois. Uma derrota ou vitória após repetir a torre inédita encerra essa sequência. Repetir fases já concluídas não gera novas recompensas de primeira vitória nem consome o bônus reservado para outra torre. A recompensa é consumida ao iniciar a tentativa da torre indicada.
+- Corações de assistência azuis, corações de vitória dourados, corações permanentes mantidos em rosa. Os dois tipos de bônus não se somam: aplica-se o maior, limitado a dois temporários. Capacidade máxima de seis corações contando as melhorias permanentes. Oficina de fases mantém um coração e não participa das sequências.
+- Indicadores de bônus no menu, detalhes de torre e telas de resultado. Save v14 e backup preservam as sequências e recompensas disponíveis. A migração aproveita somente as tentativas históricas registradas; derrotas antigas não registradas não são inferidas.
+- Validação simulada: 31 verificações de lógica de sequências, seis da abertura, 20 da integração e três do backup; sintaxe dos scripts alterados verificada. Inspeção visual e temporização em navegador real, desempenho e testes em aparelhos físicos permanecem pendentes.
+
 ## V0.8.3 — Formas secretas, trajes temáticos e recompensas
 
 - Tatu de Pedra: desbloqueado com três selos; recebe 16% menos força de impacto e tem recuperação de atordoamento 25% menor. Coruja Lunar: desbloqueada ao coletar 27 fragmentos acumulados na campanha; gravidade durante a descida reduzida em 30%, com limite de queda reduzido em 9%. Nenhum voo livre. Ambas são formas bônus, equipáveis nas fases revisitadas; as primeiras entradas na campanha mantêm a forma original da história.
