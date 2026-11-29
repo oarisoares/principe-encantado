@@ -4,6 +4,14 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.8.5 — Evolução de cenários e guarda-roupa individual
+
+- Nove torres com arquitetura e paleta próprias, três composições de fundo por torre, interpoladas pela altura real da câmera; 27 composições no total, com cache limitado a nove fundos. O corredor jogável permanece livre de decoração de alto contraste.
+- Inventário, equipamento e medalhas por animal; moedas, gemas, fases e progresso geral da campanha compartilhados. Trajes de conquista são obtidos individualmente. O save v15 preserva inventário legado no animal selecionado, sem duplicar os trajes em todas as formas. Como os registros antigos não identificavam o animal, os contadores históricos são atribuídos ao animal selecionado na migração.
+- Provador e coleção com seleção de animal e silhuetas bloqueadas; equipamento sincronizado com o personagem selecionado e a próxima partida em que ele for usado. Backup inclui os inventários individuais e as recompensas reconhecidas.
+- Removidos os avisos de bônus de corações temporários; a assistência e as recompensas por sequência permanecem no HUD. A mensagem de primeira vitória não informa corações adicionais.
+- Validação: 63 combinações simuladas de cenário/altura, limites de altitude e interpolação, sintaxe dos scripts e teste de transferência de inventários individuais. Inspeção visual e partidas físicas ainda pendentes.
+
 ## V0.8.4 — Abertura e bônus de sequência
 
 - Abertura visual de cinco segundos, em toda a área da janela do navegador: apresentação Astra Games, castelo ao fundo, partículas, coroa e revelação do título. Transição automática para o menu, sem botão de pular e com os controles bloqueados durante a abertura. Executada uma vez por carregamento do documento, não ao retornar de uma partida. Respeita a preferência por movimento reduzido. O tempo nominal é de cinco segundos; o navegador pode atrasar temporizadores quando a página está suspensa.
