@@ -125,3 +125,7 @@ O ZIP mestre foi localizado, extraído fora da pasta pública e auditado: 58/58 
 ### Raposa Gelado — candidate-v2 preparada
 
 O estudo Gelado anterior permanece rejeitado. A `candidate-v2` foi criada a partir da grade oficial da Raposa (traje Gelado) e da folha oficial Real (anatomia/16 estados). Foram entregues fonte RGBA, atlas PNG 512×512 e exportação de runtime com atlas WebP lossless e 16 frames WebP lossless; QA confirmou 16/16 slots, zero vazios/duplicatas/falhas de âncora e igualdade exata de pixels entre atlas PNG e os WebPs decodificados. Arquivos em `assets/v1.1/sprites/raposa/raposa-05-gelado-16-poses-candidate-v2-*`. A candidata é visualmente alinhada, mas permanece **não contabilizada e não integrada** até teste dos 16 estados no motor.
+
+### Raposa Dourado — candidate-v2 preparada
+
+O estudo Dourado anterior permanece rejeitado por usar capa violeta. A `candidate-v2` foi refeita com o manto creme/dourado, ombreiras de folhas e coroa da segunda linha/primeira coluna da grade oficial, preservando as 16 ações da folha Real. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e comparados por decodificação: todos os pixels/alfa de exportação correspondem aos recortes do atlas, com 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-06-dourado-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
