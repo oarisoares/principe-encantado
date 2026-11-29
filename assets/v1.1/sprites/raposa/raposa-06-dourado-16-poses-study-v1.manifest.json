@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "study_pending_official_reference_and_engine_validation",
+  "character": "raposa",
+  "skin_id": "dourado",
+  "skin_order": 6,
+  "pose_order": [
+    "idle_0", "idle_1", "idle_2", "idle_3",
+    "run_0", "run_1", "run_2", "run_3",
+    "launch", "jump_rise", "jump_apex", "fall",
+    "land_0", "land_1", "long_idle_reaction", "hurt"
+  ],
+  "source": {
+    "file": "raposa-06-dourado-16-poses-study-v1-source.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "rgba",
+    "sha256": "efe0adfc6238f33de415421c0c24a886e5f1e3c0bff86c2519406ecc6788138a"
+  },
+  "atlas": {
+    "file": "raposa-06-dourado-16-poses-study-v1-atlas.png",
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 128,
+    "cell_height": 128,
+    "anchor_x": 64,
+    "anchor_y": 116,
+    "uniform_scale": 0.35987261146496813,
+    "sha256": "16c78cb5349071e99be6f97f385a17aa50022254213d734ff9c389e52d6fe329"
+  },
+  "validation": {
+    "nonempty_frames": 16,
+    "expected_frames": 16,
+    "duplicate_frame_groups": 0,
+    "anchor_failures": 0,
+    "transparent_background": true,
+    "engine_tested": false,
+    "official_reference_compared": false,
+    "counted_in_master_progress": false
+  }
+}
