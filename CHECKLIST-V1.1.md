@@ -45,5 +45,14 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Arte conc
 - [ ] Testar no iOS, Android e PC
 - [ ] Publicar e validar V1.1
 
+## Economia de skins — ajuste solicitado (para implementação na etapa 04)
+Preservar todos os trajes já possuídos e os 15 IDs. Compra continua compartilhada entre formas e exclusivamente cosmética. Preços propostos para balanceamento, ainda não aplicados ao motor:
+- Real: gratuito.
+- Aventureiro: 180 moedas; Ninja: 450 moedas; Mago: 850 moedas.
+- Gelado: 1.600 moedas OU 18 gemas; Dourado: 2.400 moedas OU 28 gemas; Rubi: 3.500 moedas OU 40 gemas; Esmeralda: 5.000 moedas OU 55 gemas.
+- Lunar: 65 gemas; Solar: 95 gemas; Nebulosa: 150 gemas (exclusivas por gemas).
+- Tesoureiro, Sentinela, Conquistador e Lenda: exclusivas de conquistas. Preservar recompensas já obtidas; revisar desafios novos e metas de 15 torres antes da publicação.
+- Mostrar raridade, preço e opção de moeda na prévia; confirmar compra e descontar somente a moeda escolhida. Gemas obtidas por jogo, não dinheiro real. Balancear com 45 fragmentos únicos e 4 gemas por ciclo diário de sete dias; verificar tempo de obtenção. Não alterar física nem propriedade das skins.
+ 
 ## Ponto de retomada único
-12/34 concluídos no escopo indicado (7 arte-base + 5 preparação), 22 pendentes. Próximo: etapa 02.5 — animações das 15 skins por personagem, começando pelo Sapo Real e Aventureiro, na ordem oficial do catálogo; revisar fidelidade e completar poses faltantes. Só avançar à 03 quando a 02 estiver finalizada. Preservar os modelos originais e os 15 IDs: real, aventureiro, ninja, mago, gelado, dourado, rubi, esmeralda, lunar, solar, nebulosa, tesoureiro, sentinela, conquistador, lenda. Não criar catálogos, nomes ou mecânicas paralelas. Atualizar este checklist a cada entrega. O pacote R2 foi preparado localmente: 257 WebP, 6 GIFs, preview.html e manifesto. Nenhum asset novo foi aplicado ao jogo, que permanece V1.0.1 Beta.
+12/34 concluídos no escopo indicado (7 arte-base + 5 preparação); etapa 02.5 em andamento, demais 21 pendentes. Sapo: 10 folhas de 16 poses geradas (Real até Solar), ainda sem recorte e validação técnica; faltam Nebulosa, Tesoureiro, Sentinela, Conquistador e Lenda. Solicitação atual: gerar folhas equivalentes de 16 poses para Coelho, Raposa, Coruja, Bruxa e Tatu, com os 15 IDs oficiais, individualmente, sem catálogo. Registrar cada lote real, não contar arte estática como animação concluída. Só avançar à 03 quando 02.5 estiver finalizada. Economia acima entra no balanceamento da etapa 04, não é um novo projeto. O pacote R2 permanece local, e jogo permanece V1.0.1 Beta.
