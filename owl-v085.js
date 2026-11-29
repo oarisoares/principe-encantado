@@ -3,9 +3,10 @@
 'use strict';
 const C=window.PRINCE,A=window.PrinceArt,owl=C.animals.coruja;
 if(!owl||!A)return;
-Object.assign(owl,{doubleJump:720,desc:'Salto duplo com batida de asas · planagem'});
+Object.assign(owl,{owner:'princess',unlockWorld:3,secret:false,doubleJump:720,desc:'Salto duplo com batida de asas · planagem'});
 const form=window.PrinceSecrets?.byId('coruja');
-if(form)Object.assign(form,{desc:owl.desc});
+if(form)Object.assign(form,{owner:'princess',desc:owl.desc});
+if(!C.heroes.princess.forms.includes('coruja'))C.heroes.princess.forms.push('coruja');
 const old=A.hero;
 A.hero=function(c,id,skin,p,t,x,y,w,h,flip){
  if(id!=='coruja'||!(p.wingFlap>0))return old.apply(this,arguments);
