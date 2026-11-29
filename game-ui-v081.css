@@ -1,0 +1,166 @@
+/* V0.8.1 - royal adventure UI. Reuses the game illustration atlas and original campaign art. */
+:root{--royal-gold:#f0c67c;--royal-cream:#ffedc8;--royal-dark:#151a2b;--royal-deep:#10121e}
+.overlay:not(.in-game){padding:10px 12px;align-items:center;background:radial-gradient(ellipse at 50% 14%,#654a604d,transparent 58%),linear-gradient(180deg,#171b2bdc,#141426f5 70%,#10101dfc),var(--cover) center/cover no-repeat}
+.overlay[data-view="map"],.overlay[data-view="phaseDetail"]{background:#121829f5}
+.overlay[data-view="home"]{padding:0;background:linear-gradient(180deg,#0e1224cc 0%,#1b183a24 25%,#17132438 45%,#141426e8 72%,#121222 100%),var(--cover) center top/cover no-repeat}
+.overlay[data-view="home"]:before{inset:7px;border-radius:18px;border-color:#c5a77550;box-shadow:inset 0 0 20px #110e2290;background:none}
+.screen{max-width:400px;scrollbar-width:thin;scrollbar-color:#b18b58 #231c32}
+.overlay[data-view="home"] .screen{max-width:100%;width:100%;height:100%;padding:12px 13px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;margin:0}
+.game-page{width:100%;text-align:center}
+.game-page h2,.card h2{font-family:Georgia,serif;color:var(--royal-cream);text-shadow:0 2px #4f2d34,0 5px 13px #0007;letter-spacing:-.025em}
+.page-header{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:7px;margin:4px 0 13px}
+.page-header h2{font-size:clamp(23px,6vw,30px);margin:0;line-height:1.06}
+.page-header .kicker{font-size:8px;letter-spacing:.15em;margin:0 0 3px}
+.page-back,.game-round{display:grid;place-items:center;border:1px solid #a17b56;border-radius:50%;background:radial-gradient(circle at 45% 20%,#564153,#272038 76%);color:#f2d5a1;box-shadow:0 3px 0 #0c0e18, inset 0 0 0 2px #201d2b88;width:34px;height:34px;padding:5px}
+.game-round svg,.page-back svg{width:22px;height:22px}
+.game-icon{display:inline-block;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 2px 1px #08081288)}
+.royal-wallet{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 0 5px;min-height:34px;position:relative;z-index:2}
+.wallet-amount{display:flex;align-items:center;justify-content:center;gap:3px;min-width:53px;padding:3px 7px 3px 4px;background:linear-gradient(#172132d9,#1e1b2bef);border:1px solid #d9b37b70;border-radius:99px;color:#fff0d0;font-size:12px;box-shadow:0 3px 8px #07091190}
+.wallet-amount .game-icon{width:21px;height:21px}
+.wallet-group{display:flex;gap:5px;align-items:center}
+.home-scene{flex:1 0 auto;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:7px 0 0}
+.home-crest{color:#ffe3a6;display:flex;align-items:center;gap:8px;margin:0 auto 5px}
+.home-crest:before,.home-crest:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#f2c986)}
+.home-crest:after{transform:rotate(180deg)}
+.home-title{font:700 clamp(34px,10vw,48px)/.88 Georgia,serif;letter-spacing:-.065em;color:#ffe6ac;text-shadow:0 1px #fff1c7,0 3px #a16546,0 5px #4c2a40,0 8px 19px #000; margin:0 0 4px;position:relative;z-index:1}
+.home-title small{display:block;font:800 9px/1.2 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin-top:9px;color:#fff0d0;text-shadow:0 2px 4px #000}
+.home-avatar{height:clamp(90px,22cqh,152px);min-height:90px;display:flex;align-items:center;justify-content:center;width:100%;position:relative;margin:0 auto}
+.home-avatar:before{content:"";position:absolute;inset:auto 20% 9%;height:25%;border-radius:50%;background:radial-gradient(ellipse,#eacb7a60,#49394a30 60%,transparent 70%);filter:blur(2px)}
+.home-avatar:after{content:"";position:absolute;inset:5% 22%;border-radius:50%;background:radial-gradient(ellipse,#ffe8a52a,transparent 70%);z-index:0;pointer-events:none}
+.home-avatar .hero-art,.home-avatar .atlas-portrait{width:clamp(90px,24cqh,155px);height:clamp(90px,24cqh,155px);object-fit:contain;image-rendering:pixelated;z-index:1;filter:drop-shadow(0 6px 2px #0b0b1bdc) drop-shadow(0 0 18px #ffc58233)}
+.hero-tag{z-index:2;display:inline-flex;align-items:center;gap:4px;color:#ffe8b2;background:linear-gradient(90deg,transparent,#1b172fda 15% 85%,transparent);font-size:11px;letter-spacing:.06em;padding:4px 18px;margin-top:-4px}
+.home-buttons{flex:0 0 auto;padding:9px 2px 0}
+.royal-play{width:100%;border:1px solid #f9dfa1;border-bottom:4px solid #93613f;background:linear-gradient(115deg,#b87939,#f6db97 30%,#e5ac5e 75%,#b97c40);color:#332333;box-shadow:0 6px 18px #0c0b17bf,inset 0 0 0 3px #af773c65,inset 0 1px 1px #fff6d0;border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:9px;text-align:left;min-height:57px}
+.royal-play:active,.nav-tile:active,.world-phase:not(:disabled):active{transform:translateY(2px)}
+.royal-play b{display:block;font:700 23px/1 Georgia,serif;text-shadow:0 1px #fff0b08a;letter-spacing:.01em}
+.royal-play small{font-size:10px;display:block;margin-top:4px;font-weight:650;color:#5f4032}
+.royal-play .game-icon{width:30px;height:30px}
+.royal-play .play-arrow{margin-left:auto;font-size:20px}
+.home-map-button{margin-top:7px;width:100%;min-height:36px;background:linear-gradient(#3f3d53,#27253d);border:1px solid #d3b07880;border-bottom:3px solid #181729;box-shadow:inset 0 1px #ead7b31a,0 3px 8px #090a1a90;border-radius:9px;color:#f8dfad;display:flex;align-items:center;justify-content:center;gap:7px;font:700 15px Georgia,serif;padding:5px 8px}
+.home-map-button .game-icon{width:23px;height:23px}
+.home-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.nav-tile{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:63px;padding:5px 3px;background:radial-gradient(ellipse at 50% 0%,#64506b,#2a263e 67%);border:1px solid #b296706e;border-bottom:3px solid #1d1b2b;box-shadow:inset 0 0 0 2px #221c3355,0 3px 7px #09091580;border-radius:10px;color:#f3dcaf}
+.nav-tile .game-icon{width:31px;height:31px}
+.nav-tile b{font-size:10px;line-height:1.1}
+.nav-tile small{font-size:8px;color:#cdb8cf;line-height:1.1}
+.nav-tile .nav-pip{position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:#ffcb76;box-shadow:0 0 8px #ffc46a}
+.home-foot{font-size:8px;letter-spacing:.12em;color:#b8a8bd;text-align:center;padding:8px 0 0}
+.home-foot .shortcut-link{color:#d5c4ac;padding:4px;font-size:10px}
+.card{background:radial-gradient(ellipse at 50% 0%,#4b4053fa,#222337fa 58%,#181829fb);border:1px solid #c5a0719c;border-radius:15px;box-shadow:inset 0 0 0 3px #211f32,0 10px 30px #080a14b0}
+.card .btn,.game-page .btn{border-radius:9px;font-weight:750;min-height:38px}
+.btn.secondary{background:linear-gradient(#4c455e,#2b293e);border-color:#a68c6b88}
+.card .kicker{color:#e5c597}
+.page-wallet{display:flex;justify-content:center;gap:5px;margin:0 0 10px}
+.realm-page .world-viewport{border-radius:14px}
+.realm-page .world-panel{padding:0 1px}
+.realm-map{position:relative;isolation:isolate;overflow:hidden;min-height:320px;height:clamp(320px,62cqh,465px);border:1px solid #c5a16e9b;border-radius:16px;background:linear-gradient(180deg,#111a3069 0%,#19233840 24%,#17263d35 50%,#171b2bde 100%),var(--realm-art) center 45%/cover no-repeat;box-shadow:inset 0 0 45px #0a0d1a85,0 5px 15px #06080f7a}
+.realm-map:before{content:"";position:absolute;inset:6px;border:1px solid #ffe2a24a;border-radius:11px;pointer-events:none;z-index:2}
+.realm-heading{position:absolute;top:11px;left:12px;right:12px;text-align:left;text-shadow:0 2px 7px #000;z-index:3}
+.realm-heading .kicker{font-size:8px;color:#ffe6a8}
+.realm-heading h3{font:700 clamp(21px,6.7vw,30px)/1 Georgia,serif;margin:5px 0 3px;color:#fff1d4;max-width:98%;letter-spacing:-.035em}
+.realm-heading small{display:block;font-size:9px;color:#f3e1c8}
+.realm-heading .world-owner{font-size:9px;color:#f7cc89;display:block;margin-top:4px}
+.realm-track{position:absolute;top:79px;bottom:7px;left:0;right:0;z-index:1}
+.realm-route{position:absolute;inset:0;width:100%;height:100%;opacity:.95;pointer-events:none}
+.realm-track .world-phases{position:absolute;inset:0;margin:0;display:block}
+.realm-track .world-phase{position:absolute;width:69%;min-height:62px;display:grid;grid-template-columns:45px minmax(0,1fr);gap:5px;align-items:center;padding:6px 7px;text-align:left;border:1px solid #d4b07c;border-bottom:3px solid #4c3b40;border-radius:13px;background:linear-gradient(125deg,#4b3e55f5,#25263af5 76%);box-shadow:0 6px 12px #0a0e1aab,inset 0 0 0 2px #2d294082}
+.realm-track .world-phase:nth-child(1){left:8%;bottom:7%}
+.realm-track .world-phase:nth-child(2){right:5%;top:38%}
+.realm-track .world-phase:nth-child(3){left:8%;top:4%}
+.realm-track .world-phase.phase-locked{opacity:.72;filter:saturate(.65);border-color:#9e9191;background:linear-gradient(125deg,#383d50f5,#262938f5)}
+.realm-track .world-phase.frontier{box-shadow:0 0 15px #f4cc7958,0 6px 12px #0a0e1aab,inset 0 0 0 2px #b99458}
+.realm-track .world-phase.mastered{border-color:#b0e4b8;background:linear-gradient(125deg,#3b6157f0,#233a40f5)}
+.realm-track .phase-num{background:radial-gradient(ellipse,#6f5746,#30283f);border:1px solid #d9b37b88;border-radius:50%;min-width:44px;width:44px;height:44px;position:relative;box-shadow:0 3px 4px #0006}
+.realm-track .phase-num .game-icon{width:31px;height:31px}
+.realm-track .phase-num small{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:#252038;border:1px solid #ceaa7488;border-radius:8px;font:700 8px system-ui;padding:1px 5px}
+.realm-track .phase-info b{font:700 14px/1.04 Georgia,serif;color:#ffebc6;overflow-wrap:anywhere}
+.realm-track .phase-info small{font-size:9px;line-height:1.25;margin-top:4px;color:#dfc7c5}
+.realm-track .phase-result{position:absolute;right:6px;top:-8px;background:#32293d;border:1px solid #d7b17b;border-radius:10px;padding:2px 5px;font-size:9px}
+.realm-track .phase-stars{font-size:10px;letter-spacing:.4px}
+.realm-page .world-nav{margin:8px 3px 0}
+.realm-page .world-arrow{background:radial-gradient(#604c60,#25273d);border:1px solid #cda77a;border-radius:50%;box-shadow:0 2px 0 #0a0a13}
+.map-progress{display:flex;justify-content:center;gap:12px;align-items:center;margin:10px 0 0;font-size:10px;color:#e2c9a7}
+.map-progress span{display:flex;align-items:center;gap:3px}
+.map-progress .game-icon{width:19px;height:19px}
+.phase-detail-art{position:relative;isolation:isolate;border:1px solid #c9a36f;border-radius:12px;min-height:126px;padding:18px 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;overflow:hidden;background:linear-gradient(180deg,#151a2b22,#151a2be6 92%),var(--realm-art) center 42%/cover}
+.phase-detail-art h3{font:700 25px/.99 Georgia,serif;margin:4px 0;color:#fff0cc;text-shadow:0 3px 4px #000}
+.phase-detail-art .kicker{font-size:9px;color:#ffe3a9}
+.phase-detail-art .phase-art-emblem{position:absolute;right:7px;top:10px;opacity:.94}
+.phase-art-emblem .game-icon{width:54px;height:54px}
+.phase-detail-art .phase-detail-note{font-size:10px;color:#f1d3b1;margin:4px 0 0}
+.quest-sheet{margin:10px 0;padding:10px;background:linear-gradient(135deg,#343346,#202538);border:1px solid #a58c6c80;border-radius:12px;box-shadow:inset 0 0 0 2px #242438}
+.quest-sheet h3{font:700 18px Georgia,serif;color:#ffe5af;margin:0 0 5px;text-align:left}
+.quest-sheet .quest-sub{font-size:10px;color:#cebdc1;text-align:left;margin:3px 0 10px}
+.quest-list{display:grid;gap:7px}
+.quest-row{display:grid;grid-template-columns:29px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;padding:4px 0 6px;border-bottom:1px solid #dac7aa17}
+.quest-row:last-child{border-bottom:0;padding-bottom:0}
+.quest-row .game-icon{width:26px;height:26px}
+.quest-row b{display:block;font-size:11px;color:#f5e5d1;line-height:1.25}
+.quest-row small{display:block;color:#cbb9c5;font-size:9px;margin-top:2px}
+.quest-count{font:700 10px system-ui;color:#f0d5aa;white-space:nowrap}
+.quest-row.done .quest-count{color:#a9e5b1}
+.quest-bar{height:4px;background:#15182a;border-radius:5px;overflow:hidden;margin-top:5px;box-shadow:inset 0 1px #080813}
+.quest-bar span{display:block;height:100%;background:linear-gradient(90deg,#b48c5b,#f2c57b);border-radius:5px}
+.quest-row.done .quest-bar span{background:linear-gradient(90deg,#62947d,#b1e4aa)}
+.quest-seal{display:flex;align-items:center;gap:9px;text-align:left;background:radial-gradient(ellipse at 20% 50%,#77715140,#242d39);border:1px solid #c4a17483;border-radius:10px;padding:8px;margin-top:10px}
+.quest-seal .game-icon{width:41px;height:41px}
+.quest-seal b{color:#ffe0a4;display:block;font:700 15px Georgia,serif}
+.quest-seal small{display:block;font-size:10px;color:#c9bfc6}
+.achievement-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.medal-tile{position:relative;padding:10px 7px 9px;min-height:132px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;background:radial-gradient(ellipse at 50% 22%,#67625180,#343346 46%,#202639 80%);border:1px solid #ad9273a0;box-shadow:inset 0 0 0 2px #252839,0 4px 10px #0a101d80}
+.medal-tile .medal-medallion{display:grid;place-items:center;width:49px;height:49px;border-radius:50%;background:radial-gradient(circle,#785c46,#3c3044 70%);border:2px solid #eac782;box-shadow:0 0 15px #eebc5b28,inset 0 0 0 3px #674a40}
+.medal-medallion .game-icon{width:33px;height:33px}
+.medal-tile.locked .medal-medallion{filter:grayscale(.7);opacity:.55}
+.medal-tile.locked{border-color:#6d778790;background:radial-gradient(ellipse at 50% 10%,#48495a,#252b3b)}
+.medal-tile h3{font:700 14px/1.1 Georgia,serif;color:#fff0cd;margin:5px 0 0}
+.medal-tile p{font-size:9px;line-height:1.25;color:#d2c4ca;margin:2px 0 0;flex:1}
+.medal-tile .quest-bar{width:100%}
+.medal-tile .medal-state{font-size:9px;font-weight:700;color:#f2cf91}
+.medal-tile.unlocked .medal-state{color:#a8e2a2}
+.collection-banner{background:linear-gradient(110deg,#5f4d4f,#2a3144);border:1px solid #d2b17c;border-radius:12px;padding:11px;display:flex;align-items:center;gap:10px;text-align:left}
+.collection-banner .game-icon{width:47px;height:47px}
+.collection-banner strong{font:700 22px Georgia,serif;color:#ffe8b2}
+.collection-banner small{display:block;color:#e7cbb6;font-size:10px;margin-top:3px}
+.royal-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 10px}
+.royal-tabs button{min-height:35px;border:1px solid #957b6b88;border-radius:8px;color:#d1c0c8;background:#2b2b40;font-size:10px;font-weight:700;padding:5px}
+.royal-tabs button.selected{background:linear-gradient(#e9cc8b,#b9874d);border-color:#ffe2a8;color:#342a30}
+.ward-grid{gap:7px}
+.ward-card{min-height:112px;border-radius:12px;border:1px solid #ae9873b0;background:radial-gradient(ellipse at 50% 12%,#66576e,#343447 55%,#222639);padding:8px 5px;box-shadow:inset 0 0 0 2px #282737,0 3px 7px #0d122180}
+.ward-card.selected{border-color:#f3d18d;background:radial-gradient(ellipse at 50% 20%,#857252,#3b3b4b 60%,#292b40)}
+.ward-card .ward-portrait,.ward-card .atlas-portrait{width:65px;height:65px;object-fit:contain;filter:drop-shadow(0 4px 3px #0008)}
+.ward-card b{font:700 13px/1.1 Georgia,serif;color:#ffebc9}
+.ward-card small{font-size:10px;line-height:1.35}
+.ward-card.mission-skin{border-color:#8fb5ad;background:radial-gradient(ellipse,#4f6b6755,#29374b 78%)}
+.ward-card.mission-skin:disabled{opacity:.72}
+.owner-heading{border:0!important;background:linear-gradient(90deg,#674f4b60,transparent);border-radius:10px;padding:8px;margin:10px 0 7px}
+.ward-section{font-weight:800;font-size:10px;margin:13px 0 6px}
+.daily-cell,.mini-game-card{border-radius:13px;background:radial-gradient(ellipse at 50% 8%,#68566b,#2d3045 70%);border-color:#c5a37c85;box-shadow:inset 0 0 0 2px #252a3c,0 4px 8px #111321aa}
+.daily-cell b{font-family:Georgia,serif;font-size:21px;color:#f7dca4}
+.daily-cell.today{background:radial-gradient(ellipse,#8b704d,#514354 62%,#2f3045)}
+.daily-cell.claimed{background:radial-gradient(ellipse,#56735d,#273e3d)}
+.daily-grid{gap:7px}
+.daily-streak{background:linear-gradient(110deg,#68544d,#333649);border-color:#c2a373}
+.mini-game-card{position:relative;overflow:hidden;min-height:130px;padding:10px 11px 9px 69px;isolation:isolate}
+.mini-game-card .mini-game-emblem{position:absolute;left:10px;top:13px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #e4c18280;border-radius:50%;background:radial-gradient(#795f55,#343248);box-shadow:0 0 12px #f0c87829}
+.mini-game-card .mini-game-emblem .game-icon{width:35px;height:35px}
+.mini-game-card h3{font:700 17px Georgia,serif;color:#ffe4b2}
+.mini-tile{border-radius:10px;border-color:#bc9b7588;background:linear-gradient(135deg,#564b65,#2d2f45);box-shadow:inset 0 0 0 2px #272b3b,0 4px #171c2c}
+.chapter-group{border-radius:12px;background:linear-gradient(125deg,#494052,#2a3045);border-color:#c1a77d77}
+.chapter-head b{font-family:Georgia,serif;font-size:15px}
+.chapter-head img{border-radius:8px;width:64px;height:53px}
+.film-card{background:linear-gradient(#2e283c,#151927);border-radius:15px}
+.film-stage{border:1px solid #dbb17d;border-radius:11px}
+.victory-card{background:radial-gradient(ellipse at top,#6c5a48,#323148 48%,#1c2439);border-color:#e2c58c}
+.stat{border-radius:10px;background:linear-gradient(#37384b,#262a3c);border-color:#a88e6a70}
+.quest-recap{margin:9px 0;padding:9px;border:1px solid #ad9e7780;border-radius:11px;background:linear-gradient(125deg,#454d48,#2b3343);text-align:left}
+.quest-recap b{color:#ffe1a2;font-family:Georgia,serif;display:block;font-size:14px}
+.quest-recap p{font-size:10px;margin:4px 0;color:#e6d8c4}
+.mission-alert{position:absolute;z-index:3;left:12px;right:12px;top:clamp(70px,16%,110px);pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(115deg,#63523df5,#293b49fa);border:1px solid #e9c383;border-radius:10px;box-shadow:0 4px 14px #090f1dbb;color:#fff0cf;font-size:11px;font-weight:750;animation:quest-pop .2s ease-out}
+.mission-alert .game-icon{width:28px;height:28px}
+@keyframes quest-pop{from{opacity:0;transform:translateY(-9px) scale(.96)}to{opacity:1;transform:none}}
+.settings-page .setting-block{display:flex;align-items:center;gap:8px;margin:8px 0;text-align:left;padding:8px 10px;border:1px solid #aa94737a;border-radius:10px;background:#303548}
+.settings-page .setting-block .game-icon{width:26px;height:26px}
+.settings-page .setting-block b{font-size:12px;flex:1}
+.settings-page .setting-block .btn{width:auto;min-width:68px;min-height:32px;padding:5px 10px}
+@container (max-height:620px){.overlay[data-view="home"] .screen{padding:9px 10px 8px}.home-scene{min-height:160px;padding:3px 0}.home-title{font-size:clamp(29px,8vw,40px)}.home-avatar{height:90px;min-height:72px}.home-avatar .hero-art,.home-avatar .atlas-portrait{width:99px;height:99px}.home-nav{gap:5px;margin-top:6px}.nav-tile{min-height:52px;gap:2px;padding:4px 2px}.nav-tile .game-icon{width:26px;height:26px}.nav-tile small{font-size:7px}.royal-play{min-height:47px;padding:6px 10px}.royal-play b{font-size:20px}.home-map-button{min-height:32px;margin-top:5px}.home-foot{padding-top:4px}.realm-map{height:340px}.realm-track .world-phase{min-height:58px}}
+@media(prefers-reduced-motion:reduce){.mission-alert{animation:none}.royal-play:active,.nav-tile:active{transform:none}}
