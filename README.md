@@ -2,19 +2,26 @@
 
 Jogo de plataforma 2D vertical para mobile e desktop.
 
-## Protótipo v0.1
+**Jogar:** https://oarisoares.github.io/principe-encantado/
 
-Uma torre jogável, salto manual, movimentação touch e teclado, câmera bidirecional, impacto de queda, guardas, moedas, fragmentos, cutscenes e progresso local.
+## V0.2 — Aprimoramento gráfico e controles
 
-O arquivo `index.html` contém o código Canvas 2D e os sprites incorporados. Não requer servidor de aplicações, dependências externas ou instalação.
+- Toque/clique curto e solte para saltar. Arraste horizontalmente para andar sem pular. Deslize para cima para saltar mantendo o controle direcional.
+- Botões opcionais: setas e botão de salto na tela, ativáveis no menu ou pausa.
+- Teclado: setas ou A/D para andar, Espaço ou seta para cima para saltar, Esc para pausar, R para reiniciar, M para efeitos e F para tela cheia.
+- Cenário com profundidade, pedras detalhadas, janelas góticas, iluminação de tochas, partículas ambientais e sombras.
+- Animações de salto e aterrissagem com squash/stretch, partículas de movimento e destaque no objetivo.
+- Trilha original sintetizada em Web Audio, com alternância independente dos efeitos sonoros.
+- Interface renovada; mantém os 59 recursos de imagem incorporados e o progresso local da v0.1.
 
-- Mobile: toque para pular e arraste lateralmente para mover.
-- Desktop: setas ou A/D para mover; Espaço ou seta para cima para saltar; Esc para pausar.
+## Escopo atual
+
+Primeira torre com 44 plataformas, guardas, moedas, três fragmentos, câmera bidirecional, impacto de queda, cutscenes e salvamento local. A segunda e a terceira torres estão previstas para a v0.3.
 
 ## Publicação
 
-Em Settings > Pages, escolha Deploy from a branch, branch `main`, pasta `/(root)`, e salve.
+GitHub Pages: branch `main`, pasta `/(root)`. O `index.html` é independente de servidor, CDN ou instalação.
 
-Endereço previsto: https://oarisoares.github.io/principe-encantado/
+## Validação
 
-A ativação e os testes no Safari físico ainda devem ser confirmados. Atualizações futuras podem ser publicadas no mesmo endereço após cada alteração na branch de publicação.
+Sintaxe dos scripts e 17 verificações automatizadas de controles, estados, persistência e estrutura passaram em ambiente simulado de DOM/Canvas/AudioContext. A validação gráfica e de áudio em Safari e Chrome físicos permanece pendente.
