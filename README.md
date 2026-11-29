@@ -4,6 +4,14 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.8.2 — Galeria de selos e missões acompanhadas
+
+- Salão de conquistas dividido em duas abas: nove selos individuais agrupados pelos três reinos e 14 medalhas. Cada selo exibe o estado da torre, progresso e acesso aos desafios quando desbloqueada.
+- Uma missão opcional pode ser fixada por torre pelo losango na ficha da fase ou durante a pausa. O HUD mostra a meta e o progresso sem bloquear os controles. A missão permanece selecionada ao repetir a torre; objetivos de coleta integral mostram o progresso da tentativa atual, enquanto os acumulados preservam os valores históricos.
+- O indicador é ocultado durante cenas, menus, derrota e oficina; retorna ao retomar o jogo ou após usar um coração extra. Objetivos concluídos aparecem com indicação de sucesso e podem ser desafixados.
+- Save v12 com migração e backup da seleção por torre; 10 verificações de lógica de acompanhamento, 32 verificações de integração simulada e validação do backup passaram. A versão mantém as 78 missões, os nove selos e as quatro capas de conquista da V0.8.1.
+- O acesso ao site publicado não pôde ser verificado neste ambiente. Inspeção visual e partidas reais em iOS, Android e PC continuam necessárias; os novos elementos usam a arte existente e ícones vetoriais próprios.
+
 ## V0.8.1 — Livro de missões, coleção real e interface de aventura
 
 - 78 objetivos nas nove torres. Metas de conclusão, moedas acumuladas, todas as moedas físicas do cenário em uma única tentativa, três fragmentos em uma tentativa, seis fragmentos acumulados, três tentativas e derrotas por categoria de inimigo (guardas, magos, arqueiros e chefões, conforme a presença real na torre). A quantidade de moedas físicas exclui bônus de combate. Cada torre tem um selo colecionável por cumprir todas as metas.
