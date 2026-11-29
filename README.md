@@ -4,6 +4,16 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.7.5 — Magia, derrota e corações extras
+
+- Magos chefões no Palácio da Lua e Templo Esmeralda carregam por 0,85 s uma esfera grande e a disparam horizontalmente na direção que estavam mirando. O projétil não persegue o jogador. Saltar por cima do chefe interrompe a carga. Magos comuns não disparam; arqueiros mantêm seus ataques.
+- Animação curta de derrota do jogador: compressão e partículas na queda fatal; impulso, rotação e desaparecimento quando atingido por inimigos ou projéteis. Inimigos derrotados encolhem e desaparecem em cerca de 0,6 s.
+- Cada tentativa começa com um coração. Ao concluir o Reino das Areias e desbloquear a princesa, ganha-se mais um coração permanente (inclusive nos saves antigos que já chegaram a esse ponto). Não há bônus duplicado ao repetir o mundo.
+- Guarda-roupa: até duas melhorias permanentes de +1 coração, por 120 moedas do jogo cada. Capacidade máxima de quatro corações depois do bônus da princesa. Melhorias salvas localmente e incluídas no backup.
+- Após uma derrota, se ainda houver coração, o personagem volta à última plataforma segura com 1,8 s de proteção contra inimigos/projéteis. Moedas, fragmentos e inimigos derrotados na tentativa são preservados; plataformas quebráveis ou ocupadas por inimigos não viram pontos de retorno. Sem coração, abre-se a tela de derrota após a animação.
+- Oficina de fases mantém um coração, sem efeito no progresso da campanha.
+- 26 verificações simuladas de lógica de magia, derrota, retorno e compras, 3 de backup e verificação de sintaxe dos 7 scripts internos passaram. Ajustes de balanceamento, aparência em tela e execução em dispositivos físicos permanecem pendentes.
+
 ## V0.7.4 — Escolha do personagem ao revisitar fases
 
 - Antes do filme de uma torre anterior, ou de uma torre já concluída, o jogador pode escolher entre a forma original da fase e a forma atualmente equipada, quando são diferentes.
