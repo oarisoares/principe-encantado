@@ -22,7 +22,7 @@ A.tile=function(c,b,q,y){
 };
 A.icon=function(k){return oldIcon.call(this,k.startsWith('celestial/')?k.replace('celestial/','forest/'):k);};
 const F=window.PrinceCinema.films;
-F.celestial={title:'Capítulo IV · As asas da princesa',scenes:[['foxomen','O chamado do céu','Uma nova magia chama a princesa para as torres acima das nuvens.',7]]};
-F.bridge9={title:'Os ventos do céu',scenes:[['foxomen','As torres suspensas','A princesa segue em direção ao palácio celestial.',6]]};
-F.bridge10={title:'O guardião celestial',scenes:[['foxomen','O portal','O guardião protege a última passagem.',6]]};
+F.celestial={title:'Capítulo IV · As asas da princesa',scenes:[['owlcurse','A transformação','Uma luz misteriosa envolve a princesa. Suas patas dão lugar a asas, e o caminho para o céu se revela.',8],['owlflight','A descoberta das asas','Agora, a princesa pode bater as asas no ar e alcançar as torres suspensas.',7]]};
+F.bridge9={title:'Os ventos do céu',scenes:[['owlflight','As torres suspensas','Entre nuvens e estrelas, a princesa aprende a dominar os ventos.',7]]};
+F.bridge10={title:'O guardião celestial',scenes:[['owlguardian','O último portal','O guardião celestial protege a passagem. A princesa precisa vencer sua magia.',8]]};
 })();
