@@ -74,3 +74,6 @@ Três novas folhas Rubi geradas como estudos; a segunda possui coroa e capa verm
 
 ### Revisão de produção — Coelho Nebulosa
 11 Nebulosa: folha individual 4×4 com 16 poses gerada como estudo, capa cósmica violeta e azul e ornamentos estelares. Chapéu e dois quadros de conjuração divergem do modelo e da sequência oficial; revisar acessórios, saltos, reação, recorte e transparência antes da aprovação. Coelho permanece 5/15 atlas preparados; estudos 06–11 pendentes de correção. Próximo estudo: 12 Tesoureiro, folha individual de 16 poses. Etapa 02.5 permanece aberta; nenhum asset publicado no motor.
+
+### Revisão de produção — Coelho Tesoureiro
+12 Tesoureiro: folha individual 4×4, 16 poses, gerada como estudo com chapéu marrom, medalhão dourado, lenço vermelho e bolsa de moedas. Dois quadros de magia de moedas não correspondem aos estados oficiais de salto; revisar sequência, consistência da bolsa, recorte e transparência antes da aprovação. Coelho permanece 5/15 atlas preparados; estudos 06–12 pendentes de correção. Próximo estudo: 13 Sentinela, uma folha individual de 16 poses. Etapa 02.5 permanece aberta; nenhum asset publicado no motor.
