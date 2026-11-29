@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "raposa",
+  "skin_id": "lunar",
+  "skin_order": 9,
+  "pose_order": ["idle_0", "idle_1", "idle_2", "idle_3", "walk_0", "walk_1", "walk_2", "walk_3", "launch", "jump_rise", "jump_apex", "fall", "land_0", "land_1", "rest", "hurt"],
+  "references": [{"file": "C:/Users/junin/Desktop/TEMP/O PRINCIPE/principe-v11-handoff-codex/referencias/modelos/raposa-15-skins.png", "role": "official static skin catalogue; Lunar is row 2, column 4", "sha256": "56f57c9bdae4f5f0a905cd6ffea1d31eaf5b19520bb1e696fa07cc29178e9880"}, {"file": "03-raposa-lote1/sources/real.png", "role": "official 16-pose anatomy and action reference", "sha256": "2f262ed5332ba63d6b8bf8f247e55872a915886e0f9035755458c4fe9a2d02cc"}],
+  "source": {"file": "raposa-09-lunar-16-poses-candidate-v2-source.png", "width": 1254, "height": 1254, "mode": "rgba", "sha256": "88357aec1d7fa9b3829ac2ff18265e1d97323e79173fea06263e726dedebe81b"},
+  "png_atlas": {"file": "raposa-09-lunar-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "uniform_scale": 0.35987261146496813, "sha256": "fa2fc9bd4674156633f31637a98479835fd5820c5fd566e77fc40425db4f46ee"},
+  "runtime_export": {"directory": "raposa-09-lunar-16-poses-candidate-v2-runtime", "atlas": "atlas.webp", "atlas_sha256": "c9324e1892867acd598dbeb0678ea172cf2f25b998af4914c70d5aa52ad350fd", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true},
+  "validation": {"nonempty_frames": 16, "expected_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "initial_visual_reference_match": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "counted_in_master_progress": false, "approved_for_runtime": false}
+}
