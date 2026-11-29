@@ -261,3 +261,22 @@
 @keyframes reward-spark{0%,100%{opacity:.25}50%{opacity:1}}
 @container(max-height:620px){.featured-portrait{min-height:100px}.featured-hero{padding:8px 7px}.secret-card{min-height:112px}.reward-stage{height:160px}.reward-sparks i{transform:rotate(calc(var(--i)*45deg)) translateX(73px) rotate(calc(var(--i)*-45deg))}.reward-heading p{margin:5px 8px 9px}.reward-page .actions{gap:5px}}
 @media(prefers-reduced-motion:reduce){.reward-rays,.reward-orbit,.reward-chest,.reward-portrait,.reward-sparks i,.reward-heading{animation:none!important}.reward-portrait{transform:translateY(-13px)}}
+
+/* V0.8.3 - costume fitting room */
+.skin-preview-page{padding-bottom:10px}
+.skin-display{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;height:clamp(170px,38cqh,255px);min-height:170px;margin:8px 0 12px;border:1px solid #bda1789c;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--costume-accent),transparent 64%),transparent 64%),linear-gradient(145deg,#303349,#141c30);box-shadow:inset 0 0 0 3px #252c3f,0 5px 15px #080f1f80}
+.skin-display-orbit{position:absolute;left:50%;top:48%;width:64%;max-width:170px;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e6c79660;border-radius:50%;box-shadow:0 0 0 9px #f4d18a0c,0 0 0 22px #f4d18a08}
+.skin-display-base{position:absolute;left:50%;bottom:23px;width:63%;height:26px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(ellipse,#bda8878c,#293247 60%,transparent 72%)}
+.skin-display-art,.skin-display .atlas-portrait{position:relative;width:min(62%,180px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 7px 4px #080e1dbb);z-index:2}
+.skin-display-label{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.07em;color:#f0dcb4}
+.skin-preview-heading .kicker{font-size:9px;color:#eacb8a;letter-spacing:.14em}
+.skin-preview-heading h2{margin:5px 0;font-size:clamp(23px,7vw,32px);line-height:1}
+.skin-preview-heading p{font-size:12px;line-height:1.45;color:#d9c9cc;margin:7px 4px 12px}
+.skin-form-strip{display:flex;gap:5px;overflow-x:auto;padding:4px 1px 7px;justify-content:center}
+.skin-form-picker{display:flex;flex:1 1 0;min-width:48px;flex-direction:column;align-items:center;gap:3px;justify-content:center;border:1px solid #a98e6f75;border-radius:9px;padding:3px 2px;background:#2a3045;color:#e8d7be}
+.skin-form-picker.selected{border-color:#f7d18b;background:radial-gradient(#675846,#343445);box-shadow:inset 0 0 0 1px #d4a969}
+.skin-picker-art,.skin-form-picker .atlas-portrait{width:45px;height:45px;object-fit:contain;image-rendering:pixelated}
+.skin-form-picker small{font-size:8px;line-height:1.15;overflow-wrap:anywhere;text-align:center}
+.skin-price{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 12px;padding:7px;border:1px solid #b9a17a55;background:#292e41;border-radius:9px;color:#f1d7a2;font-size:11px;line-height:1.35}
+.ward-card img,.ward-card .atlas-portrait{image-rendering:pixelated}
+@container(max-height:620px){.skin-display{height:155px;min-height:155px}.skin-display-art,.skin-display .atlas-portrait{max-width:135px}.skin-preview-heading p{margin-bottom:7px}.skin-picker-art,.skin-form-picker .atlas-portrait{width:36px;height:36px}}
