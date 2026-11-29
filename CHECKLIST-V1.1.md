@@ -62,3 +62,6 @@ A folha Dourado de 16 poses foi gerada como estudo, mas contém estados de ataqu
 
 ### Revisão de produção — Coelho Rubi (segunda revisão)
 Três novas folhas Rubi geradas como estudos; a segunda possui coroa e capa vermelho-rubi, mas conserva cajado/ataques em três slots e não cumpre a ordem de salto e aterrissagem. Não contabilizar como atlas aprovado. Manter 5/15 Coelho e 15/90 folhas contabilizadas. Pendências 06 Dourado e 07 Rubi; próximo lote artístico 08 Esmeralda, sem esquecer de retornar às duas correções antes de fechar o Coelho. Usar exclusivamente a anatomia e a sequência da folha Gelado corrigida; não gerar catálogos.
+
+### Revisão de produção — Coelho Esmeralda
+08 Esmeralda: folha 4×4 gerada como estudo, com traje verde e dourado, porém chapéu de mago e dois frames de magia no lugar de poses de salto. Revisão de coroa, sequência e transparência pendente. Não contar como atlas aprovado. Coelho permanece 5/15 preparados; Dourado, Rubi e Esmeralda aguardam correção. Próximo estudo: 09 Lunar, uma folha isolada de 16 poses, preservando a anatomia do original. Etapa 02.5 permanece aberta.
