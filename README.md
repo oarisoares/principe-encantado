@@ -1,27 +1,30 @@
 # O Príncipe Encantado — A Jornada das Torres
 
-Jogo de plataforma 2D vertical para mobile e desktop.
+Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
-## V0.2 — Aprimoramento gráfico e controles
+## V0.6 — A coragem da princesa
 
-- Toque/clique curto e solte para saltar. Arraste horizontalmente para andar sem pular. Deslize para cima para saltar mantendo o controle direcional.
-- Botões opcionais: setas e botão de salto na tela, ativáveis no menu ou pausa.
-- Teclado: setas ou A/D para andar, Espaço ou seta para cima para saltar, Esc para pausar, R para reiniciar, M para efeitos e F para tela cheia.
-- Cenário com profundidade, pedras detalhadas, janelas góticas, iluminação de tochas, partículas ambientais e sombras.
-- Animações de salto e aterrissagem com squash/stretch, partículas de movimento e destaque no objetivo.
-- Trilha original sintetizada em Web Audio, com alternância independente dos efeitos sonoros.
-- Interface renovada; mantém os 59 recursos de imagem incorporados e o progresso local da v0.1.
+- Nove torres em três reinos: Castelo Encantado, Reino das Areias e Floresta Encantada. As rotas do deserto foram refeitas.
+- O príncipe é o sapo ou coelho; a princesa é a raposa. As primeiras conclusões acompanham a forma narrativa, e as fases concluídas aceitam formas desbloqueadas.
+- Atlas originais de personagens, inimigos, plataformas, cenário e ícones, com animações de repouso, corrida, salto, queda e aterrissagem; skins recolorem a capa.
+- Arqueiros disparam flechas horizontais no deserto e miram a posição do jogador nas etapas avançadas da floresta. As flechas não perseguem o personagem.
+- Filmes animados em tempo real com novas ilustrações, poses, efeitos e trilha; narração começa desligada. Prólogo antes da opção Jogar.
+- Seletor por mundo com capas ilustradas, cartas de fases e personagens. Progresso anterior migrado para nove fases.
 
-## Escopo atual
+## Controles
 
-Primeira torre com 44 plataformas, guardas, moedas, três fragmentos, câmera bidirecional, impacto de queda, cutscenes e salvamento local. A segunda e a terceira torres estão previstas para a v0.3.
+Gestos: toque curto para pular, arraste para andar e deslize para cima para saltar. O modo Botões desativa os gestos do cenário. Mouse replica gestos. Teclado: setas ou A/D, Espaço ou seta para cima, Esc para pausa. M e N alternam efeitos e música.
 
-## Publicação
+## Estrutura para expansão
 
-GitHub Pages: branch `main`, pasta `/(root)`. O `index.html` é independente de servidor, CDN ou instalação.
+- `campaign-v06.js`: catálogo de mundos, rotas, inimigos, chefões e validação de dados. `registerWorld()` permite acrescentar mundos com três torres.
+- `art-v06.js`, `visual-v06.js`: atlas originais e renderização, capas e skins.
+- `cinema-art-v06.js`, `cinema-v06.js`: ilustrações e roteiro animado. Novos mundos precisam de seus próprios assets e filmes.
+- `index.html`: motor, UI, configuração de protagonistas e formas, migração local.
+- Oficina interna: `?dev=1`. As fases de teste não alteram a campanha.
 
-## Validação
+## Publicação e validação
 
-Sintaxe dos scripts e 17 verificações automatizadas de controles, estados, persistência e estrutura passaram em ambiente simulado de DOM/Canvas/AudioContext. A validação gráfica e de áudio em Safari e Chrome físicos permanece pendente.
+GitHub Pages, branch `main`, pasta raiz. Módulos locais, sem CDN ou instalação. Foram aprovadas 45 verificações automatizadas em ambiente simulado, incluindo progressão, migração, sprites, filmes e flechas. A validação visual, áudio, desempenho e travessia integral das torres em dispositivos reais permanece pendente.
