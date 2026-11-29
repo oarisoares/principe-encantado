@@ -228,7 +228,7 @@ function setMode(m){mode=m;if(m!=='cinema')voiceDucking=false;clearInputs();sync
 function launchTower(i=towerIndex){reset(i);started=true;setMode('playing');$('hud').classList.remove('hidden');showHint(padEnabled?'Segure ◀ / ▶ para andar · PULAR para saltar':'Toque rápido e solte para pular · Arraste para andar · Deslize para cima para saltar');unlockAudio();}
 function pause(){if(mode!=='playing')return;setMode('paused');hooks.pause?.();}
 function resume(){if(mode!=='paused')return;setMode('playing');}
-function safePlatform(q){return !!q&&q.broken<=0&&q.type!=='wood'&&!enemies.some(e=>!e.dead&&e.plat===q);}
+function safePlatform(q){return !!q&&(q.broken||0)<=0&&q.type!=='wood'&&!enemies.some(e=>!e.dead&&e.plat===q);}
 function rememberCheckpoint(q){if(safePlatform(q))checkpoint={q,offset:clamp(p.x-q.x,18,q.w-18)};}
 function die(reason,kind='enemy'){
  if(mode!=='playing'||(p.invul>0&&kind!=='fall'))return false;
@@ -285,7 +285,7 @@ function step(dt){if(mode!=='playing')return;time+=dt;elapsed+=dt;p.invul=Math.m
  }else e.x+=e.dir*e.speed*dt;
  if(e.x>q.x+q.w-16){e.x=q.x+q.w-16;if(!(e.aim>0||e.magicCharge>0))e.dir=-1;}if(e.x<q.x+16){e.x=q.x+16;if(!(e.aim>0||e.magicCharge>0))e.dir=1;}}
 
- if(p.ground){p.x+=p.ground.x-p.ground.oldX;p.coyote=.09;} else p.coyote=Math.max(0,p.coyote-dt);
+ if(p.ground){p.x+=p.ground.x-p.ground.oldX;p.coyote=.09;if(p.stun<=0&&safePlatform(p.ground))rememberCheckpoint(p.ground);} else p.coyote=Math.max(0,p.coyote-dt);
  control(dt); let oldY=p.y, oldX=p.x; p.x=clamp(p.x+p.vx*dt,14,W-14); if(p.x===14||p.x===W-14)p.vx=0;
  if(p.ground&&!canOverlap(p.x,p.ground)){p.ground=null;p.coyote=.09;}
  if(!p.ground){p.vy=Math.min(P.fallCap,p.vy+P.gravity*dt); p.y+=p.vy*dt; p.idle=0;} else {p.y=p.ground.y;p.vy=0; if(Math.abs(p.vx)<4&&p.stun<=0)p.idle+=dt; else p.idle=0;}
