@@ -83,3 +83,6 @@ Três novas folhas Rubi geradas como estudos; a segunda possui coroa e capa verm
 
 ### Revisão de produção — Coelho Conquistador
 14 Conquistador: folha individual 4×4 com 16 poses gerada como estudo, capa imperial vermelha com bordados dourados, chapéu emplumado e broche rubi. Os quadros de escudo e magia precisam ser substituídos pelos estados oficiais de salto e reação; revisar também recorte, transparência e ancoragem. Coelho permanece 5/15 atlas preparados; estudos 06–14 pendentes de correção. Próxima folha: 15 Lenda, mantendo o mesmo personagem e 16 poses. Etapa 02.5 permanece aberta; nenhum asset novo publicado no motor.
+
+### Revisão de produção — Coelho Lenda
+15 Lenda: folha individual 4×4 de 16 poses gerada como estudo, com coroa dourada, cristais azuis, gola de penas claras e capa violeta estelar. Quadros de magia e escudo divergem da sequência oficial de salto e reação. Completadas as artes-base dos 15 trajes do Coelho, sendo 5/15 atlas preparados tecnicamente e 10/15 estudos (06–15) ainda pendentes de correção, recorte e validação. Próxima ação: corrigir e preparar os dez atlas pendentes do Coelho, começando pelo Dourado, antes de avançar à Raposa; manter os IDs e a anatomia original. Etapa 02.5 permanece aberta; nenhum asset novo publicado no motor. Progresso master continua 12/34.
