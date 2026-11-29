@@ -70,12 +70,12 @@ const medals=[
 ];
 function achievements(s){let z=summary(s);return medals.map(m=>({...m,value:z[m.key]||0,done:(z[m.key]||0)>=m.target}));}
 function refresh(s){let fresh=[];for(const m of achievements(s)){if(m.done&&m.skin&&!s.ownedSkins.includes(m.skin)){s.ownedSkins.push(m.skin);fresh.push(m.skin);}}return fresh;}
-function record(s,kind,data){
+function record(s,kind,data,awardSkins=true){
  if(!data||data.custom||!Number.isInteger(data.tower)||!s.towerMissions?.[data.tower])return null;
  const i=data.tower,r=s.towerMissions[i],before=completeCount(s,i),oldSeal=seal(s,i),previous=achievements(s).filter(m=>m.done).map(m=>m.id);
  if(kind==='attempt')r.attempts=int(r.attempts+1);else if(kind==='coin')r.coins=int(r.coins+1);else if(kind==='gem')r.gems=int(r.gems+1);else if(kind==='win')r.wins=int(r.wins+1);else if(['guards','mages','archers','bosses'].includes(kind))r[kind]=int(r[kind]+1);else return null;
  r.bestCoins=Math.min(specs[i].totals.coins,Math.max(r.bestCoins,int(data.mapCoins)));r.bestGems=Math.min(3,Math.max(r.bestGems,int(data.gems)));
- let skins=refresh(s),newMedals=achievements(s).filter(m=>m.done&&!previous.includes(m.id)),newGoals=Math.max(0,completeCount(s,i)-before);
+ let skins=awardSkins?refresh(s):[],newMedals=achievements(s).filter(m=>m.done&&!previous.includes(m.id)),newGoals=Math.max(0,completeCount(s,i)-before);
  return {newGoals,newSeal:!oldSeal&&seal(s,i),newMedals,skins};
 }
 for(const skin of skinList)if(!C.skins.some(k=>k.id===skin.id))C.skins.push(skin);
