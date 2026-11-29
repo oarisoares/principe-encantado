@@ -4,6 +4,13 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.7.3 — Recuperação após impacto
+
+- Impactos fortes não fatais bloqueiam movimento e salto por 1,10 a 1,45 segundo, proporcionalmente à intensidade do impacto.
+- Zera a velocidade horizontal, descarta saltos pendentes e limpa comandos de teclado, gestos e botões no momento do impacto. Comandos de salto durante o atordoamento não ficam armazenados.
+- Três estrelas orbitam a cabeça durante toda a recuperação. Quedas leves, amortecimento por musgo/areia e impacto fatal mantêm a lógica anterior.
+- Sete scripts internos passaram na verificação de sintaxe e 12 verificações simuladas de física, recuperação e efeito visual passaram. Teste em aparelho físico pendente.
+
 ## V0.7.2 — Continuidade, narração e cenografia
 
 - Cada torre abre seu filme correspondente, inclusive ao escolher uma fase anterior no mapa. O menu identifica a torre selecionada.
