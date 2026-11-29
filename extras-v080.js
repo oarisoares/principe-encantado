@@ -20,7 +20,7 @@ function daily(s,d=day()){
  return {claimed,streak:claimed?streak:last===d-1?streak:0,slot,next,reward:REWARDS[slot],day:d};
 }
 function claim(s,d=day()){const q=daily(s,d);if(q.claimed)return null;s.dailyDay=d;s.dailyStreak=q.next;s.coins=int(s.coins)+q.reward.coins;s.gemBonus=int(s.gemBonus)+q.reward.gems;return q.reward;}
-function canBuy(s,k){return !!k&&(s.ownedSkins.includes(k.id)||(k.gemCost!=null?gemBalance(s)>=k.gemCost:s.coins>=k.cost));}
+function canBuy(s,k){return !!k&&(s.ownedSkins.includes(k.id)||(!k.mission&&(k.gemCost!=null?gemBalance(s)>=k.gemCost:Number.isFinite(k.cost)&&s.coins>=k.cost)));}
 function equip(s,k){if(!canBuy(s,k))return false;if(!s.ownedSkins.includes(k.id)){if(k.gemCost!=null)s.gemSpent=int(s.gemSpent)+k.gemCost;else s.coins-=k.cost;s.ownedSkins.push(k.id);}s.skin=k.id;return true;}
 function gameReward(s,key,score,won,d=day()){
  if(!GAMES[key]||!Number.isFinite(score)||score<0)return 0;
