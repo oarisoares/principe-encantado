@@ -3,8 +3,7 @@
 (()=>{
 'use strict';
 const A=window.PrinceArt,old=A.enemy;
-A.enemy=function(c,e,t,x,y,w,h){
- if(window.PrinceGame?.tower?.biome!=='celestial')return old.apply(this,arguments);
+function draw(c,e,t,x,y,w,h){
  const boss=e.boss,magic=e.kind==='mago',archer=e.kind==='arqueiro',f=Math.sin(t*(boss?5:9)+e.id),wing=8*f;
  c.save();c.translate(x+w/2,y+h*.5);c.scale(w/64,h/64);if(e.dir<0)c.scale(-1,1);
  const P=(d,fill,stroke='#252a48',lw=1.1)=>{const p=new Path2D(d);c.fillStyle=fill;c.fill(p);c.strokeStyle=stroke;c.lineWidth=lw;c.lineJoin='round';c.stroke(p);};
@@ -26,5 +25,7 @@ A.enemy=function(c,e,t,x,y,w,h){
  if(archer){c.beginPath();c.moveTo(16,-16);c.quadraticCurveTo(32,0,16,15);c.lineTo(16,-16);c.strokeStyle='#e1c88e';c.lineWidth=1.7;c.stroke();}
  P('M-10 22 L-12 27 -4 27 -3 22 M4 22 L3 27 12 27 10 22Z','#d5b179');
  c.restore();return true;
-};
+}
+window.PrinceCelestialEnemies={draw};
+A.enemy=function(c,e,t,x,y,w,h){return window.PrinceGame?.tower?.biome==='celestial'?draw(c,e,t,x,y,w,h):old.apply(this,arguments);};
 })();
