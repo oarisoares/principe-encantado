@@ -65,3 +65,6 @@ Três novas folhas Rubi geradas como estudos; a segunda possui coroa e capa verm
 
 ### Revisão de produção — Coelho Esmeralda
 08 Esmeralda: folha 4×4 gerada como estudo, com traje verde e dourado, porém chapéu de mago e dois frames de magia no lugar de poses de salto. Revisão de coroa, sequência e transparência pendente. Não contar como atlas aprovado. Coelho permanece 5/15 preparados; Dourado, Rubi e Esmeralda aguardam correção. Próximo estudo: 09 Lunar, uma folha isolada de 16 poses, preservando a anatomia do original. Etapa 02.5 permanece aberta.
+
+### Revisão de produção — Coelho Lunar
+09 Lunar: folha individual com 16 poses gerada como estudo, capa índigo com luas e estrelas e detalhes dourados. Revisar chapéu, substituir os dois quadros de conjuração pelos estados de salto exigidos pelo atlas, ajustar aterrissagem, reação e transparência. Não contabilizar como atlas aprovado. Coelho permanece 5/15 preparados; 06–09 são estudos pendentes de correção. Próximo estudo: 10 Solar, uma única folha 4×4. Etapa 02.5 segue aberta.
