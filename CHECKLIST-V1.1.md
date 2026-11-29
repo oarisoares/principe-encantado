@@ -80,3 +80,6 @@ Três novas folhas Rubi geradas como estudos; a segunda possui coroa e capa verm
 
 ### Revisão de produção — Coelho Sentinela
 13 Sentinela: folha individual 4×4 de 16 poses gerada como estudo, com elmo prateado, pluma azul, capa azul e brasão de torre. Quadros de defesa com escudo não substituem os estados de salto e reação oficiais; revisar sequência, transparência e ancoragem antes da aprovação. Coelho permanece 5/15 atlas preparados; estudos 06–13 pendentes de correção. Próximo estudo: 14 Conquistador, uma folha individual de 16 poses. Etapa 02.5 permanece aberta; nenhum asset novo publicado no motor.
+
+### Revisão de produção — Coelho Conquistador
+14 Conquistador: folha individual 4×4 com 16 poses gerada como estudo, capa imperial vermelha com bordados dourados, chapéu emplumado e broche rubi. Os quadros de escudo e magia precisam ser substituídos pelos estados oficiais de salto e reação; revisar também recorte, transparência e ancoragem. Coelho permanece 5/15 atlas preparados; estudos 06–14 pendentes de correção. Próxima folha: 15 Lenda, mantendo o mesmo personagem e 16 poses. Etapa 02.5 permanece aberta; nenhum asset novo publicado no motor.
