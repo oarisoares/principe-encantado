@@ -4,6 +4,23 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.7 — Direção de arte e cinema
+
+- Fundos revisados nas nove fases, com paisagem contínua, arquitetura integrada nas margens, menor contraste decorativo e menos partículas. As três etapas do deserto têm paletas próprias e corredor central mais legível.
+- Camadas de fundo em cache para reduzir o trabalho de desenho a cada quadro.
+- Filmes com malha 2D deformável sobre as ilustrações originais, ciclos de passos, reações, movimento de braços, pernas, cabeça e tecido, novas marcações de cena e câmera.
+- Biblioteca de história inclui os filmes intermediários já desbloqueados.
+- Narração gerada em português brasileiro, sincronizada em 25 trechos. Desligada por padrão, sem retorno automático à voz do navegador. A faixa atual é carregada sob demanda por URL externa; a tentativa de importá-la para o GitHub como MP3 falhou, portanto a reprodução real ainda precisa ser validada. Se o áudio falhar, a cena continua com legendas.
+- Trilha reduzida durante a locução, controles e campanha preservados.
+
+### Novos módulos
+
+`background-v07.js` (cenários), `cinema-rig-v07.js` (deformação de personagens), `cinema-v07.js` (roteiro visual e sincronização da faixa), `narration-source-v07.json` (metadados de locução).
+
+### Validação V0.7
+
+54 verificações automatizadas passaram em ambiente simulado, incluindo a abertura das nove fases, progressão, salvamento, flechas, animação de malha, narração desligada por padrão, pausa, troca de cena e falha de mídia. Não houve validação visual nem reprodução do áudio em dispositivo físico nesta etapa.
+
 ## V0.6 — A coragem da princesa
 
 - Nove torres em três reinos: Castelo Encantado, Reino das Areias e Floresta Encantada. As rotas do deserto foram refeitas.
