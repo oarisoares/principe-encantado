@@ -15,8 +15,8 @@ function normalize(s){
  for(const id of ids()){
   let r=old[id]&&typeof old[id]==='object'?old[id]:{},owned=unique(['real',...(Array.isArray(r.owned)?r.owned.filter(validSkin):[]),...(legacy&&id===owner?oldSkins:[])]);
   const equipped=legacy&&id===owner?oldEquipped:r.skin;
-  let row={owned,skin:owned.includes(equipped)?equipped:'real',towerMissions:Array.isArray(r.towerMissions)?r.towerMissions:[]};
-  M.normalize(row);delete row.missionPins;
+  let row={owned,skin:owned.includes(equipped)?equipped:'real',towerMissions:Array.isArray(r.towerMissions)?r.towerMissions:legacy&&id===owner&&Array.isArray(s.towerMissions)?s.towerMissions:[]};
+  M.normalize(row);delete row.missionPins;let local={towerMissions:row.towerMissions,ownedSkins:row.owned};M.refresh(local);
   s.animalWardrobe[id]=row;
  }
  s.animal=owner;
