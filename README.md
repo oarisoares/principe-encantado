@@ -4,6 +4,14 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.8.3 — Formas secretas, trajes temáticos e recompensas
+
+- Tatu de Pedra: desbloqueado com três selos; recebe 16% menos força de impacto e tem recuperação de atordoamento 25% menor. Coruja Lunar: desbloqueada ao coletar 27 fragmentos acumulados na campanha; gravidade durante a descida reduzida em 30%, com limite de queda reduzido em 9%. Nenhum voo livre. Ambas são formas bônus, equipáveis nas fases revisitadas; as primeiras entradas na campanha mantêm a forma original da história.
+- Duas formas novas com desenhos procedurais próprios, 16 poses de animação por forma. Todas as 14 skins alternativas agora têm acessórios temáticos desenhados nas poses: chapéus, capacetes, máscaras, armaduras, cristais, joias, padrões, bolsas e escudos; parte delas muda também a cor da pele/pelagem. Mantêm-se a skin Real, os IDs, preços, requisitos e propriedade das skins anteriores. São cosméticas, sem mudança de habilidades.
+- Ateliê real: visualizar o traje em qualquer forma desbloqueada antes de comprar/equipar. Até trajes bloqueados podem ser visualizados, mas não adquiridos sem cumprir o requisito. A compra exige ação explícita na prévia e não cobra novamente por traje possuído.
+- Vitrine de heróis com atributos e progresso de desbloqueio; diário de recompensas com revelação animada, opção de equipar ou ver depois. Recompensas já obtidas não precisam ser conquistadas novamente. Save v13 e backup preservam o histórico de revelações; as formas secretas são derivadas das conquistas.
+- Validação simulada: sintaxe dos scripts alterados, 16 verificações integradas, 1.200 combinações de personagem/traje/pose em canvas simulado e 2.100 saltos adjacentes entre plataformas, sem falhas. O teste de saltos não inclui combate; a execução das rotinas de desenho não equivale à inspeção visual. Aparência, enquadramento, performance e partidas reais em iOS, Android e PC seguem pendentes.
+
 ## V0.8.2 — Galeria de selos e missões acompanhadas
 
 - Salão de conquistas dividido em duas abas: nove selos individuais agrupados pelos três reinos e 14 medalhas. Cada selo exibe o estado da torre, progresso e acesso aos desafios quando desbloqueada.
