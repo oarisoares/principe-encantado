@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="0 0 400 360">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#191826"/><stop offset=".48" stop-color="#665464"/><stop offset="1" stop-color="#332c3c"/></linearGradient>
+<linearGradient id="stone"><stop stop-color="#3c3445"/><stop offset=".24" stop-color="#a399a0"/><stop offset=".48" stop-color="#746b7c"/><stop offset=".85" stop-color="#393544"/><stop offset="1" stop-color="#252530"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#7b492c"/><stop offset=".4" stop-color="#f7d78f"/><stop offset=".65" stop-color="#b88242"/><stop offset="1" stop-color="#5d3827"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#7c243a"/><stop offset=".5" stop-color="#b23a42"/><stop offset="1" stop-color="#461728"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffca7c" stop-opacity=".35"/><stop offset="1" stop-color="#ffbd70" stop-opacity="0"/></radialGradient>
+<pattern id="brick" width="80" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H80M0 16H80M0 0V16M40 16V32" stroke="#201b2b" opacity=".35"/><path d="M1 2H79M1 18H79" stroke="#d9c1bc" opacity=".09"/></pattern>
+<pattern id="rug" width="42" height="12" patternUnits="userSpaceOnUse"><path d="M0 6L10 1 21 6 32 11 42 6M21 1L26 6 21 11 16 6Z" stroke="#e4ad62" fill="none" opacity=".55"/></pattern>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="400" height="360" fill="url(#wall)"/><rect width="400" height="300" fill="url(#brick)"/>
+<path d="M40 250V126Q40 50 200 18Q360 50 360 126V250Z" fill="#211d2e" stroke="#9a8490" stroke-width="9"/><path d="M59 249V128Q59 65 200 38Q341 65 341 128V249" fill="none" stroke="#ad9690" stroke-width="3"/>
+<path d="M133 224V100L200 49 267 100V224Z" fill="#32435b" stroke="#c19b70" stroke-width="5"/><path d="M143 100L200 62 257 100V214H143Z" fill="#546c83"/><path d="M200 65V214M143 115H257M143 163H257M143 100L257 214M257 100L143 214" stroke="#242b42" stroke-width="4"/><path d="M200 70L232 115 200 160 168 115Z" fill="#d6af65" opacity=".75"/><path d="M143 163L168 190 143 214M257 163L232 190 257 214" fill="#923d54"/><circle cx="200" cy="115" r="13" fill="#f2dcb0"/>
+<g fill="url(#stone)" stroke="#312c39"><path d="M0 0H39V278H0Z"/><path d="M361 0H400V278H361Z"/><path d="M0 12H46V26H0ZM354 12H400V26H354ZM0 262H47V280H0ZM353 262H400V280H353Z"/><path d="M0 280H57V300H0ZM343 280H400V300H343Z"/></g>
+<g stroke="#c2a899" opacity=".35"><path d="M8 30V258M17 30V258M379 30V258M388 30V258"/></g>
+<g><path d="M69 59H120V157L94 175 69 157Z" fill="url(#red)" stroke="#c69a62" stroke-width="2"/><path d="M280 59H331V157L306 175 280 157Z" fill="url(#red)" stroke="#c69a62" stroke-width="2"/><g fill="url(#gold)" stroke="#573524"><path d="M80 95L84 80 94 91 105 80 109 95 105 104H84Z"/><path d="M291 95L295 80 306 91 316 80 320 95 316 104H295Z"/></g><path d="M77 57H112M288 57H324" stroke="#e2bc78" stroke-width="5"/></g>
+<g stroke="#765638" fill="url(#gold)"><path d="M200 0V29M156 35Q200 65 244 35M156 35V27M178 48V37M222 48V37M244 35V27" stroke-width="3"/><ellipse cx="200" cy="46" rx="49" ry="6"/></g>
+<g fill="#ffe7b2"><ellipse cx="156" cy="23" rx="3" ry="8"/><ellipse cx="178" cy="33" rx="3" ry="8"/><ellipse cx="222" cy="33" rx="3" ry="8"/><ellipse cx="244" cy="23" rx="3" ry="8"/></g>
+<rect x="100" y="0" width="200" height="155" fill="url(#light)"/>
+<rect y="280" width="400" height="80" fill="#332b39"/><rect y="280" width="400" height="20" fill="url(#stone)"/><path d="M0 300H400V324H0Z" fill="url(#red)"/><rect y="300" width="400" height="4" fill="url(#gold)"/><rect y="317" width="400" height="4" fill="url(#gold)"/><rect y="305" width="400" height="12" fill="url(#rug)"/><rect y="324" width="400" height="36" fill="url(#brick)"/><path d="M0 329H400M0 350H400" stroke="#b5a1a3" opacity=".2"/><rect width="400" height="360" filter="url(#noise)" opacity=".065" style="mix-blend-mode:soft-light"/>
+</svg>
