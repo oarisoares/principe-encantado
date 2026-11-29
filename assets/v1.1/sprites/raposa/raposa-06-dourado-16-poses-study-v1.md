@@ -1,6 +1,6 @@
 # Raposa Dourado — study-v1
 
-Status: estudo técnico; não contabilizar como concluído.
+Status: estudo técnico rejeitado visualmente; não contabilizar como concluído.
 Ferramenta: geração de imagem integrada (`image_gen`).
 Referência direta: Raposa Gelado `study-v1`, derivada do atlas original extraído do motor.
 
@@ -21,7 +21,11 @@ Referência direta: Raposa Gelado `study-v1`, derivada do atlas original extraí
 
 Coroa dourada com gema âmbar, capa roxa real com acabamento dourado e símbolo solar; pelagem, anatomia e ações da Raposa preservadas.
 
-## Pendências de aprovação
+## Resultado da comparação oficial
+
+A grade oficial `referencias/modelos/raposa-15-skins.png` foi aberta após a geração. Esta folha usa capa roxa e tratamento de coroa incompatíveis com o manto dourado aprovado; ela não será integrada nem contada.
+
+## Pendências para refazer
 
 - comparar com a referência oficial `Raposa Dourado` do ZIP;
 - testar os 16 estados no motor;

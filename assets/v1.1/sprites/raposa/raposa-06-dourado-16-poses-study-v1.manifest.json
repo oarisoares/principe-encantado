@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
-  "status": "study_pending_official_reference_and_engine_validation",
+  "status": "rejected_visual_mismatch_after_official_reference_comparison",
+  "rejection_reason": "Purple cape and crown treatment diverge from the verified official Dourado gold mantle and ornamentation.",
   "character": "raposa",
   "skin_id": "dourado",
   "skin_order": 6,
@@ -37,7 +38,8 @@
     "anchor_failures": 0,
     "transparent_background": true,
     "engine_tested": false,
-    "official_reference_compared": false,
-    "counted_in_master_progress": false
+    "official_reference_compared": true,
+    "counted_in_master_progress": false,
+    "approved_for_runtime": false
   }
 }

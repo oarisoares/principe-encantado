@@ -174,10 +174,12 @@ Lista mínima:
 - 2 atlas de 16 poses para os estados exigidos pela história.
 - Retratos/cutouts de cinema somente quando não puderem ser derivados dos modelos finais.
 
-## 14. Ordem de execução
+## 14. Arcos de geração e ordem de execução
 
-1. Importar o ZIP e classificar as 90 folhas.
-2. Fechar Raposa 05–15.
+O plano operacional detalhado, com as categorias **aproveitar/testar**, **corrigir/preparar**, **refazer** e **gerar novo**, está em `ARCO-DE-GERACAO-V1.1.md`. Ele substitui a suposição anterior de que a Raposa Gelado local deveria ser apenas aprovada: após a comparação com a grade oficial extraída do handoff, os estudos locais 05–07 foram classificados como visualmente divergentes e não entram na contagem.
+
+1. Triar o ZIP por arcos de geração e classificar as 90 folhas.
+2. Refazer Raposa 05–08 com referência oficial e gerar 09–15; concluir 02–04.
 3. Corrigir pendências do Coelho e do Sapo.
 4. Produzir Coruja, Bruxa e Tatu.
 5. Validar os 90 atlas no motor.

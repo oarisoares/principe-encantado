@@ -1,6 +1,6 @@
 # Raposa Rubi — study-v1
 
-Status: estudo técnico; não contabilizar como concluído.
+Status: estudo técnico rejeitado visualmente; não contabilizar como concluído.
 Ferramenta: geração de imagem integrada (`image_gen`).
 Referência direta: Raposa Dourado `study-v1`, preservando a grade e a continuidade de poses.
 
@@ -15,6 +15,10 @@ Referência direta: Raposa Dourado `study-v1`, preservando a grade e a continuid
 
 Coroa de rubi, capa vinho/crimson com cristais rubi e fecho vermelho; a Raposa e as ações originais permanecem reconhecíveis.
 
-## Pendências
+## Resultado da comparação oficial
+
+A grade oficial `referencias/modelos/raposa-15-skins.png` foi aberta após a geração. Coroa e tratamento do veludo/capa divergem do Rubi aprovado; a folha fica preservada apenas como estudo técnico rejeitado.
+
+## Pendências para refazer
 
 Comparar com a referência oficial do ZIP, conferir continuidade de material e cor com as skins adjacentes e testar os 16 estados no motor antes da aprovação oficial.

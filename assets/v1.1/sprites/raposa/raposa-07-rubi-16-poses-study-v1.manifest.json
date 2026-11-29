@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "status": "study_pending_official_reference_and_engine_validation",
+  "status": "rejected_visual_mismatch_after_official_reference_comparison",
+  "rejection_reason": "Crown and velvet/cape material treatment diverge from the verified official Rubi static reference.",
   "character": "raposa",
   "skin_id": "rubi",
   "skin_order": 7,
   "pose_order": ["idle_0", "idle_1", "idle_2", "idle_3", "run_0", "run_1", "run_2", "run_3", "launch", "jump_rise", "jump_apex", "fall", "land_0", "land_1", "long_idle_reaction", "hurt"],
   "source": {"file": "raposa-07-rubi-16-poses-study-v1-source.png", "width": 1254, "height": 1254, "mode": "rgba", "sha256": "a19802b854dae9e9febd44cfdcacef35456400903354e9a55560b0673ec63be7"},
   "atlas": {"file": "raposa-07-rubi-16-poses-study-v1-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "uniform_scale": 0.35987261146496813, "sha256": "0a1b36a1dce4badd935dbb0207da6b5dfcd79541a04b19d2dce979df20f03c45"},
-  "validation": {"nonempty_frames": 16, "expected_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "engine_tested": false, "official_reference_compared": false, "counted_in_master_progress": false}
+  "validation": {"nonempty_frames": 16, "expected_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "engine_tested": false, "official_reference_compared": true, "counted_in_master_progress": false, "approved_for_runtime": false}
 }

@@ -1,6 +1,6 @@
 # Raposa Gelado — study-v1
 
-Status: estudo técnico; não contabilizar como concluído.
+Status: estudo técnico rejeitado visualmente; não contabilizar como concluído.
 Ferramenta: geração de imagem integrada (`image_gen`).
 Referência direta: atlas original da Raposa extraído de `art-v06.js`.
 
@@ -36,7 +36,11 @@ Constraints: change only the royal outfit/headwear into the Gelado costume; reta
 Avoid: extra or missing frames, duplicated poses, merged cells, weapons, staffs, magic attacks, projectiles, maps, shields, catalogs, checkerboard backgrounds, scenery, shadows outside each sprite, pose order changes, cropping any ears/tail/feet.
 ```
 
-## Pendências de aprovação
+## Resultado da comparação oficial
+
+A grade oficial `referencias/modelos/raposa-15-skins.png` foi aberta após a geração. A tiara/cristais, a construção da capa e a silhueta desta versão não reproduzem o Gelado aprovado; portanto, ela é evidência do pipeline, não candidata de runtime.
+
+## Pendências para refazer
 
 - comparar com a referência oficial `Raposa Gelado` do ZIP;
 - verificar continuidade de cor, cristal, capa e coroa com as outras skins corretas;

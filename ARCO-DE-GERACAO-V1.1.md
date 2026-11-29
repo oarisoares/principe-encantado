@@ -1,0 +1,106 @@
+# Arcos de geração — V1.1
+
+Data da triagem: 29/11/2026
+Base de evidência: `principe-v11-handoff-codex` extraído, manifesto com 58/58 hashes SHA-256 conferidos, três pacotes técnicos extraídos (516 arquivos) e referências estáticas abertas.
+Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente divergente como entrega final.
+
+## Legenda de decisão
+
+| Decisão | Significa |
+| --- | --- |
+| Aproveitar e testar | Arte/atlas completo existe; falta validação no motor, não redesenho. |
+| Corrigir/preparar | Arte-base existe e a lacuna é técnica ou localizada; manter o desenho aprovado. |
+| Refazer | Há conflito de identidade visual, frames semânticos errados, lacuna estrutural ou duplicação que não se resolve com recorte. |
+| Gerar novo | Não há folha V1.1 utilizável. |
+| Referência reutilizável | Material ajuda a compor a entrega, mas não é asset final. |
+
+## Arco 0 — triagem e preservação (concluído)
+
+- [x] ZIP mestre e pasta extraída conferidos; 60 entradas no ZIP externo.
+- [x] 58/58 arquivos declarados no manifesto existem e correspondem ao SHA-256.
+- [x] Pacotes R2, Coelho e Raposa extraídos fora da pasta pública do jogo.
+- [x] A grade oficial `referencias/modelos/raposa-15-skins.png` foi comparada visualmente às criações locais recentes.
+- [x] Estudos locais Raposa Gelado/Dourado/Rubi foram reclassificados: tecnicamente válidos, mas visualmente divergentes da referência oficial; **não integrar e não contabilizar**.
+- [x] O Esmeralda local foi gerado antes da comparação oficial e não foi incorporado ao repositório; descartado como candidato de produção.
+
+## Arco 1 — concluir o que existe para Raposa
+
+### Atualização do arco
+
+- [x] Referência oficial da Raposa aberta e usada como regra de comparação.
+- [x] Gelado v2 criada com referência de traje + folha Real de 16 poses.
+- [x] Gelado v2 normalizada: 16/16 slots, zero duplicatas exatas, âncora y=116.
+- [x] Gelado v2 exportada: atlas WebP lossless + 16 frames WebP lossless, com pixels validados contra o atlas PNG.
+- [ ] Gelado v2 integrada e testada no motor; portanto não conta como concluída ainda.
+
+| Skin/intervalo | Evidência no pacote | Decisão | Trabalho concreto |
+| --- | --- | --- | --- |
+| 01 Real | Atlas completo + 16 frames em `03-raposa-lote1` | Aproveitar e testar | Revisar semântica do slot 15, integrar somente após teste no motor. |
+| 02 Aventureiro | 14 frames preparados; `fall` e `hurt` ausentes; `land1` reaproveita idle | Refazer 3 estados e revisar folha | Criar descida, recuperação e dano distintos, retirar objetos/efeitos indevidos e montar atlas completo. |
+| 03 Ninja | Igual ao Aventureiro: 14 frames; `fall`/`hurt` ausentes; `land1` reaproveita idle | Refazer 3 estados e revisar folha | Mesmo contrato, sem shuriken/pergaminho nos estados comuns. |
+| 04 Mago | Igual ao Aventureiro: 14 frames; `fall`/`hurt` ausentes; `land1` reaproveita idle | Refazer 3 estados e revisar folha | Mesmo contrato, sem cajado/livro/feitiço substituindo salto/pouso/dano. |
+| 05 Gelado | Referência estática oficial existe; study-v1 rejeitada; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
+| 06 Dourado | Referência estática oficial existe; estudo local usa capa violeta em vez do manto dourado aprovado | Refazer folha completa | Priorizar armadura/manto dourado e detalhes da referência. |
+| 07 Rubi | Referência estática oficial existe; estudo local muda coroa e material do traje | Refazer folha completa | Reproduzir veludo rubro, joias e coroa da referência. |
+| 08 Esmeralda | Referência estática oficial existe; nenhum candidato local mantido após a auditoria | Gerar novo | Folha completa com folhas/joias e coroa dourada da referência. |
+| 09–15 Lunar, Solar, Nebulosa, Tesoureiro, Sentinela, Conquistador, Lenda | Apenas retratos estáticos de referência | Gerar novo | Sete folhas completas, uma por skin, na ordem do catálogo. |
+
+**Saída do arco:** 11 atlas completos de Raposa (05–15), três correções de 02–04, manifestos, frames WebP, prévias e QA. A folha Real não será alterada sem necessidade; entra em teste de motor.
+
+## Arco 2 — recuperar e completar Sapo/Coelho
+
+| Grupo | Evidência | Decisão | Trabalho concreto |
+| --- | --- | --- | --- |
+| Sapo 01–10 | Dez folhas individuais com hash conferido, marcadas `art-base; sequence, identity and technical QA pending` | Corrigir/preparar após inspeção por folha | Auditar os 16 estados, aprovar ou listar correções localizadas, recortar/normalizar/exportar. Não redesenhar sem uma divergência demonstrada. |
+| Sapo 11–15 Nebulosa–Lenda | Sem folhas individuais | Gerar novo | Cinco folhas completas guiadas pela grade estática oficial. |
+| Coelho 01–05 | Cinco atlas completos preparados e 80 frames preservados | Aproveitar e testar | Inspeção de semântica/alinhamento e teste de motor antes de integração. |
+| Coelho 06–15 | Dez estudos preservados; checklist e auditoria já registram magia/escudo/chapéu e poses erradas | Refazer folha completa | Corrigir a partir das referências estáticas, não “consertar” por duplicação/recorte. |
+
+## Arco 3 — personagens ainda inexistentes
+
+| Personagem | Estado V1.1 | Decisão | Volume |
+| --- | --- | --- | ---: |
+| Coruja | Só visual estático/referência; runtime tem repetição de estados | Gerar novo | 15 folhas comuns + conjuntos suplementares de bater asas/planar conforme código. |
+| Bruxa | Só visual estático/referência; runtime tem cinco silhuetas efetivas | Gerar novo | 15 folhas comuns + levitação suplementar quando o estado real exigir. |
+| Tatu | Só visual estático/referência; runtime repete vários estados | Gerar novo | 15 folhas comuns + enrolamento/defesa suplementar. |
+
+**Saída do arco:** 45 folhas comuns, 720 slots únicos, mais conjuntos suplementares que não substituem os 16 estados do motor.
+
+## Arco 4 — reaproveitar R2 e construir o Salão/portais
+
+| Material existente | Classificação | O que ainda precisa gerar/corrigir |
+| --- | --- | --- |
+| 38 peças de castelo R2 | Referência reutilizável | Inspecionar recortes e organizar camadas modulares; criar planos contínuos do salão, piso/tapete, luz, partículas e parallax. |
+| 10 portais R2 (abertos/fechados) | Referência reutilizável | Conferir pivôs e gerar loops de abertura, vórtice, teleporte e fechamento. |
+| 10 efeitos mágicos R2 | Referência reutilizável | Separar por uso cosmético/teleporte e completar sequências necessárias. |
+| Conceito de Salão/tileset | Referência reutilizável | Não integrar como tela achatada; produzir tiles/camadas finais após o Arco 3. |
+
+## Arco 5 — espaços, UI e telas (ainda sem assets finais)
+
+| Frente | Material disponível | Decisão |
+| --- | --- | --- |
+| Dez ambientes internos | Capturas e conceitos; nenhuma composição final modular | Gerar novo depois do Salão base. |
+| NPCs | Nenhum lote final identificado | Gerar novo somente para funções existentes no código. |
+| UI kit | Um conceito, não modular nem final | Gerar novo: nine-slice, estados de botão, HUD, ícones, slots, raridade, diálogos e indicadores sem texto gravado. |
+| Telas do jogo | Conceito não canônico + UI runtime atual | Gerar layouts/layers separados, não imagens achatadas; integração só após os assets. |
+
+## Arco 6 — reinos, inimigos, chefes, itens e cinematográficas (ainda sem pacote V1.1)
+
+- [ ] Auditar IDs/ações reais no código antes de desenhar inimigos e chefes.
+- [ ] Gerar parallax e tiles colidíveis separados para Castelo, Areias, Floresta, Celestial e Sombras.
+- [ ] Gerar inimigos por tipo real, com ações implementadas, dano/derrota e efeitos separados.
+- [ ] Gerar cinco chefes pelos IDs e comportamentos reais.
+- [ ] Gerar moedas, gemas, corações, cofres, medalhas, selos e recompensas já existentes.
+- [ ] Gerar cenários/rigs/poses de cada capítulo cinematográfico e o Príncipe/Princesa humanos para narrativa.
+
+## Ordem de produção após a lista
+
+1. Corrigir/refazer Raposa 05–08 contra a grade oficial e completar 09–15.
+2. Fechar as lacunas de Raposa 02–04 e preparar todas as folhas de Raposa.
+3. Auditar/preparar Sapo 01–10; produzir 11–15; corrigir Coelho 06–15.
+4. Produzir Coruja, Bruxa e Tatu completos.
+5. Só então iniciar o Salão, ambientes, UI e os demais arcos 4–6, com a etapa 02.5 verdadeiramente fechada.
+
+## Regra de acompanhamento
+
+Cada item recebe quatro marcas independentes: referência conferida, arte aprovada visualmente, atlas/frame QA, teste no motor. “Concluído” só será usado quando as quatro condições aplicáveis forem verdadeiras.

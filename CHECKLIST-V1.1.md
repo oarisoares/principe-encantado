@@ -117,3 +117,11 @@ Raposa Gelado `study-v1` foi gerada a partir da Raposa original embutida no moto
 ### Raposa Rubi — study-v1
 
 07 Rubi: folha de estudo 4×4 preparada a partir da sequência já validada tecnicamente. Coroa de rubi, capa vinho e fecho/cristais vermelhos; nenhum objeto funcional foi introduzido. Atlas 512×512 com 16 slots não vazios, zero duplicatas exatas e apoio y=116 em todos os frames. Permanece **não contabilizado** até comparação com o ZIP e teste no motor.
+
+### Triagem oficial do handoff — arcos de geração
+
+O ZIP mestre foi localizado, extraído fora da pasta pública e auditado: 58/58 referências declaradas têm hash SHA-256 correspondente; os três pacotes internos totalizam 516 arquivos extraídos. A grade estática oficial da Raposa foi comparada visualmente às criações Codex: Gelado, Dourado e Rubi locais são tecnicamente íntegros, porém divergem de capa, coroa e materiais aprovados e passam a ser **estudos rejeitados**, não contados. O Esmeralda produzido antes dessa comparação não foi incorporado. O plano único de reaproveitar/corrigir/refazer/gerar está em `ARCO-DE-GERACAO-V1.1.md`: Raposa Real reaproveitar/testar; 02–04 completar estados; 05–08 refazer pela referência oficial; 09–15 gerar; Sapo 01–10 auditar/preparar e 11–15 gerar; Coelho 01–05 testar e 06–15 refazer; Coruja, Bruxa e Tatu gerar. A etapa 02.5 permanece aberta e nenhuma contagem oficial muda.
+
+### Raposa Gelado — candidate-v2 preparada
+
+O estudo Gelado anterior permanece rejeitado. A `candidate-v2` foi criada a partir da grade oficial da Raposa (traje Gelado) e da folha oficial Real (anatomia/16 estados). Foram entregues fonte RGBA, atlas PNG 512×512 e exportação de runtime com atlas WebP lossless e 16 frames WebP lossless; QA confirmou 16/16 slots, zero vazios/duplicatas/falhas de âncora e igualdade exata de pixels entre atlas PNG e os WebPs decodificados. Arquivos em `assets/v1.1/sprites/raposa/raposa-05-gelado-16-poses-candidate-v2-*`. A candidata é visualmente alinhada, mas permanece **não contabilizada e não integrada** até teste dos 16 estados no motor.

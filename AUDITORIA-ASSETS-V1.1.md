@@ -85,7 +85,7 @@ As contagens de duplicação acima consideram os pixels finais das 15 skins. Ace
 - Raposa: Real preparado; Aventureiro, Ninja e Mago parciais; Gelado era o próximo item.
 - Coruja, Bruxa e Tatu: sem folhas V1.1 contabilizadas.
 
-O arquivo `principe-v11-handoff-codex.zip` ainda não está disponível dentro do workspace. Os estados acima permanecem derivados do checklist até que os PNGs, WebPs, GIFs, manifestos e hashes do pacote sejam auditados diretamente.
+O arquivo `principe-v11-handoff-codex.zip` foi localizado e extraído fora da pasta pública do jogo em 29/11/2026. O manifesto foi conferido: 58/58 entradas existem e coincidem com seus SHA-256. Os três pacotes internos foram extraídos (516 arquivos). A triagem operacional por arco está em `ARCO-DE-GERACAO-V1.1.md`.
 
 ## Primeira produção Codex
 
@@ -97,7 +97,7 @@ O arquivo `principe-v11-handoff-codex.zip` ainda não está disponível dentro d
 - atlas técnico derivado: 512×512;
 - escala única: `0,35987261146496813`;
 - 16/16 quadros ancorados em y=116;
-- status: **estudo a comparar com a referência oficial**, não contabilizado e não integrado ao motor.
+- status: **rejeitado por divergência visual após comparação com a referência oficial**, não contabilizado e não integrado ao motor. A preparação técnica continua útil somente como evidência de pipeline; a folha artística deve ser refeita.
 
 ## Critérios de classificação ao importar o ZIP
 
