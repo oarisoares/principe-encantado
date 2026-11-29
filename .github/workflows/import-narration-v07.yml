@@ -1,0 +1,42 @@
+name: Import narration v0.7
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-narration-v07.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prince-narration-v07
+  cancel-in-progress: false
+jobs:
+  import-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and compress approved narration
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audio
+          if [ -s audio/narration-v07.mp3 ]; then exit 0; fi
+          url="$(python3 -c 'import json; print(json.load(open("narration-source-v07.json"))["source"])')"
+          case "$url" in https://resource2.heygen.ai/text_to_speech/*) ;; *) echo "Unexpected media origin"; exit 1 ;; esac
+          curl --fail --location --proto '=https' --max-time 90 "$url" -o /tmp/prince-voice.wav
+          ffmpeg -hide_banner -loglevel error -i /tmp/prince-voice.wav -ac 1 -ar 24000 -b:a 48k -y audio/narration-v07.mp3
+          ffprobe -v error -show_entries format=duration -of default=nw=1 audio/narration-v07.mp3
+          test -s audio/narration-v07.mp3
+      - name: Save optimized game asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/narration-v07.mp3
+          if ! git diff --cached --quiet; then
+            git commit -m "Add optimized local narration v0.7"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
