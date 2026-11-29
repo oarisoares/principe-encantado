@@ -68,3 +68,6 @@ Três novas folhas Rubi geradas como estudos; a segunda possui coroa e capa verm
 
 ### Revisão de produção — Coelho Lunar
 09 Lunar: folha individual com 16 poses gerada como estudo, capa índigo com luas e estrelas e detalhes dourados. Revisar chapéu, substituir os dois quadros de conjuração pelos estados de salto exigidos pelo atlas, ajustar aterrissagem, reação e transparência. Não contabilizar como atlas aprovado. Coelho permanece 5/15 preparados; 06–09 são estudos pendentes de correção. Próximo estudo: 10 Solar, uma única folha 4×4. Etapa 02.5 segue aberta.
+
+### Revisão de produção — Coelho Solar
+10 Solar: folha individual de 16 poses gerada como estudo, com ornamentos solares e capa laranja-dourada. Ainda contém chapéu e estados de conjuração em vez da sequência oficial; revisar acessórios, movimentos, recorte e transparência antes da aprovação. Coelho permanece 5/15 preparados; estudos 06–10 pendentes. Próximo estudo: 11 Nebulosa, uma única folha 4×4, mantendo o modelo original. Etapa 02.5 segue aberta.
