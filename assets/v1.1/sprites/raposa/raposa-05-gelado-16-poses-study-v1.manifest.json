@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "study_pending_official_reference_and_engine_validation",
+  "character": "raposa",
+  "skin_id": "gelado",
+  "skin_order": 5,
+  "pose_order": [
+    "idle_0",
+    "idle_1",
+    "idle_2",
+    "idle_3",
+    "run_0",
+    "run_1",
+    "run_2",
+    "run_3",
+    "launch",
+    "jump_rise",
+    "jump_apex",
+    "fall",
+    "land_0",
+    "land_1",
+    "long_idle_reaction",
+    "hurt"
+  ],
+  "source": {
+    "file": "raposa-05-gelado-16-poses-study-v1-source.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "rgba",
+    "sha256": "936bab84d99b722fa74f947ecff4cdd02f2138bb4dc19d48e04f6c52511cba6e"
+  },
+  "atlas": {
+    "file": "raposa-05-gelado-16-poses-study-v1-atlas.png",
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 128,
+    "cell_height": 128,
+    "anchor_x": 64,
+    "anchor_y": 116,
+    "uniform_scale": 0.35987261146496813,
+    "sha256": "36b16f8b63b3074c463d491cd3d5ba3fb1969611617f4e6cc0cc3ecf146c8556"
+  },
+  "validation": {
+    "nonempty_frames": 16,
+    "expected_frames": 16,
+    "duplicate_frame_groups": 0,
+    "anchor_failures": 0,
+    "transparent_background": true,
+    "engine_tested": false,
+    "official_reference_compared": false,
+    "counted_in_master_progress": false
+  }
+}
