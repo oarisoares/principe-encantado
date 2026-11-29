@@ -4,6 +4,14 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.7.1 — Atalho e tela cheia
+
+- PWA instalável em navegadores compatíveis, manifesto, ícones 180/192/512 e service worker sem cache persistente. Internet necessária.
+- iPhone: guia de instalação pelo Safari. Android e PC: confirmação nativa quando disponibilizada pelo navegador, instruções manuais quando não.
+- PC mantém tela cheia pelo botão ou tecla F, além do atalho. Layout usa viewport real e áreas seguras.
+- Cópia/restauração local do progresso, com confirmação antes de substituir o save. Sem sincronização automática.
+- Validação simulada de instalação, tela cheia, backup e detecção de plataforma. Instalação física ainda pendente.
+
 ## V0.7 — Direção de arte e cinema
 
 - Fundos revisados nas nove fases, com paisagem contínua, arquitetura integrada nas margens, menor contraste decorativo e menos partículas. As três etapas do deserto têm paletas próprias e corredor central mais legível.
