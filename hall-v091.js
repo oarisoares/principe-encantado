@@ -23,7 +23,7 @@ function mount(root,opts,act){
  const enter=doc.createElement('button');enter.type='button';enter.className='royal-play';enter.style.cssText='width:100%;min-height:52px;justify-content:center;text-align:center';enter.hidden=true;enter.style.display='none';controls.append(enter);
  const note=doc.createElement('p');note.style.cssText='margin:0;text-align:center;color:#c9b6a0;font-size:12px';note.textContent='Toque no chão ou use as setas para caminhar.';controls.append(note);
  root.append(wrap,controls);
- const c=canvas.getContext('2d');let x=last.x,y=last.y,target=null,near=null,raf=0,prev=0,walking=false,dir=1,held=new Set(),clock=0,stopped=false;
+ const c=canvas.getContext('2d');let x=last.x,y=last.y,target=null,near=null,raf=0,prev=0,walking=false,dir=1,held=new Set(),clock=0,stopped=false,reaction=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function activate(){if(!near)return;last={x,y};act(near.action);}
  enter.addEventListener('click',activate);
@@ -32,7 +32,7 @@ function mount(root,opts,act){
  function up(e){held.delete(e.code);}
  function blur(){held.clear();target=null;}
  window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
- wrap.addEventListener('pointerdown',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();target={x:clamp((e.clientX-r.left)/r.width*100,25,75),y:clamp((e.clientY-r.top)/r.height*100,23,94)};wrap.focus({preventScroll:true});});
+ wrap.addEventListener('pointerdown',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();const px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100;const size=Math.max(46,Math.min(78,r.width*.14));if(Math.abs((px-x)*r.width/100)<size*.48&&(py-y)*r.height/100>-size&&(py-y)*r.height/100<size*.15){reaction=.72;target=null;held.clear();}else target={x:clamp(px,25,75),y:clamp(py,23,94)};wrap.focus({preventScroll:true});});
  function paint(w,h){
  const X=v=>w*v/100,Y=v=>h*v/100;
  let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#30263f');g.addColorStop(1,'#171321');c.fillStyle=g;c.fillRect(0,0,w,h);
@@ -49,10 +49,10 @@ function mount(root,opts,act){
  }
  const size=Math.max(46,Math.min(78,w*.14)),px=X(x),py=Y(y),bob=walking?Math.sin(clock*15)**2*3:0;
  c.fillStyle='#17111f88';c.beginPath();c.ellipse(px,py,size*.29,size*.08,0,0,Math.PI*2);c.fill();
- const frame=walking?4+Math.floor(clock*12)%4:Math.floor(clock*3)%4;
- A.frame(c,opts.animal,frame,px-size/2,py-size*.9-bob,size,size,dir<0,opts.skin);
+ const hop=reaction>0?Math.sin(Math.PI*(1-reaction/.72))*size*.36:0;const frame=reaction>0?8+Math.min(3,Math.floor((1-reaction/.72)*4)):walking?4+Math.floor(clock*12)%4:Math.floor(clock*3)%4;
+ A.frame(c,opts.animal,frame,px-size/2,py-size*.9-bob-hop,size,size,dir<0,opts.skin);if(reaction>0){c.save();c.globalAlpha=Math.min(1,reaction*4);c.fillStyle='#f6b5ca';c.font='bold 18px system-ui';c.textAlign='center';c.fillText('♥',px,py-size-hop-8);c.restore();}
  }
- function tick(now){if(stopped||!root.isConnected){unmount();return;}const dt=prev?Math.min(.05,(now-prev)/1000):0;prev=now;clock+=dt;
+ function tick(now){if(stopped||!root.isConnected){unmount();return;}const dt=prev?Math.min(.05,(now-prev)/1000):0;prev=now;clock+=dt;reaction=Math.max(0,reaction-dt);
  let vx=(held.has('ArrowRight')||held.has('KeyD')?1:0)-(held.has('ArrowLeft')||held.has('KeyA')?1:0),vy=(held.has('ArrowDown')||held.has('KeyS')?1:0)-(held.has('ArrowUp')||held.has('KeyW')?1:0);
  if(target){vx=target.x-x;vy=target.y-y;if(Math.hypot(vx,vy)<1){target=null;vx=vy=0;}}
  let d=Math.hypot(vx,vy);walking=d>0;if(d){if(Math.abs(vx)>.1)dir=vx>0?1:-1;let speed=32*dt,step=target?Math.min(speed,d):speed;x=clamp(x+vx/d*step,25,75);y=clamp(y+vy/d*step,23,94);last={x,y};}
