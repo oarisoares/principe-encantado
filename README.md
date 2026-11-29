@@ -4,6 +4,15 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.8.0 — Habilidades, check-in, minigames e loja de gemas
+
+- Sapo: impulso de salto 735 (antes 830), velocidade 245 e redução de 10% na força de impacto. Coelho: mantém impulso 910 e velocidade 262. Raposa: impulso 775 (antes 875), velocidade 335 e aceleração/frenagem 25% maior. Descrições das habilidades ficam visíveis no guarda-roupa.
+- Check-in diário com ciclo de sete dias: 15, 20, 25, 30, 35, 40 e 60 moedas; gemas extras nos dias 3, 6 e 7 (1, 1 e 2). Uma coleta por dia, horário local, sequência reinicia se faltar um dia.
+- Dois minigames independentes da campanha: Memória das Runas (seis pares, recorde de menor número de jogadas, bônus de 30 moedas na primeira vitória do dia) e Caça ao Tesouro (20 segundos, meta de 12 moedas, maldições subtraem um ponto, bônus de 25 moedas na primeira vitória do dia). Repetições livres, sem multiplicar a recompensa diária.
+- Cinco skins cosméticas com novas cores de capa: Rubi Imperial (4 gemas), Esmeralda (6), Luar de Prata (8), Chama Solar (10), Nebulosa Real (12). O saldo de gemas é calculado separadamente dos fragmentos conquistados na campanha: gastar gemas não reduz recordes nem estrelas. Fragmentos de fases já obtidos contam para o saldo inicial.
+- Progresso local migrado para save v10. Saldo, gastos, check-ins, recordes e compras são preservados no backup. Economia baseada no relógio e armazenamento do aparelho; sem servidor ou sincronização automática entre aparelhos.
+- Validação simulada: 23 verificações de lógica de extras, 7 de interação DOM simulada, 12 de backup, 27 combinações de personagem/torre e 1.260 saltos adjacentes com extremos das plataformas móveis, sem falhas. Esses testes de rota não incluem inimigos ou partida completa. Sintaxe dos sete scripts internos e módulos alterados verificada. Aparência, dificuldade e testes em dispositivos reais pendentes.
+
 ## V0.7.5 — Magia, derrota e corações extras
 
 - Magos chefões no Palácio da Lua e Templo Esmeralda carregam por 0,85 s uma esfera grande e a disparam horizontalmente na direção que estavam mirando. O projétil não persegue o jogador. Saltar por cima do chefe interrompe a carga. Magos comuns não disparam; arqueiros mantêm seus ataques.
