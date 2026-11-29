@@ -10,7 +10,7 @@ const stages=[
  {id:'4-1',name:'Torre dos Ventos',gap:220,count:16,offset:0,guards:[3,7,11],gems:[2,8,13]},
  {id:'4-2',name:'Torre das Estrelas',gap:235,count:17,offset:1,guards:[3,7,11,14],gems:[3,9,14]},
  {id:'4-3',name:'Palácio Celestial',gap:245,count:18,offset:2,guards:[3,7,11,15],gems:[3,9,15]}
-].map(s=>({...s,route:route(s.count,s.offset),branches:[],goal:300,base:300+s.count*s.gap,height:410+s.count*s.gap}));
+].map(s=>({...s,theme:{name:'celestial',sky:['#151a38','#4b548c','#a5b5dc'],dust:'#e0efff'},goalLabel:'PORTAL CELESTIAL',route:route(s.count,s.offset),branches:[],goal:300,base:300+s.count*s.gap,height:410+s.count*s.gap}));
 function supports(t){
  // Auxiliary platforms are deliberately separate from the route and collectibles.
  // They are intended for revisits with characters that cannot double jump.
@@ -24,4 +24,8 @@ function supports(t){
 }
 function validate(){const errors=[];for(const t of stages){if(t.route.length!==t.count||t.gap<200||t.gap>250)errors.push(t.id+': route');for(const [x,w,k] of t.route)if(x<10||x+w>374||w<65||!['moss','moving'].includes(k))errors.push(t.id+': platform');for(const i of [...t.guards,...t.gems])if(i<0||i>=t.count-1)errors.push(t.id+': item');for(const q of supports(t))if(q.x<10||q.x+q.w>374)errors.push(t.id+': support');}return errors;}
 window.PrinceOwlRealmDraft={stages,supports,validate};
+const C=window.PRINCE;
+if(validate().length)throw Error('Invalid celestial routes');
+C.registerWorld({id:'celestial',name:'Reino Celestial',subtitle:'A princesa e os ventos do céu',biome:'celestial',animal:'coruja',film:'celestial',bossName:'GUARDIÃO CELESTIAL',bossHP:5,bossKind:'mago'},stages);
+C.worlds[C.worlds.length-1].protagonist='princess';
 })();
