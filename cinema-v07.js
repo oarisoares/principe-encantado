@@ -62,7 +62,11 @@ function path(d,col,stroke=null,lw=1){let p=new Path2D(d);if(col){c.fillStyle=co
 function line(x,y,xx,yy,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke();}
 function glow(x,y,r,col){rect(x-r,y-r,r*2,r*2,rad(x,y,r,col));}
 function arch(x,y,w,h){return 'M'+x+' '+(y+h)+' V'+(y+w*.6)+' Q'+x+' '+(y+w*.14)+' '+(x+w*.5)+' '+y+' Q'+(x+w)+' '+(y+w*.14)+' '+(x+w)+' '+(y+w*.6)+' V'+(y+h)+' Z';}
-if(!window.PrinceCinemaScenery?.paint(c,kind,run?.key||'',t,u)){
+if(kind.startsWith('owl')){
+ window.PrinceArt.background(c,'celestial',kind==='owlguardian'?2:kind==='owlflight'?1:0,90+q*160,t,W,H,{});
+ const island=(x,y,w)=>{path('M'+x+' '+y+' H'+(x+w)+' L'+(x+w-18)+' '+(y+22)+' L'+(x+w*.52)+' '+(y+39)+' L'+(x+16)+' '+(y+20)+' Z','#49547e','#8195bb',1.4);rect(x,y,w,4,'#d8e9ff');};
+ island(20,ground,180);island(270,ground-12,190);if(kind==='owlflight')island(192,ground-96,94);
+}else if(!window.PrinceCinemaScenery?.paint(c,kind,run?.key||'',t,u)){
 const forest=/fox|promise|princeabduct/i.test(kind);const sky=gradient(0,0,0,H,dark?['#18142e','#54344e','#a26778']:desert?['#9d6578','#eeb081','#ffe4b3']:['#283650','#81677b','#eab48f']);rect(0,0,W,H,sky);
 if(forest&&window.PrinceArt){window.PrinceArt.background(c,'forest',kind==='foxomen'?2:0,80+q*130,t,W,H,{});}else if(desert&&outside&&window.PrinceArt){window.PrinceArt.background(c,'desert',kind==='moonomen'?2:0,60+q*95,t,W,H,{});}else if(outside){let sx=355,sy=68;glow(sx,sy,100,dark?'#d4bcff85':'#ffe1a99b');ellipse(sx,sy,28,28,dark?'#f5e5ee':'#fff0c8');if(dark){for(let j=0;j<39;j++){let x=(j*127+11)%W,y=(j*53+19)%164;c.globalAlpha=.35+.6*Math.abs(Math.sin(t*.7+j));ellipse(x,y,j%8===0?1.5:.65,j%8===0?1.5:.65,'#fff2dc');}c.globalAlpha=1;}
  for(let z=0;z<4;z++){let y=145+z*42,d='M -20 360 L -20 '+y;for(let x=-20;x<=500;x+=20)d+=' L '+x+' '+(y+Math.sin(x/(61+z*14)+z*2+q*.32)*24+Math.cos(x/32+z)*5);d+=' L 500 360 Z';path(d,(desert?['#d0a08a','#b68270','#926052','#674653']:['#756479','#57536f','#3f3e59','#292d49'])[z]);}
@@ -83,8 +87,8 @@ function actor(type,x,y,scale=1,flip=false,moving=false,emotion='normal',action=
  ellipse(0,2,type==='witch'?36:30,5,'#110c2531');c.translate(0,b);
  if(type==='guardian'||type==='moonMage'||type==='emeraldGuard'){let n=type==='guardian'?Math.floor(t*5)%4:8+Math.floor(t*5)%4,sz=type==='guardian'?142:132;if(window.PrinceArt?.frame(c,'enemy',n,-sz/2,-sz*.94,sz,sz,false,'real')){c.restore();return;}}
 
- let animal=['sapo','coelho','raposa'].includes(type);
- if(animal&&window.PrinceArt){let ph=((t*1.38)%1+1)%1,n=motion==='hop'?(ph<.18?8:ph<.45?9:ph<.71?10:ph<.89?11:12):motion==='walk'?4+Math.floor(t*12)%4:motion==='react'?15:Math.floor(t*4)%4;let size=type==='coelho'?122:110;if(window.PrinceArt.frame(c,type,n,-size/2,-size*.94,size,size,false,'real')){c.restore();return;}}
+ let animal=['sapo','coelho','raposa','coruja'].includes(type);
+ if(animal&&window.PrinceArt){let ph=((t*1.38)%1+1)%1,n=motion==='fly'?8+Math.floor(t*9)%4:motion==='hop'?(ph<.18?8:ph<.45?9:ph<.71?10:ph<.89?11:12):motion==='walk'?4+Math.floor(t*12)%4:motion==='react'?15:Math.floor(t*4)%4;let size=type==='coelho'?122:110;if(window.PrinceArt.frame(c,type,n,-size/2,-size*.94,size,size,false,'real')){c.restore();return;}}
  if(['prince','princess','witch'].includes(type)){
   let pose=['cast','reach','react'].includes(motion)||emotion==='sad'?'react':'idle',im=portraits[type+'/'+pose];
   if(im?.naturalWidth){let hh=type==='witch'?190:174,ww=hh*im.naturalWidth/im.naturalHeight;let baseFacesRight=type==='prince'||(type==='princess'&&pose==='react');c.save();if(!baseFacesRight)c.scale(-1,1);
@@ -166,6 +170,21 @@ if(kind==='wedding'){
  actor('witch',xx,yy,1.02,true,true,'normal','float');
  actor(kind==='princeabduct'?'coelho':'princess',xx-77,yy+12,.98,true,true,'normal',kind==='princeabduct'?'react':'reach',smooth(.2,.9));
  magic(xx-42,yy-72,.35+leave*.50);
+}else if(kind==='owlcurse'){
+ let power=Math.sin(Math.PI*cl((u-.12)/.76,0,1)),lift=smooth(.54,.96)*55;
+ actor('coelho',88,F,1,false,false);
+ actor(u<.49?'raposa':'coruja',240,F-18*power-lift,1.3,false,false,'normal',u<.49?'idle':'fly');
+ magic(240,F-65-lift,power);glow(240,F-72-lift,74,'#a8dcff60');
+}else if(kind==='owlflight'){
+ let x=70+340*smooth(.03,.96),y=F-20-112*Math.sin(Math.PI*u)-34*Math.sin(2*Math.PI*u)**2;
+ actor('coruja',x,y,1.18,false,false,'normal','fly');
+ c.save();c.globalAlpha=.5;for(let j=0;j<5;j++){let k=(t*.9+j*.2)%1;line(x-28-k*65,y-25+j*4,x-43-k*65,y-20+j*4,'#d6edff',1.5);}c.restore();
+}else if(kind==='owlguardian'){
+ actor('coruja',115+22*smooth(.02,.7),F-24-12*Math.sin(t*3),1.15,false,false,'normal','fly');
+ let g=window.PrinceCelestialEnemies;
+ if(g)g.draw(c,{boss:true,kind:'mago',id:100,dir:-1,magicCharge:.4},t,273,F-158,150,150);
+ else actor('emeraldGuard',348,F-12,1.18,true,false);
+ magic(353,178,.25+.16*Math.sin(t*3)); 
 }else if(kind==='foxcurse'){
  let power=Math.sin(Math.PI*cl((u-.13)/.69,0,1));actor(u<.53?'princess':'raposa',240,F-power*13,1.12,false,false,'normal',u<.53?'reach':'idle',smooth(.12,.70));magic(240,218,power);glow(240,266,66,'#a5ffc25c');
 }else if(kind==='foxjourney'||kind==='journey'||kind==='rabbitjourney'){
