@@ -4,6 +4,14 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V0.7.4 — Escolha do personagem ao revisitar fases
+
+- Antes do filme de uma torre anterior, ou de uma torre já concluída, o jogador pode escolher entre a forma original da fase e a forma atualmente equipada, quando são diferentes.
+- Se as formas forem iguais, a entrada é direta. A primeira tentativa na fronteira da campanha preserva a transformação narrativa.
+- A escolha vale para a partida e suas novas tentativas; não altera o personagem equipado, as skins, os desbloqueios ou os recordes. O filme permanece o da torre selecionada.
+- Cancelar retorna ao menu ou mapa sem alterar a seleção anterior. Esc também cancela.
+- Sete scripts internos passaram na verificação de sintaxe e 14 verificações simuladas da seleção, continuidade e bloqueios passaram. Inspeção visual em aparelho físico ainda pendente.
+
 ## V0.7.3 — Recuperação após impacto
 
 - Impactos fortes não fatais bloqueiam movimento e salto por 1,10 a 1,45 segundo, proporcionalmente à intensidade do impacto.
