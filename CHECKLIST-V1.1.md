@@ -113,3 +113,7 @@ Raposa Gelado `study-v1` foi gerada a partir da Raposa original embutida no moto
 ### Raposa Dourado — study-v1
 
 06 Dourado: folha de estudo 4×4 criada como continuidade direta da Raposa Gelado, com coroa dourada, capa roxa de acabamento dourado e emblema solar. O atlas 512×512 passou na validação técnica: 16 slots não vazios, zero duplicatas exatas e apoio y=116 em todos os frames. Não contém arma, magia, texto ou cenário. Permanece **não contabilizado** até comparação com a referência oficial do ZIP e teste no motor; a contagem oficial não muda.
+
+### Raposa Rubi — study-v1
+
+07 Rubi: folha de estudo 4×4 preparada a partir da sequência já validada tecnicamente. Coroa de rubi, capa vinho e fecho/cristais vermelhos; nenhum objeto funcional foi introduzido. Atlas 512×512 com 16 slots não vazios, zero duplicatas exatas e apoio y=116 em todos os frames. Permanece **não contabilizado** até comparação com o ZIP e teste no motor.
