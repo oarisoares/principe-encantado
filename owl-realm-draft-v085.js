@@ -1,5 +1,4 @@
-/* Draft realm 4 routes. Not registered in the live campaign until the migration,
-   cinematic, map art and mission counts have been updated together. */
+/* Realm 4 route catalogue, auxiliary platforms and geometry validation. */
 (()=>{
 'use strict';
 const route=(count,offset)=>Array.from({length:count},(_,i)=>{
@@ -23,5 +22,6 @@ function supports(t){
  });
  return out;
 }
-window.PrinceOwlRealmDraft={stages,supports};
+function validate(){const errors=[];for(const t of stages){if(t.route.length!==t.count||t.gap<200||t.gap>250)errors.push(t.id+': route');for(const [x,w,k] of t.route)if(x<10||x+w>374||w<65||!['moss','moving'].includes(k))errors.push(t.id+': platform');for(const i of [...t.guards,...t.gems])if(i<0||i>=t.count-1)errors.push(t.id+': item');for(const q of supports(t))if(q.x<10||q.x+q.w>374)errors.push(t.id+': support');}return errors;}
+window.PrinceOwlRealmDraft={stages,supports,validate};
 })();
