@@ -26,6 +26,7 @@ const specs=C.towers.map(t=>{
  return {totals:n,goals};
 });
 function normalize(s){
+ let pins=Array.isArray(s.missionPins)?s.missionPins:[];s.missionPins=specs.map((t,i)=>typeof pins[i]==='string'&&t.goals.some(g=>g.id===pins[i])?pins[i]:'');
  let old=Array.isArray(s.towerMissions)?s.towerMissions:[];
  s.towerMissions=C.towers.map((_,i)=>{let row={};for(let k of KEYS)row[k]=int(old[i]?.[k]);
   row.bestCoins=Math.min(row.bestCoins,specs[i].totals.coins);row.bestGems=Math.min(3,Math.max(row.bestGems,int(s.bestGems?.[i],3)));row.gems=Math.max(row.gems,row.bestGems);
@@ -33,6 +34,21 @@ function normalize(s){
   return row;});
 }
 function goals(s,i){return (specs[i]?.goals||[]).map(g=>({...g,value:int(s.towerMissions?.[i]?.[g.id]),done:int(s.towerMissions?.[i]?.[g.id])>=g.target}));}
+function togglePin(s,i,id){
+ if(!Number.isInteger(i)||!specs[i]||!Array.isArray(s.missionPins))return false;
+ if(id===''){s.missionPins[i]='';return true;}
+ const g=goals(s,i).find(g=>g.id===id);if(!g)return false;
+ if(s.missionPins[i]===id){s.missionPins[i]='';return true;}
+ if(g.done)return false;s.missionPins[i]=id;return true;
+}
+function tracked(s,i,run=null){
+ let id=s.missionPins?.[i];if(!id)return null;
+ let g=goals(s,i).find(g=>g.id===id);if(!g)return null;
+ let single=id==='bestCoins'||id==='bestGems',current=g.value;
+ if(single&&run&&run.tower===i)current=id==='bestCoins'?int(run.mapCoins):int(run.gems,3);
+ if(g.done)current=g.target;
+ return {...g,single,current:Math.min(g.target,current),best:Math.min(g.value,g.target)};
+}
 function completeCount(s,i){return goals(s,i).filter(g=>g.done).length;}
 function seal(s,i){let g=goals(s,i);return g.length>0&&g.every(x=>x.done);}
 function summary(s){let rows=s.towerMissions||[],sum=k=>rows.reduce((n,r)=>n+int(r?.[k]),0);return {coins:sum('coins'),guards:sum('guards'),mages:sum('mages'),archers:sum('archers'),bosses:sum('bosses'),gems:sum('gems'),attempts:sum('attempts'),wins:sum('wins'),towers:rows.filter(r=>r.wins>0).length,seals:rows.filter((_,i)=>seal(s,i)).length,goals:rows.reduce((n,_,i)=>n+completeCount(s,i),0),totalGoals:specs.reduce((n,x)=>n+x.goals.length,0)};}
@@ -63,5 +79,5 @@ function record(s,kind,data){
  return {newGoals,newSeal:!oldSeal&&seal(s,i),newMedals,skins};
 }
 for(const skin of skinList)if(!C.skins.some(k=>k.id===skin.id))C.skins.push(skin);
-window.PrinceMissions={normalize,specs,goals,completeCount,seal,summary,achievements,refresh,record,skinList};
+window.PrinceMissions={normalize,specs,goals,completeCount,seal,summary,achievements,refresh,record,skinList,togglePin,tracked};
 })();
