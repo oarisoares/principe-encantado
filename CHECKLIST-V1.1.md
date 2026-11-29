@@ -129,3 +129,7 @@ O estudo Gelado anterior permanece rejeitado. A `candidate-v2` foi criada a part
 ### Raposa Dourado — candidate-v2 preparada
 
 O estudo Dourado anterior permanece rejeitado por usar capa violeta. A `candidate-v2` foi refeita com o manto creme/dourado, ombreiras de folhas e coroa da segunda linha/primeira coluna da grade oficial, preservando as 16 ações da folha Real. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e comparados por decodificação: todos os pixels/alfa de exportação correspondem aos recortes do atlas, com 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-06-dourado-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
+
+### Raposa Rubi — candidate-v2 preparada
+
+O estudo Rubi anterior permanece rejeitado por coroa/material incompatíveis. A `candidate-v2` usa a coroa dourada, veludo magenta/rubro, filigrana dourada e fechos rosa/vermelhos da segunda linha/segunda coluna da grade oficial; a folha Real preserva a sequência de ações. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e comparados por decodificação, com pixels/alfa idênticos ao atlas e 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-07-rubi-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.

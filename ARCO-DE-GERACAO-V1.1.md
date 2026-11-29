@@ -32,8 +32,10 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Gelado v2 normalizada: 16/16 slots, zero duplicatas exatas, âncora y=116.
 - [x] Gelado v2 exportada: atlas WebP lossless + 16 frames WebP lossless, com pixels validados contra o atlas PNG.
 - [x] Dourado v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
+- [x] Rubi v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [ ] Gelado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Dourado v2 integrada e testada no motor; portanto não conta como concluída ainda.
+- [ ] Rubi v2 integrada e testada no motor; portanto não conta como concluída ainda.
 
 | Skin/intervalo | Evidência no pacote | Decisão | Trabalho concreto |
 | --- | --- | --- | --- |
@@ -43,7 +45,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | 04 Mago | Igual ao Aventureiro: 14 frames; `fall`/`hurt` ausentes; `land1` reaproveita idle | Refazer 3 estados e revisar folha | Mesmo contrato, sem cajado/livro/feitiço substituindo salto/pouso/dano. |
 | 05 Gelado | Referência estática oficial existe; study-v1 rejeitada; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 06 Dourado | Referência estática oficial existe; study-v1 rejeitada; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
-| 07 Rubi | Referência estática oficial existe; estudo local muda coroa e material do traje | Refazer folha completa | Reproduzir veludo rubro, joias e coroa da referência. |
+| 07 Rubi | Referência estática oficial existe; study-v1 rejeitada; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 08 Esmeralda | Referência estática oficial existe; nenhum candidato local mantido após a auditoria | Gerar novo | Folha completa com folhas/joias e coroa dourada da referência. |
 | 09–15 Lunar, Solar, Nebulosa, Tesoureiro, Sentinela, Conquistador, Lenda | Apenas retratos estáticos de referência | Gerar novo | Sete folhas completas, uma por skin, na ordem do catálogo. |
 
