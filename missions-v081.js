@@ -19,6 +19,7 @@ const specs=C.towers.map(t=>{
  {id:'coins',label:'Moedas coletadas',icon:'coin',target:Math.ceil(n.coins*1.5)},
  {id:'bestCoins',label:'Todas as moedas em uma jogada',icon:'chest',target:n.coins},
  {id:'bestGems',label:'Três fragmentos em uma jogada',icon:'gem',target:3},
+ {id:'gems',label:'Fragmentos coletados',icon:'gem',target:6},
  {id:'attempts',label:'Jogar a torre',icon:'sword',target:3}
  ];
  for(const [k,label,icon] of [['guards','Guardas derrotados','shield'],['mages','Magos derrotados','magic'],['archers','Arqueiros derrotados','bow'],['bosses','Chefão derrotado','crown']])if(n[k])goals.push({id:k,label,icon,target:k==='bosses'?1:n[k]*2});
