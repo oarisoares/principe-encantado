@@ -523,7 +523,7 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 
 
 </script>
-<script src="install-v071.js?v=084"></script>
+<script src="install-v071.js?v=110h1"></script>
 <script src="extras-v080.js?v=081"></script>
 <script src="missions-v081.js?v=082"></script>
 <script src="secrets-v083.js?v=083"></script>
@@ -539,7 +539,7 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 <script src="form-stats-v110.js?v=110f1"></script>
 <script src="hall-v091.js?v=101"></script>
 <script src="hall-v110.js?v=110a2"></script>
-<script src="infinite-v095.js?v=110g1"></script>
+<script src="infinite-v095.js?v=110h1"></script>
 <script src="streaks-v084.js?v=084"></script>
 <script src="splash-v084.js?v=084"></script>
 <script>
@@ -548,8 +548,8 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 'use strict';
 const C=window.PRINCE,G=window.PrinceGame,$=id=>document.getElementById(id),screen=$('screen'),overlay=$('overlay');
 const Art=window.PrinceArt,cinArt=window.PRINCE_CINEMA_ART,dev=/(?:^|[?&])dev=1(?:&|$)/.test(window.location?.search||'');
-const E=window.PrinceExtras,M=window.PrinceMissions,S=window.PrinceSecrets,T=window.PrinceStreaks,P=window.PrinceWardrobe,Q=window.PrinceProgress,F=window.PrinceFreePlay,D=window.PrinceFormStats;const defaults={version:15,streaks:null,rewardSeen:[],missionPins:[],towerMissions:[],coins:0,gemSpent:0,gemBonus:0,dailyDay:0,dailyStreak:0,miniMemoryDay:0,miniTreasureDay:0,miniMemoryBest:0,miniTreasureBest:0,heartUpgrades:0,record:0,bestGems:[],bestTime:[],intro:false,sound:true,music:true,pad:false,narration:true,voiceId:'',unlockedTower:0,lastTower:0,animal:'sapo',skin:'real',ownedSkins:['real'],completedWorlds:[],seenChapters:[]};
-let save={...defaults};try{let x=JSON.parse(localStorage.getItem('principe-encantado-v1')||'null');if(x&&typeof x==='object')save={...defaults,...x};}catch(_){}
+const E=window.PrinceExtras,M=window.PrinceMissions,S=window.PrinceSecrets,T=window.PrinceStreaks,P=window.PrinceWardrobe,Q=window.PrinceProgress,F=window.PrinceFreePlay,D=window.PrinceFormStats;const defaults={version:16,streaks:null,rewardSeen:[],missionPins:[],towerMissions:[],coins:0,gemSpent:0,gemBonus:0,dailyDay:0,dailyStreak:0,miniMemoryDay:0,miniTreasureDay:0,miniMemoryBest:0,miniTreasureBest:0,heartUpgrades:0,record:0,bestGems:[],bestTime:[],intro:false,sound:true,music:true,pad:false,narration:true,voiceId:'',unlockedTower:0,lastTower:0,animal:'sapo',skin:'real',ownedSkins:['real'],completedWorlds:[],seenChapters:[]};
+let save={...defaults};try{const raw=localStorage.getItem('principe-encantado-v1');let x=JSON.parse(raw||'null');if(x&&typeof x==='object'&&!Array.isArray(x)){if((Number(x.version)||0)<16&&!localStorage.getItem('principe-encantado-v1-before-v16')){try{localStorage.setItem('principe-encantado-v1-before-v16',raw);}catch(_){}}save={...defaults,...x};}}catch(_){}
 const worldComplete=i=>save.completedWorlds.includes(C.worlds[i]?.id),availableAnimal=id=>!!C.animals[id]&&C.worlds.some(w=>w.animal===id&&(w.index===0||worldComplete(w.index-1)));
 if(!Array.isArray(save.bestGems))save.bestGems=[Number(save.bestGems)||0];if(!Array.isArray(save.bestTime))save.bestTime=[save.bestTime==null?null:Number(save.bestTime)];
 save.bestGems=Array.from({length:C.towers.length},(_,i)=>Math.max(0,Math.min(3,Number(save.bestGems[i])||0)));
@@ -566,7 +566,7 @@ if(save.version<8&&save.unlockedTower>save.lastTower&&(save.bestTime[save.lastTo
 const legacyVersion=Number(save.version)||0;
 save.seenChapters=Array.isArray(save.seenChapters)?save.seenChapters.filter(x=>typeof x==='string'):[];
 if(save.version<6&&save.lastTower>=3&&save.world1Complete)save.seenChapters.push('desert');
-save.ownedSkins=Array.isArray(save.ownedSkins)?[...new Set(['real',...save.ownedSkins.filter(k=>C.skins.some(x=>x.id===k))])]:['real'];if(!save.ownedSkins.includes(save.skin))save.skin='real';save.coins=Math.max(0,Number(save.coins)||0);save.record=Math.max(0,Math.min(100,Number(save.record)||0));if(save.version<8||typeof save.narration!=='boolean')save.narration=true;save.version=15;E.normalize(save);M.normalize(save);T.normalize(save,C.towers.length);M.refresh(save);S.normalize(save,legacyVersion);if(!availableAnimal(save.animal)||legacyVersion<6&&save.world2Complete)save.animal=C.worlds[C.towers[save.lastTower].worldIndex].animal;save.heartUpgrades=Math.max(0,Math.min(2,Math.floor(Number(save.heartUpgrades)||0)));if(typeof save.voiceId!=='string')save.voiceId='';P.normalize(save);Q.normalize(save);P.refresh(save);F.normalize(save);D.normalize(save);
+save.ownedSkins=Array.isArray(save.ownedSkins)?[...new Set(['real',...save.ownedSkins.filter(k=>C.skins.some(x=>x.id===k))])]:['real'];if(!save.ownedSkins.includes(save.skin))save.skin='real';save.coins=Math.max(0,Number(save.coins)||0);save.record=Math.max(0,Math.min(100,Number(save.record)||0));if(save.version<8||typeof save.narration!=='boolean')save.narration=true;save.version=16;E.normalize(save);M.normalize(save);T.normalize(save,C.towers.length);M.refresh(save);S.normalize(save,legacyVersion);if(!availableAnimal(save.animal)||legacyVersion<6&&save.world2Complete)save.animal=C.worlds[C.towers[save.lastTower].worldIndex].animal;save.heartUpgrades=Math.max(0,Math.min(2,Math.floor(Number(save.heartUpgrades)||0)));if(typeof save.voiceId!=='string')save.voiceId='';P.normalize(save);Q.normalize(save);P.refresh(save);F.normalize(save);D.normalize(save);if(save.transferInfinite&&window.PrinceInfinite.importRecords(save.transferInfinite))delete save.transferInfinite;
 const HEART_PRICE=120,HEART_LIMIT=2;function maxHearts(){return 1+save.heartUpgrades+(worldComplete(1)?1:0);}function syncHearts(){G.setHeartCapacity(maxHearts());}function buyHeart(){if(save.heartUpgrades>=HEART_LIMIT||save.coins<HEART_PRICE)return false;save.coins-=HEART_PRICE;save.heartUpgrades++;syncHearts();persist();return true;}
 let slide=0,result=null,view='home',worldPage=0,filmNarration=false,phaseChoice=null,phaseDetailIndex=0,collectionTab='seals',wardTab='characters',missionTimer=null,runMedals=[],runSkins=[],runForms=[],runGoals=0,runSeal=false,rewardOrigin=null,rewardCurrent=null,skinPreviewId=null,skinPreviewAnimal=null,streakRun=null,streakOutcome=null,freeSession=null,infiniteChoice=null,infiniteRun=null;
 function persist(){P.sync(save);try{localStorage.setItem('principe-encantado-v1',JSON.stringify(save));}catch(_){} $('sideRecord').textContent=`Recorde: ${save.record}% · ${save.coins} moedas`;}
