@@ -37,6 +37,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Lunar v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [x] Solar v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [x] Nebulosa v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
+- [x] Tesoureiro v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [ ] Gelado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Dourado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Rubi v2 integrada e testada no motor; portanto não conta como concluída ainda.
@@ -44,6 +45,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [ ] Lunar v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Solar v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Nebulosa v2 integrada e testada no motor; portanto não conta como concluída ainda.
+- [ ] Tesoureiro v2 integrada e testada no motor; portanto não conta como concluída ainda.
 
 | Skin/intervalo | Evidência no pacote | Decisão | Trabalho concreto |
 | --- | --- | --- | --- |
@@ -58,7 +60,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | 09 Lunar | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 10 Solar | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 11 Nebulosa | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
-| 12–15 Tesoureiro, Sentinela, Conquistador, Lenda | Apenas retratos estáticos de referência | Gerar novo | Quatro folhas completas, uma por skin, na ordem do catálogo. |
+| 12 Tesoureiro | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
+| 13–15 Sentinela, Conquistador, Lenda | Apenas retratos estáticos de referência | Gerar novo | Três folhas completas, uma por skin, na ordem do catálogo. |
 
 **Saída do arco:** 11 atlas completos de Raposa (05–15), três correções de 02–04, manifestos, frames WebP, prévias e QA. A folha Real não será alterada sem necessidade; entra em teste de motor.
 
