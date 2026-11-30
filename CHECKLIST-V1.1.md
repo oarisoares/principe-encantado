@@ -37,7 +37,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 
 ## 04 — Implementação, progressão e validação (0/10 encerradas; 04.1 parcial)
 - [~] **04.1 — Integrar Salão Real:** código na branch, build local com novos assets e motor real; 18/18 verificações passaram. Transferência de assets e QA HTTP/dispositivos pendentes; fallback legado preservado.
-- [ ] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
+- [~] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
 - [ ] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
 - [ ] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
 - [ ] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
@@ -261,7 +261,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Ponto de retomada único: 04.2 — integrar personagens e skins, campanha com forma obrigatória, Modo Livre e progressão individual. A 04.1 foi integrada e testada no build local; transferir e validar os 753 assets na branch para fechar a fase 03 e 04.1, sem regenerar os lotes existentes.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Ponto de retomada único: 04.2.5 — consolidar o Modo Livre e separar suas sessões da campanha.** 04.2.1–04.2.4 possuem implementação inicial na branch; QA real ainda pendente. A transferência dos 753 assets da fase 03/04.1 continua pendente. Não gerar Tatu ou skins adiadas.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
@@ -481,3 +481,12 @@ Lunar e Solar foram normalizadas em 16 poses, atlas 4×4 com âncora y=116 e Web
 
 ### Revisão da Bruxa — exportação Rubi/Esmeralda e Nebulosa local
 A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas pastas runtime-final, 32 frames, dois atlas e dois manifestos. Nebulosa preparada localmente, ainda sem upload. Quatro folhas finais não produzidas em formato utilizável; nenhum catálogo contabilizado. Tatu bloqueado até fechamento da Bruxa por solicitação expressa. Progresso master 12/34; 70/90 conjuntos no GitHub, 68 manifestos, zero integrados.
+
+
+### Checkpoint 04.2.1–04.2.4 (30/11/2026)
+- Implementação inicial de formas canônicas e seleção pós-campanha: cf185aa.
+- Renderizador de 20 atlas: 44db69c, 21b9733, 1b7f6be; 320 verificações simuladas de recorte e 120 de estados.
+- Inventário por forma e migração de direitos compartilhados: f39a366, b8184ef, 14a65ea. Dourado/Lunar aguardam critérios de domínio.
+- Cursor canônico e conclusão ordenada de reinos: fb31a19, 42d4d7c; 52 verificações simuladas da lógica. Revisitas não deslocam o cursor e não repetem desbloqueios de reinos.
+- Torre Infinita e treino aceitam formas já desbloqueadas antes do final. Recordes por forma e seleção dedicada ainda pendentes.
+- Próximo: 04.2.5. QA no navegador, rotas, dispositivos, cinematográficas e transferência de assets pendentes; nenhuma publicação na main.
