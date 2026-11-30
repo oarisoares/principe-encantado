@@ -189,3 +189,7 @@ As folhas prévias do Sapo foram mantidas apenas como referência: embora tenham
 ### Sapo Ninja e Mago — candidate-v2 novo modelo
 
 Ninja e Mago foram reconstruídos na segunda prancha dupla: 16 poses próprias por skin, ninjas sem armas e magos sem cajado, orbe, livro ou conjuração. Ambas as folhas 4×4 passaram em âncora y=116, células vazias/duplicatas e igualdade exata PNG/WebP. Gelado–Lenda continuam pendentes no novo modelo.
+
+### Sapo Gelado e Dourado — candidate-v2 novo modelo
+
+Gelado e Dourado foram reconstruídos na terceira prancha dupla: cristais integrados e manto azul para Gelado, manto cerimonial dourado para Dourado. Cada um tem 16 poses, suporte y=116, atlas 4×4 e 17 WebPs lossless com igualdade exata PNG/WebP. Rubi–Lenda continuam pendentes.
