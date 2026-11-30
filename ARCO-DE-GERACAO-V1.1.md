@@ -93,7 +93,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 ### Atualização do Coelho
 
 - [x] Real e Aventureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Ninja–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
+- [x] Ninja e Mago novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Gelado–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
 
 ### Atualização do Sapo
 
