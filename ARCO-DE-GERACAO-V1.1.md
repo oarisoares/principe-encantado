@@ -40,6 +40,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Tesoureiro v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [x] Sentinela v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [x] Conquistador v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
+- [x] Lenda v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [ ] Gelado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Dourado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Rubi v2 integrada e testada no motor; portanto não conta como concluída ainda.
@@ -50,6 +51,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [ ] Tesoureiro v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Sentinela v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Conquistador v2 integrada e testada no motor; portanto não conta como concluída ainda.
+- [ ] Lenda v2 integrada e testada no motor; portanto não conta como concluída ainda.
 
 | Skin/intervalo | Evidência no pacote | Decisão | Trabalho concreto |
 | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | 12 Tesoureiro | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 13 Sentinela | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 14 Conquistador | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
-| 15 Lenda | Apenas retrato estático de referência | Gerar novo | Uma folha completa guiada pelo catálogo. |
+| 15 Lenda | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 
 **Saída do arco:** 11 atlas completos de Raposa (05–15), três correções de 02–04, manifestos, frames WebP, prévias e QA. A folha Real não será alterada sem necessidade; entra em teste de motor.
 

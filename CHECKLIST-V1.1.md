@@ -161,3 +161,7 @@ A `candidate-v2` segue a terceira célula da terceira linha da grade oficial: pe
 ### Raposa Conquistador — candidate-v2 preparada
 
 A `candidate-v2` segue a quarta célula da terceira linha da grade oficial: manto imperial vermelho com louros dourados, gola clara, peitoral cerimonial dourado, gemas rubi e camadas de louro/plumas douradas nos ombros. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-14-conquistador-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
+
+### Raposa Lenda — candidate-v2 preparada
+
+A `candidate-v2` segue a quinta célula da terceira linha da grade oficial: grande conjunto de plumas claras e douradas com reflexos rosa/ciano, manto lavanda/creme, fechos de gemas azul e magenta e coroa dourada. As plumas são painéis presos ao traje, não uma aura ou efeito separado. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-15-lenda-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
