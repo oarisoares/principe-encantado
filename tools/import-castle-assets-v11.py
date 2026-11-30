@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify and import reviewed V1.1 castle asset packs; no game code changes."""
-import argparse, hashlib, json, subprocess, zipfile
+import argparse, hashlib, json, subprocess, zipfile, xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
 BRANCH = 'codex/v1.1-raposa-gelado'
@@ -8,6 +8,7 @@ PACKS = {
     'hall': ('7611a57380aacbe80ade3866a68329c63ff046136d545bade7d2a1948e5d290d',72),
     'rooms': ('1cfa07090db99631ab35a47c30db66f6c229b87f3d31ff3fc285f50de9075441',30),
     'npcs': ('be6410bd92e33082925b03842635761de28ca345c6b0d789bdab1db76b471d93',20),
+    'ui': ('1d5f305573223779c667131208e8f1cc85b0a3f87c38bef0c0669f403c935de6',32),
 }
 def sha(data): return hashlib.sha256(data).hexdigest()
 
@@ -25,6 +26,24 @@ def read_pack(path, kind):
                 if name in files: raise ValueError(f'Duplicate entry: {name}')
                 files[name] = z.read(name)
         m = json.loads(files[prefix+'manifest.json'])
+        if kind == 'ui':
+            records = m['assets']
+            declared = {prefix+r['file'] for r in records}
+            if len(records) != 35 or len(declared) != 35 or set(files) != declared|{prefix+'manifest.json'}:
+                raise ValueError('UI manifest coverage mismatch')
+            if len(m['icons']) != 32 or len(m['panels']) != 12 or len(m['button_families']) != 8 or m['button_states'] != ['normal','focus','pressed','disabled']:
+                raise ValueError('UI component contract mismatch')
+            if m['lunar_price_gems'] != 1000: raise ValueError('UI Lunar price mismatch')
+            svg_paths = {prefix+'icons/'+name+'.svg' for name in m['icons']}
+            if len(svg_paths) != count or svg_paths != {name for name in files if name.endswith('.svg')}:
+                raise ValueError('UI icon coverage mismatch')
+            for r in records:
+                data=files[prefix+r['file']]
+                if sha(data)!=r['sha256'] or len(data)!=r['bytes']:
+                    raise ValueError(f"UI asset hash mismatch: {r['file']}")
+                if r['file'].endswith('.svg') and ET.fromstring(data).tag != '{http://www.w3.org/2000/svg}svg':
+                    raise ValueError(f"Invalid SVG: {r['file']}")
+            return files
         if kind == 'npcs':
             characters = m['characters']
             if {r['id'] for r in characters} != {'merchant','guard'} or len(characters) != 2: raise ValueError('NPC identity mismatch')
@@ -63,21 +82,23 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--hall',type=Path,required=True); p.add_argument('--rooms',type=Path,required=True)
     p.add_argument('--npcs',type=Path,help='Optional reviewed NPC pack')
+    p.add_argument('--ui',type=Path,help='Optional reviewed UI kit')
     p.add_argument('--root',type=Path,default=Path.cwd()); p.add_argument('--apply',action='store_true')
     a=p.parse_args(); root=a.root.resolve()
     data=read_pack(a.hall,'hall'); data.update(read_pack(a.rooms,'rooms'))
     if a.npcs: data.update(read_pack(a.npcs,'npcs'))
+    if a.ui: data.update(read_pack(a.ui,'ui'))
     for name,raw in data.items():
         dst=root/name
         if not dst.resolve().is_relative_to(root): raise ValueError(f'Unsafe destination {name}')
         if dst.exists() and (not dst.is_file() or dst.read_bytes()!=raw): raise FileExistsError(f'Refusing to overwrite {dst}')
-    counts={ext:sum(n.endswith(ext) for n in data) for ext in ('.webp','.png','.json')}
-    print(f'PASS: {counts[".webp"]} WebP, {counts[".png"]} PNG, {counts[".json"]} JSON, {len(data)} files; exact SHA-256 and CRC checked.')
+    counts={ext:sum(n.endswith(ext) for n in data) for ext in ('.webp','.png','.json','.svg','.css','.html','.md')}
+    print(f'PASS: {counts[".webp"]} WebP, {counts[".png"]} PNG, {counts[".json"]} JSON, {counts[".svg"]} SVG, {counts[".css"]} CSS, {counts[".html"]} HTML, {counts[".md"]} MD, {len(data)} files; exact SHA-256 and CRC checked.')
     if not a.apply: print('Dry run only; no files changed.'); return
     branch=subprocess.check_output(['git','-C',str(root),'branch','--show-current'],text=True).strip()
     if branch!=BRANCH: raise ValueError(f'Expected {BRANCH}; found {branch!r}')
     for name,raw in data.items():
         dst=root/name
         if not dst.exists():dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(raw)
-    print('Imported verified files into the development worktree. Review and commit only assets/v1.1/hall, assets/v1.1/rooms and (if included) assets/v1.1/npcs.')
+    print('Imported verified files into the development worktree. Review and commit only assets/v1.1/hall, assets/v1.1/rooms assets/v1.1/npcs and assets/v1.1/ui (if included).')
 if __name__=='__main__':main()
