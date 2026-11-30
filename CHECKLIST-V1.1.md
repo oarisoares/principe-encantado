@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 1 em andamento e 20 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 2 em andamento e 19 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -23,8 +23,8 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [x] Otimizar PNG/WebP do lote R2: 257 WebP lossless, 22.507.954 bytes; carregamento final na etapa 04.
 
 ## 03 — Produção de artes e conteúdo narrativo (0/11)
-- [~] **03.1 — Salão Real:** primeiro lote modular local com 5 camadas, 63 texturas e plano das 14 entradas. Revisar composição e continuidade, transferir ao GitHub; integração no motor em 04.1.
-- [ ] **03.2 — Dez ambientes internos:** espaços modulares correspondentes às funções existentes.
+- [~] **03.1 — Salão Real:** lote R2 local com 72 WebP, 5 camadas e 14 entradas, composição e continuidade revisadas. Importador testado e versionado; falta transferir binários à branch. Integração no motor em 04.1.
+- [~] **03.2 — Dez ambientes internos:** lote R1 local com 10 composições e 30 camadas WebP. IDs existentes conferidos e portais dinâmicos; revisar acabamento e importar os binários. Não é integração.
 - [ ] **03.3 — NPCs:** identidade visual, movimentos e reações necessárias.
 - [ ] **03.4 — UI Kit definitivo:** botões, painéis, HUD, ícones, moedas, gemas, conquistas, estados bloqueados e desbloqueados.
 - [ ] **03.5 — Telas individuais:** perfil, mapa, seleção de personagem, guarda-roupa reduzido, desafios, loja/recompensas, Cinema Real, Modo Livre, pausa, vitória/derrota e demais telas existentes.
@@ -55,11 +55,27 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [x] [Execução 46467782462](https://github.com/oarisoares/principe-encantado/actions/runs/46467782462) concluída com sucesso; [commit 3db88bf](https://github.com/oarisoares/principe-encantado/commit/3db88bf652187455ae68ee367ee46038953da799) confirmou 20 conjuntos corrigidos e 320 frames. Índice canônico: [assets/v1.1/release-sprites.json](https://github.com/oarisoares/principe-encantado/blob/codex/v1.1-raposa-gelado/assets/v1.1/release-sprites.json). Manifestos individuais incluem origem, SHA-256, posição, âncora, escala e QA. Nenhum asset novo integrado ao motor. As animações de voo/levitação devem ser validadas durante a integração, sem exigir novas skins.
 - [x] Scripts de auditoria e reextração versionados na branch: `tools/audit-release-sprites-v11.py` e `tools/refine-release-sprites-v11.py`. Não repetir o processamento nem gerar novas folhas sem identificar uma falha concreta.
 
-### Entrega parcial 03.1 — Salão Real modular
+### Entrega parcial 03.1 — Salão Real modular R2 (30/11/2026)
 
-Preparado localmente um primeiro lote de composição usando a referência oficial do Salão Real e os assets R2, com cinco camadas separadas: far-wall (0,45), vitrais (0,68), arquitetura próxima (1,0), piso/tapete (1,0) e primeiro plano (1,16). Coordenadas lógicas: altura 360, piso y=300, distância entre ambientes 300, largura de mundo 4.400; módulos de 600 px renderizados a 2x. Mantém 9 entradas de ambientes existentes em hall-v091.js e 5 portais de reinos, estados aberto/bloqueado separados, sem textos gravados nas texturas. Inclui 38 peças arquitetônicas R2, 10 portais, 10 efeitos e 5 camadas novas (63 WebP); layout.json, manifest.json, prévia de composição e README. Verificação de decodificação e integridade ZIP concluída (67 entradas).
+Composição artística local concluída para as 14 entradas reais do corredor: 9 ambientes e 5 portais. Lote ampliado de 63 para 72 WebP (38 peças R2, 10 portais, 10 efeitos, 5 camadas, 9 módulos individuais de entrada). Layout v2 mantém altura lógica 360, chão y=300, espaçamento 300 e mundo 4.400. Portais abertos/bloqueados e efeitos ativos separados, sem nomes gravados nas texturas. Junções da arquitetura, piso e primeiro plano corrigidas; diferença média RGBA pré-multiplicada entre as bordas externas das cinco camadas: far-wall 0,1329, vitrais 0, arquitetura 0, piso 0, primeiro plano 0 (escala 0–255). Todos os 72 WebP decodificados e conferidos por SHA-256, prévias do corredor completo e estados dos portais revisadas. **Arte e empacotamento local prontos; transferência dos binários ao GitHub ainda pendente.** Não confundir com integração no motor.
 
-Pacote local: `principe-v11-salao-real-modular.zip`, SHA-256 `3f2b861a1f24e222cfc4b538e5372e8da69571a968e8970cc3782a69b1985a05` (4.528.099 bytes). A prévia inclui Loja Real, Tesouro Diário, Cinema Real, portal aberto do Castelo e portal bloqueado das Areias. **Não foi enviado ao GitHub nesta sessão**; é um lote candidato, não aprovação definitiva. Próxima ação: recuperar esse pacote, conferir as 63 texturas, ajustar continuidade horizontal e composição de todas as entradas, completar o plano visual e publicar os assets na branch de desenvolvimento. Manter portas, movimento, estados, botão contextual e progressão; integração e testes no motor em 04.1. Não substituir o jogo publicado.
+Pacote canônico de entrega: `principe-v11-salao-real-r2.zip` (8.278.367 bytes, 80 entradas, SHA-256 `7611a57380aacbe80ade3866a68329c63ff046136d545bade7d2a1948e5d290d`). Substitui o pacote modular R1 de 63 texturas, preservado como histórico. Importar somente assets/v1.1/hall/.
+
+### Entrega parcial 03.2 — Dez ambientes internos R1 (30/11/2026)
+
+Compostos localmente dez ambientes a partir das peças oficiais R2: Quarto Real, Galeria dos Reinos, Loja/Guarda-roupa, Galeria de Troféus, Tesouro Diário, Salão de Jogos, Cinema Real, Pátio de Treinamento, Torre Infinita, Configurações/Ajuda. Cada ambiente possui três planos separados (background/middle/foreground), WebP lossless 1280×720; 30 arquivos gráficos e manifesto. Os 10 IDs de ação existentes foram conferidos em index.html; Loja/Guarda-roupa reutiliza ward:shop e o acesso aos heróis existente. A Galeria dos Reinos conserva portais como objetos dinâmicos, e não como imagens abertas gravadas no fundo; o manifesto especifica posição e estados. Os filmes e controles da interface permanecem dinâmicos. **São composições candidatas, não integração nem aprovação artística definitiva.** Revisar variedade, composição e usos da interface antes do fechamento de 03.2.
+
+Pacote canônico: `principe-v11-ambientes-internos-r1.zip` (10.629.298 bytes, 43 entradas, SHA-256 `1cfa07090db99631ab35a47c30db66f6c229b87f3d31ff3fc285f50de9075441`). Importar somente assets/v1.1/rooms/.
+
+**Importação preparada e testada:** [tools/import-castle-assets-v11.py](https://github.com/oarisoares/principe-encantado/blob/codex/v1.1-raposa-gelado/tools/import-castle-assets-v11.py), commit [1a9d86c](https://github.com/oarisoares/principe-encantado/commit/1a9d86c50b99120c31c376ae7d52fbaa6badf7bc). Dry run e aplicação repetida em repositório local de teste passaram: 102 WebP + 3 JSON, 105 arquivos, verificação dos hashes dos dois ZIPs, CRC e manifestos; recusa sobrescrever arquivos divergentes e exige branch correta. No workspace GitHub, com os dois ZIPs recuperados:
+
+```bash
+python tools/import-castle-assets-v11.py --hall /caminho/principe-v11-salao-real-r2.zip --rooms /caminho/principe-v11-ambientes-internos-r1.zip
+# Após PASS, repetir com --apply e conferir git status.
+# Commit somente assets/v1.1/hall e assets/v1.1/rooms; não alterar main nem motor.
+```
+
+**Bloqueio:** conexão GitHub desta sessão permite editar texto, mas não transfere diretamente os binários locais; acesso git de rede no container indisponível. Importador está na branch, mas as 102 texturas ainda não estão lá. Recuperar os dois ZIPs gerados, importar, conferir diretórios e commit, finalizar revisão visual 03.2; então iniciar NPCs (03.3). Não gerar novamente o material já produzido.
 
 ## 05 — Backlog pós-lançamento (não integra os 34 itens)
 
@@ -76,7 +92,7 @@ A tabela antiga de catálogo compartilhado e preços foi substituída pela progr
 
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1 em andamento e 20 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1 e 03.2 em andamento, 19 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -144,7 +160,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Próxima ação única: concluir 03.1 — Salão Real/parallax, a partir do lote modular local identificado na seção de entrega parcial. Não voltar à produção de personagens/skins. Depois avançar a 03.2.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Próxima ação única: importar e verificar os dois pacotes locais (Salão Real R2 e dez ambientes R1) na branch, concluir 03.1 e a revisão visual 03.2; depois iniciar 03.3 — NPCs. Não regenerar as texturas existentes nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
