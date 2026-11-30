@@ -28,6 +28,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 ### Atualização do arco
 
 - [x] Referência oficial da Raposa aberta e usada como regra de comparação.
+- [x] Real oficial V1.1 preservada, normalizada e exportada: 16 slots e WebPs validados.
 - [x] Aventureiro v2 substituiu a folha parcial: 16 estados distintos, atlas e WebPs validados.
 - [x] Ninja v2 substituiu a folha parcial: 16 estados distintos, atlas e WebPs validados.
 - [x] Mago v2 substituiu a folha parcial: 16 estados distintos, atlas e WebPs validados.
@@ -45,6 +46,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Conquistador v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [x] Lenda v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [ ] Gelado v2 integrada e testada no motor; portanto não conta como concluída ainda.
+- [ ] Real oficial V1.1 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Aventureiro v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Ninja v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Mago v2 integrada e testada no motor; portanto não conta como concluída ainda.
@@ -61,7 +63,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 
 | Skin/intervalo | Evidência no pacote | Decisão | Trabalho concreto |
 | --- | --- | --- | --- |
-| 01 Real | Atlas completo + 16 frames em `03-raposa-lote1` | Aproveitar e testar | Revisar semântica do slot 15, integrar somente após teste no motor. |
+| 01 Real | Fonte oficial V1.1 de 16 poses, atlas PNG/WebP e 16 frames WebP preparados | Testar no motor | Fonte com hash oficial preservado; 16/16 slots QA; ainda não integrada. |
 | 02 Aventureiro | Pacote oficial parcial preservado; candidate-v2 completa com referência direta | Testar candidata v2 no motor | 16 estados distintos (inclusive descida, recuperação e dano), atlas PNG/WebP e 16 frames WebP QA; ainda não integrada. |
 | 03 Ninja | Pacote oficial parcial preservado; candidate-v2 completa com referência direta | Testar candidata v2 no motor | 16 estados distintos, sem shuriken/pergaminho; atlas PNG/WebP e 16 frames WebP QA; ainda não integrada. |
 | 04 Mago | Pacote oficial parcial preservado; candidate-v2 completa com referência direta | Testar candidata v2 no motor | 16 estados distintos, sem cajado/livro/feitiço; atlas PNG/WebP e 16 frames WebP QA; ainda não integrada. |
@@ -77,7 +79,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | 14 Conquistador | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 15 Lenda | Referência estática oficial existe; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 
-**Saída do arco:** 11 atlas completos de Raposa (05–15), três correções de 02–04, manifestos, frames WebP, prévias e QA. A folha Real não será alterada sem necessidade; entra em teste de motor.
+**Saída do arco:** 15/15 folhas de Raposa preparadas: Real oficial preservada e 14 candidate-v2 completas. São 15 atlas PNG/WebP e 240 frames WebP (255 arquivos de runtime), todos com 16/16 slots QA. A integração e o teste no motor continuam pendentes para todas as skins; portanto esta preparação não altera a contagem oficial.
 
 ## Arco 2 — recuperar e completar Sapo/Coelho
 

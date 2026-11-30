@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "status": "official_prepared_pending_engine_validation",
+  "character": "raposa",
+  "skin_id": "real",
+  "skin_order": 1,
+  "pose_order": ["idle_0", "idle_1", "idle_2", "idle_3", "walk_0", "walk_1", "walk_2", "walk_3", "launch", "jump_rise", "jump_apex", "fall", "land_0", "land_1", "rest", "hurt"],
+  "references": [{"file": "03-raposa-lote1/sources/real.png", "role": "official V1.1 16-pose source", "sha256": "2f262ed5332ba63d6b8bf8f247e55872a915886e0f9035755458c4fe9a2d02cc"}],
+  "source": {"file": "raposa-01-real-16-poses-official-v1.1-source.png", "width": 1254, "height": 1254, "mode": "rgba", "sha256": "2f262ed5332ba63d6b8bf8f247e55872a915886e0f9035755458c4fe9a2d02cc"},
+  "png_atlas": {"file": "raposa-01-real-16-poses-official-v1.1-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "uniform_scale": 0.35987261146496813, "sha256": "24cf47bb354b1bff15052604a3f2ea3b16cfacc71f42728efeab7e276ad7333f"},
+  "runtime_export": {"directory": "raposa-01-real-16-poses-official-v1.1-runtime", "atlas": "atlas.webp", "atlas_sha256": "dcff26c0685f69d610544cb6a3eae245baae53ad198d5ef5a43875fdc529cd0b", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true},
+  "validation": {"nonempty_frames": 16, "expected_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "counted_in_master_progress": false, "approved_for_runtime": false}
+}

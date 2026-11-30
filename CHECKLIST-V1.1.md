@@ -177,3 +177,7 @@ A folha parcial oficial foi preservada para auditoria, mas a `candidate-v2` comp
 ### Raposa Mago — candidate-v2 completa
 
 A folha parcial oficial foi preservada para auditoria, mas a `candidate-v2` completa assume a produção: chapéu largo índigo/violeta com estrelas douradas, manto estrelado, coroa e fecho de gema magenta da quarta célula da primeira linha; cajado, orbe, livro e conjuração foram corretamente removidos dos 16 estados comuns. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-04-mago-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
+
+### Pacote Raposa — preparação técnica fechada (15/15)
+
+Real oficial V1.1 foi preservada e preparada; Aventureiro, Ninja e Mago passaram de folhas parciais a candidatas completas; Gelado–Lenda estão em `candidate-v2`. As 15 skins têm atlas 4×4 de 16 poses, atlas WebP lossless e 16 frames WebP lossless: **240 frames e 15 atlas (255 WebPs de runtime)**. Todo o conjunto passou em verificação de slots vazios, duplicatas exatas, âncora y=116 e igualdade exata PNG/WebP. A preparação visual está fechada; integração sob fallback e teste no motor continuam pendentes, então a contagem oficial ainda não muda.
