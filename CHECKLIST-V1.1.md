@@ -42,7 +42,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [~] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
 - [~] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
 - [~] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
-- [ ] **04.7 — Atualizar sistema de cinematográficas:** resolver modo + forma + skin + torre + evento; manter continuidade de traje e narrativa, estado pós-final e revelação, crônicas e Cinema Real com cenas desbloqueadas; retomar filme/fase correta, voz/legenda, pular/rever sem duplicar recompensa, sem usar fallback canônico incompatível.
+- [~] **04.7 — Atualizar sistema de cinematográficas:** resolver modo + forma + skin + torre + evento; manter continuidade de traje e narrativa, estado pós-final e revelação, crônicas e Cinema Real com cenas desbloqueadas; retomar filme/fase correta, voz/legenda, pular/rever sem duplicar recompensa, sem usar fallback canônico incompatível.
 - [ ] **04.8 — Testar saves e progressão:** migração sem perda de moedas, gemas, recordes, conquistas e trajes; validar gates, primeira conclusão, contagem por forma, aquisição Lunar e persistência narrativa; saves anteriores devem manter progresso.
 - [ ] **04.9 — Testar iOS, Android e PC:** tela cheia, instalação/atalho PWA, toque/teclado, áudio, cache, desempenho, todos os 20 conjuntos em movimento e todas as formas nas torres em Modo Livre.
 - [ ] **04.10 — Publicar e validar V1.1:** QA de regressão, backup, versão/cache, testes na branch, revisão de todos os bloqueios e publicação somente com autorização.
@@ -519,3 +519,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 ### Checkpoint 04.6 — Torre Infinita (30/11/2026)
 - 9f5aceb / ba55cd6: geração de plataformas com limite de distância e altura por forma, setores de 250 m, dificuldade limitada a 12 níveis, inimigos progressivos, descarte de projéteis distantes, marcos individuais únicos com gemas experimentais.
 - 10.000 verificações de geometria gerada (2.000 por forma), testes de recompensa única e sintaxe. Ledger de marcos incluído na transferência. Sem QA real, novos cenários gráficos, mudança visual de fundo por setor, testes de desempenho prolongado ou aprovação de economia. Próxima implementação 04.7; não publicar main.
+
+
+### Checkpoint 04.7 — narrativa e cinematográficas (30/11/2026)
+- 292c3b7/8bb3230: resolver exato de modo, forma, skin, torre e evento, registro de filmes vistos e catálogo por crônica, integração entrada/avanço do Modo Livre, sem fallback canônico incompatível. 11 verificações simuladas aprovadas, sintaxe válida.
+- e5705b1: epílogo provisório de leitura após a campanha (sapo, bruxa protetora, gancho princesa-urso), registro independente de revelação vista. Não é filme animado ou dublado. Transferência do estado narrativo incluída.
+- Crônicas alternativas sem filmes reais registrados; produção de assets, revisão de prólogo/locução, encenação, conclusão alternativa e QA audiovisual pendentes. Nenhuma decisão sobre contratante, rochas, desfecho ou extensão do arco do urso. Próxima implementação 04.8; não publicar main.
