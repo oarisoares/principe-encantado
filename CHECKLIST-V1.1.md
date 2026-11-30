@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **12/34 macroentregas concluídas no escopo de arte-base/preparação, 1 em andamento e 21 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 1 em andamento e 20 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -14,16 +14,16 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [x] Fichas dos 90 visuais de skins (somente seleção de lançamento será ativa).
 - [x] UI Kit conceitual.
 
-## 02 — Refinamento técnico (5/6)
+## 02 — Refinamento técnico (6/6)
 - [x] Separar sprites individuais do lote R2: 90 visuais estáticos, 96 poses-base, 10 portais, 38 peças de castelo, 10 efeitos.
 - [x] Corrigir transparências do lote exportado.
 - [x] Padronizar escala e ancoragem: skins 256×256 (128,244), poses 128×128 (64,116), portais 384×384 (192,368), efeitos 192×192.
 - [x] Organizar atlas-base R2: seis atlas 4×4, 96 slots, 90 poses de origem distintas, prévias; este é o lote histórico, não a integração final.
-- [~] **02.5 — Fechar somente os 20 atlas de lançamento (320 slots)**: Real, Aventureiro, Dourado e Lunar de Sapo, Coelho, Raposa, Coruja e Bruxa. Todos os 20 têm manifestos e diretórios runtime localizados no GitHub; selecionar a exportação canônica por manifesto, revisar fidelidade, 16 estados, alfa, âncora, escala e WebP; prévias e QA técnico; tratar bater asas/levitação quando necessário. Testar no motor na etapa 04. Não exigir Nebulosa/Tesoureira, skins extras ou Tatu.
+- [x] **02.5 — Fechar somente os 20 atlas de lançamento (320 slots)**: fontes preservadas; recortes e orientação revisados; 20/20 novos candidatos técnicos exportados e enviados ao GitHub (índice assets/v1.1/release-sprites.json). QA visual local e QA automatizado concluídos; teste de animações, bater asas/levitação e integração no motor ficam na etapa 04. Não gerar outras skins agora.
 - [x] Otimizar PNG/WebP do lote R2: 257 WebP lossless, 22.507.954 bytes; carregamento final na etapa 04.
 
 ## 03 — Produção de artes e conteúdo narrativo (0/11)
-- [ ] **03.1 — Salão Real:** camadas contínuas de parallax, piso/tapete, vitrais, luz, primeiro plano e portas/portais.
+- [~] **03.1 — Salão Real:** primeiro lote modular local com 5 camadas, 63 texturas e plano das 14 entradas. Revisar composição e continuidade, transferir ao GitHub; integração no motor em 04.1.
 - [ ] **03.2 — Dez ambientes internos:** espaços modulares correspondentes às funções existentes.
 - [ ] **03.3 — NPCs:** identidade visual, movimentos e reações necessárias.
 - [ ] **03.4 — UI Kit definitivo:** botões, painéis, HUD, ícones, moedas, gemas, conquistas, estados bloqueados e desbloqueados.
@@ -47,6 +47,20 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [ ] **04.9 — Testar iOS, Android e PC:** tela cheia, instalação/atalho PWA, toque/teclado, áudio, cache, desempenho, todos os 20 conjuntos em movimento e todas as formas nas torres em Modo Livre.
 - [ ] **04.10 — Publicar e validar V1.1:** QA de regressão, backup, versão/cache, testes na branch, revisão de todos os bloqueios e publicação somente com autorização.
 
+### Entrega 02.5 — 20 conjuntos de lançamento corrigidos e auditados (30/11/2026)
+
+- [x] Auditoria inicial dos 20 manifestos, fontes, atlas PNG/WebP e 320 frames, com SHA-256, dimensões, alfa, ancoragem e comparação pixel a pixel. [Execução 46466025008](https://github.com/oarisoares/principe-encantado/actions/runs/46466025008) — 20/20 conjuntos aprovados tecnicamente, 320/320 frames.
+- [x] Revisão visual das 20 folhas revelou fragmentos de células adjacentes e recortes de asas da Coruja; quatro poses da Bruxa por traje estavam orientadas para a esquerda (índices 1, 5, 6 e 7).
+- [x] Reextração das 16 poses de cada fonte original por componentes conexos do alfa, com margem antialias, preservação de expressões e espelhamento das poses da Bruxa citadas. Escala comum por personagem nos quatro trajes. Novos candidatos `*-runtime-launch-v1`, sem sobrescrever fontes ou exportações anteriores. Prévia local dos 20 conjuntos revisada; teste no motor continua na etapa 04.
+- [x] [Execução 46467782462](https://github.com/oarisoares/principe-encantado/actions/runs/46467782462) concluída com sucesso; [commit 3db88bf](https://github.com/oarisoares/principe-encantado/commit/3db88bf652187455ae68ee367ee46038953da799) confirmou 20 conjuntos corrigidos e 320 frames. Índice canônico: [assets/v1.1/release-sprites.json](https://github.com/oarisoares/principe-encantado/blob/codex/v1.1-raposa-gelado/assets/v1.1/release-sprites.json). Manifestos individuais incluem origem, SHA-256, posição, âncora, escala e QA. Nenhum asset novo integrado ao motor. As animações de voo/levitação devem ser validadas durante a integração, sem exigir novas skins.
+- [x] Scripts de auditoria e reextração versionados na branch: `tools/audit-release-sprites-v11.py` e `tools/refine-release-sprites-v11.py`. Não repetir o processamento nem gerar novas folhas sem identificar uma falha concreta.
+
+### Entrega parcial 03.1 — Salão Real modular
+
+Preparado localmente um primeiro lote de composição usando a referência oficial do Salão Real e os assets R2, com cinco camadas separadas: far-wall (0,45), vitrais (0,68), arquitetura próxima (1,0), piso/tapete (1,0) e primeiro plano (1,16). Coordenadas lógicas: altura 360, piso y=300, distância entre ambientes 300, largura de mundo 4.400; módulos de 600 px renderizados a 2x. Mantém 9 entradas de ambientes existentes em hall-v091.js e 5 portais de reinos, estados aberto/bloqueado separados, sem textos gravados nas texturas. Inclui 38 peças arquitetônicas R2, 10 portais, 10 efeitos e 5 camadas novas (63 WebP); layout.json, manifest.json, prévia de composição e README. Verificação de decodificação e integridade ZIP concluída (67 entradas).
+
+Pacote local: `principe-v11-salao-real-modular.zip`, SHA-256 `3f2b861a1f24e222cfc4b538e5372e8da69571a968e8970cc3782a69b1985a05` (4.528.099 bytes). A prévia inclui Loja Real, Tesouro Diário, Cinema Real, portal aberto do Castelo e portal bloqueado das Areias. **Não foi enviado ao GitHub nesta sessão**; é um lote candidato, não aprovação definitiva. Próxima ação: recuperar esse pacote, conferir as 63 texturas, ajustar continuidade horizontal e composição de todas as entradas, completar o plano visual e publicar os assets na branch de desenvolvimento. Manter portas, movimento, estados, botão contextual e progressão; integração e testes no motor em 04.1. Não substituir o jogo publicado.
+
 ## 05 — Backlog pós-lançamento (não integra os 34 itens)
 
 - [ ] Tatu como novo personagem jogável, 15 trajes e habilidades específicas; nenhuma produção agora.
@@ -62,7 +76,7 @@ A tabela antiga de catálogo compartilhado e preços foi substituída pela progr
 
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 12/34 macroentregas concluídas (arte-base/preparação); etapa 02.5 em andamento com 20/20 conjuntos candidatos localizados; outras 21 macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1 em andamento e 20 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -126,11 +140,11 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 ### Ordem de trabalho atual
 
 - [ ] Validar critérios adicionais de domínio para Aventureiro/Dourado/Lunar e balancear as fontes recorrentes de gemas; preço Lunar de 1.000 definido.
-- [ ] Consolidar apenas os atlas selecionados (20 combinações/320 slots, Real + três trajes), escolher exportações runtime por manifesto e executar QA visual/técnico. Manter demais 70 combinações no backlog, sem obrigar sua conclusão.
+- [x] Consolidar os atlas selecionados (20 combinações/320 slots) no índice de lançamento; corrigir recortes e conferir QA técnico/visual. Teste no motor reservado à etapa 04. Manter demais 70 combinações no backlog.
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Próxima ação única: concluir 02.5 para os 20 conjuntos selecionados, sem gerar skins adicionais; depois iniciar 03.1 — Salão Real/parallax. Fechar regras de domínio e roteiros na frente correspondente antes da implementação.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Próxima ação única: concluir 03.1 — Salão Real/parallax, a partir do lote modular local identificado na seção de entrega parcial. Não voltar à produção de personagens/skins. Depois avançar a 03.2.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
