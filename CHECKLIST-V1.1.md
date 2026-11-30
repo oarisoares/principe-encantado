@@ -157,3 +157,7 @@ A `candidate-v2` segue a segunda célula da terceira linha da grade oficial: gol
 ### Raposa Sentinela — candidate-v2 preparada
 
 A `candidate-v2` segue a terceira célula da terceira linha da grade oficial: peitoral e ombreiras prata, manto azul-real de acabamento dourado, gola clara e insígnia heráldica flor-de-lis integrada à roupa. A lança e o escudo do retrato estático foram corretamente excluídos dos 16 estados comuns. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-13-sentinela-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
+
+### Raposa Conquistador — candidate-v2 preparada
+
+A `candidate-v2` segue a quarta célula da terceira linha da grade oficial: manto imperial vermelho com louros dourados, gola clara, peitoral cerimonial dourado, gemas rubi e camadas de louro/plumas douradas nos ombros. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-14-conquistador-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
