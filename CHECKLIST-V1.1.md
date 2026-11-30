@@ -261,3 +261,7 @@ Real e Aventureiro foram reconstruídas em prancha dupla a partir da grade ofici
 ### Bruxa Ninja e Mago — candidate-v2 novo modelo
 
 Ninja e Mago foram reconstruídas, normalizadas em 16 poses/atlas 4×4/âncora y=116 e exportadas em WebP lossless. QA confirmou zero vazios, duplicatas ou falhas de âncora e igualdade pixel a pixel em 16 frames. Mago usa `runtime-recovery` completo. Integração/teste de levitação segue pendente.
+
+### Bruxa Gelado e Dourado — candidate-v2 novo modelo
+
+Gelado e Dourado foram normalizadas em 16 poses, atlas 4×4 com âncora y=116 e WebPs lossless. QA confirmou zero vazios, duplicatas e falhas de âncora, além da igualdade pixel a pixel dos 16 frames. Dourado usa `runtime-recovery` completo; integração/teste de levitação segue pendente.
