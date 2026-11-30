@@ -253,3 +253,7 @@ Sentinela (armadura prata/azul, lança cerimonial e escudo azul com flor-de-lis)
 ### Coruja Lenda — candidate-v2 novo modelo
 
 Lenda conclui o pacote técnico de 15 skins da Coruja: asas prismáticas iridescentes, manto claro lavanda, acabamento dourado e gema magenta foram reconstruídos na referência oficial. A folha contém 16 poses, atlas 4×4 com âncora y=116 e WebP lossless. QA confirmou 16/16 slots, zero vazios/duplicatas/falhas de âncora e igualdade exata de pixels/alfa nos 16 frames. A geração técnica das 15 skins está completa; a integração e o teste do estado de bater asas no motor continuam pendentes.
+
+### Bruxa Real e Aventureiro — candidate-v2 novo modelo
+
+Real e Aventureiro foram reconstruídas em prancha dupla a partir da grade oficial: coroa/vestido violeta/cajado de orbe e chapéu de exploradora com óculos, mochila e lenço vermelho. Ambas têm 16 poses, atlas 4×4, âncora y=116 e WebPs lossless; QA confirmou zero slots vazios, duplicatas ou falhas de âncora e igualdade exata entre atlas e 16 frames. Aventureiro usa `runtime-recovery` completo. Integração/teste no motor, incluindo levitação, permanece pendente.
