@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "bruxa",
+  "skin_id": "esmeralda",
+  "skin_order": 8,
+  "source": {
+    "sha256": "68b533ee04bf109ae7766a17fb46f5711182510972cc9df2f24f10b694b051d8"
+  },
+  "png_atlas": {
+    "sha256": "09d3f557cbf765b793621347b6312e6505e47d72946ac9027a80e25a639878e7",
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4,
+    "anchor_y": 116
+  },
+  "runtime_export": {
+    "directory": "bruxa-08-esmeralda-16-poses-candidate-v2-runtime-final",
+    "atlas_sha256": "9108456a29cd320bbed0f1cdb9514488d8e68d9c263d03c6f4bb8a191b05e0cc",
+    "frame_count": 16,
+    "lossless": true,
+    "pixel_match_with_png_atlas": true,
+    "comparison": "all visible RGBA pixels and alpha; invisible RGB canonicalized",
+    "frames": [
+      {
+        "index": 0,
+        "state": "idle0",
+        "file": "frames/00-idle0.webp",
+        "sha256": "66a0dea72f8d5d24474815b97d92d87ffbd1a2fdeb1d260f8ca6406c49b8f327",
+        "bounds": [
+          9,
+          5,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 1,
+        "state": "idle1",
+        "file": "frames/01-idle1.webp",
+        "sha256": "edadfc35716df7fd8ede590714dd7986e6bec9c0a12af49f91c12ffbf46439b4",
+        "bounds": [
+          9,
+          5,
+          120,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 2,
+        "state": "idle2",
+        "file": "frames/02-idle2.webp",
+        "sha256": "6914b9818b15f05775f5c2f3e96dde8514d353c6874a24486866fd2aad3c18ca",
+        "bounds": [
+          9,
+          5,
+          120,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 3,
+        "state": "idle3",
+        "file": "frames/03-idle3.webp",
+        "sha256": "4d3dc7915c070a35fd682dbe52b795278d3a941d625fee0e4ac2a08ae0b6d20e",
+        "bounds": [
+          8,
+          5,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 4,
+        "state": "walk0",
+        "file": "frames/04-walk0.webp",
+        "sha256": "018d5aff8750ae3f5af611d4da5ac40f4ff3396238b5a2c734d705e08e7e82e5",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 5,
+        "state": "walk1",
+        "file": "frames/05-walk1.webp",
+        "sha256": "c5e8f7dcb44a9bb38c7780b51bf73e608159f6add5d46e4146dbc80f5255bbd3",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 6,
+        "state": "walk2",
+        "file": "frames/06-walk2.webp",
+        "sha256": "08a3a29bb2aad39aeaa0a7607e6b69a6edca03c75c83dfb915e08a986f2d1a42",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 7,
+        "state": "walk3",
+        "file": "frames/07-walk3.webp",
+        "sha256": "ecc75123101f3e74b8ec7edfd4b5e5471cd7c1ac02473dad5aa223537144dbcc",
+        "bounds": [
+          11,
+          4,
+          119,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 8,
+        "state": "launch",
+        "file": "frames/08-launch.webp",
+        "sha256": "44ed5a70be38240a7c1aa95c4da0556a59354730851c54ab22a2841faa7ed053",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 9,
+        "state": "rise",
+        "file": "frames/09-rise.webp",
+        "sha256": "3c583ebf82cc26061b63fd94259d93381bf7ba4f796589ecd8b509a22d7ce11c",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 10,
+        "state": "apex",
+        "file": "frames/10-apex.webp",
+        "sha256": "93f37b2b20b4a2b070f97c1e01bb47800882712b9848d0416ea9c8476ba8e652",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 11,
+        "state": "fall",
+        "file": "frames/11-fall.webp",
+        "sha256": "810696288088ad4f80d016edbb590f13f4fdb83745dec72360a8e9503866c128",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 12,
+        "state": "land0",
+        "file": "frames/12-land0.webp",
+        "sha256": "9174e005dc9869dd202eb9f0cc16d5f26a4d540b3f696f932400d71f0122cad2",
+        "bounds": [
+          9,
+          15,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 13,
+        "state": "land1",
+        "file": "frames/13-land1.webp",
+        "sha256": "f52f228af8a69b33a77eab90642aa3102d051a3d10b473e5bc0a8737f22e5785",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 14,
+        "state": "rest",
+        "file": "frames/14-rest.webp",
+        "sha256": "28e341ee91ab8d86949704aeae87845d5fd727e4d9f775ea4a8d6f1a64b09e73",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 15,
+        "state": "hurt",
+        "file": "frames/15-hurt.webp",
+        "sha256": "7e29d9b9b1770f5cbedca90b1ccd01a1ac098d421ec99a890bc391403ec76ca9",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      }
+    ]
+  },
+  "validation": {
+    "nonempty_frames": 16,
+    "duplicate_frame_groups": 0,
+    "anchor_failures": 0,
+    "engine_tested": false,
+    "approved_for_runtime": false
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "bruxa",
+  "skin_id": "rubi",
+  "skin_order": 7,
+  "source": {
+    "sha256": "b81696d82861017616c708f2d88fd9c91a0422ef2d9409eca5df28e972329e1d"
+  },
+  "png_atlas": {
+    "sha256": "15ca680e26401c346edb53bdb73e45ed75d47546ca8f5b5876490fd38de6d3f1",
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4,
+    "anchor_y": 116
+  },
+  "runtime_export": {
+    "directory": "bruxa-07-rubi-16-poses-candidate-v2-runtime-final",
+    "atlas_sha256": "4bd22dad254d35b89e1bcbf659b2abd04c9a87d64a14b11c32d526a0f5e63c5d",
+    "frame_count": 16,
+    "lossless": true,
+    "pixel_match_with_png_atlas": true,
+    "comparison": "all visible RGBA pixels and alpha; invisible RGB canonicalized",
+    "frames": [
+      {
+        "index": 0,
+        "state": "idle0",
+        "file": "frames/00-idle0.webp",
+        "sha256": "58b6f5a65e1fc32488510e6cc189b800067203b4fc281d605d4f8a34cc5a4375",
+        "bounds": [
+          9,
+          5,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 1,
+        "state": "idle1",
+        "file": "frames/01-idle1.webp",
+        "sha256": "3061d39c791e490b6312a69fcd3a57b8137dc8bb334cfc4e564ad7e49763a917",
+        "bounds": [
+          8,
+          5,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 2,
+        "state": "idle2",
+        "file": "frames/02-idle2.webp",
+        "sha256": "1b6833714efa19de6420216fbc68b68aff0d3bd75a8f3206495771d5cd4cf338",
+        "bounds": [
+          8,
+          5,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 3,
+        "state": "idle3",
+        "file": "frames/03-idle3.webp",
+        "sha256": "d98d9ae603f0563ac1230cba66037ee87f8e0636c7e0c133d47b439b83b22fdd",
+        "bounds": [
+          8,
+          5,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 4,
+        "state": "walk0",
+        "file": "frames/04-walk0.webp",
+        "sha256": "bf30b741a576eefe8ff9332a5030ccabad415c0f2079824d43eb35d60289d04b",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 5,
+        "state": "walk1",
+        "file": "frames/05-walk1.webp",
+        "sha256": "0ca36626d7fd8e73139c7cc744c59c314060f553aba87f8f268c9f8ea0b49bda",
+        "bounds": [
+          10,
+          4,
+          120,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 6,
+        "state": "walk2",
+        "file": "frames/06-walk2.webp",
+        "sha256": "f7d3d1d651f324a98b44399faff4e972a2998f4f2e4cf825b8294cb65ff06cdd",
+        "bounds": [
+          10,
+          4,
+          120,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 7,
+        "state": "walk3",
+        "file": "frames/07-walk3.webp",
+        "sha256": "f8d9ece2bbde69e595f1306643db465964cca033c68af63a1b95d145893bdc25",
+        "bounds": [
+          11,
+          4,
+          119,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 8,
+        "state": "launch",
+        "file": "frames/08-launch.webp",
+        "sha256": "ddbcd77ddc194f45f6b8e3ff5bff9be234b186e5b687e3184935100d07949563",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 9,
+        "state": "rise",
+        "file": "frames/09-rise.webp",
+        "sha256": "a69aa92f2f066151aa5c7fa5d1b631d760cecc4d5f72357d02027e25eb401d1b",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 10,
+        "state": "apex",
+        "file": "frames/10-apex.webp",
+        "sha256": "7716c478cce8ad48cf0c52dcb20bac1a0c04cc2c3e70962c6c1e40b8abcdf301",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 11,
+        "state": "fall",
+        "file": "frames/11-fall.webp",
+        "sha256": "0110f9364b0c6f6d2d6bcd15a35e1ffe66523f71ac7c291a22e6fcf07e8945d7",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 12,
+        "state": "land0",
+        "file": "frames/12-land0.webp",
+        "sha256": "f3dda6ffb8db31a1f93501c1da05e7638f4c7c804f0a3cdd66574e6d324e3971",
+        "bounds": [
+          9,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 13,
+        "state": "land1",
+        "file": "frames/13-land1.webp",
+        "sha256": "82cd06c896531851830271084d25fc4942fc703a5d6fa29909b72eaa2ce755a8",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 14,
+        "state": "rest",
+        "file": "frames/14-rest.webp",
+        "sha256": "fe6c8b9bcbb4650df4bc10d25178853bfc6c2216849c510971c83e4e0f92092f",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      },
+      {
+        "index": 15,
+        "state": "hurt",
+        "file": "frames/15-hurt.webp",
+        "sha256": "969abf120ff0c7d65166d33280ba24833ec86920fa7b5c7a52aac8365b7e6435",
+        "bounds": [
+          8,
+          4,
+          121,
+          117
+        ],
+        "support_y": 116
+      }
+    ]
+  },
+  "validation": {
+    "nonempty_frames": 16,
+    "duplicate_frame_groups": 0,
+    "anchor_failures": 0,
+    "engine_tested": false,
+    "approved_for_runtime": false
+  }
+}
