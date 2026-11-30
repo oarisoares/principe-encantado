@@ -95,7 +95,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Real e Aventureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Ninja e Mago novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Gelado e Dourado novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Rubi–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
+- [x] Rubi e Esmeralda novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Lunar–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
 
 ### Atualização do Sapo
 
