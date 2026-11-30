@@ -1,0 +1,21 @@
+name: Export V1.1 existing artwork and runtime references
+on:
+  push:
+    branches: ['codex/v1.1-raposa-gelado']
+    paths:
+      - '.github/workflows/export-v11-art-references.yml'
+      - 'tools/export-v11-art-references.cjs'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/export-v11-art-references.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v11-source-export
+          path: v11-source-export/
+          retention-days: 30
