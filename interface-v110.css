@@ -1,0 +1,29 @@
+/* 04.3 royal interface system, scoped to menus. */
+.overlay:not(.home-view) .game-page{--royal-gold:#e8c477;--royal-ink:#fff1d4;--royal-muted:#c9b9d5;color:var(--royal-ink);min-width:0}
+.v11-section{margin:14px 0;padding:12px;border:1px solid #98764d80;border-radius:15px;background:linear-gradient(145deg,#392a43d9,#211a31f5);min-width:0}
+.v11-section h3{margin:0 0 9px;font:700 18px Georgia,serif;color:#f6dca3}
+.v11-note{color:#d6c9df;font-size:12px;line-height:1.5;margin:6px 0 12px}
+.v11-chip{display:inline-flex;align-items:center;justify-content:center;max-width:100%;font-size:10px;line-height:1.25;padding:5px 8px;border-radius:12px;border:1px solid #b49a6a80;background:#231a31;color:#eadbbd;white-space:normal}
+.v11-chip.open{border-color:#9bbf99;color:#cbe8bb}.v11-chip.locked{color:#e5bed4;border-color:#9a6c91}
+.v11-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px!important;min-height:126px;overflow-wrap:anywhere}
+.v11-card b,.v11-card small{max-width:100%;white-space:normal;line-height:1.35}
+.v11-card.selected{outline:2px solid #f2cf83;outline-offset:-2px}
+.v11-card:disabled{opacity:.65;filter:saturate(.5)}
+.v11-meter{width:100%;margin:8px 0;text-align:left;font-size:12px;color:#e9d8c2}
+.v11-meter>div:first-child{display:flex;justify-content:space-between;gap:6px}
+.v11-track{height:7px;background:#171220;border-radius:20px;overflow:hidden;border:1px solid #80674d66;margin-top:5px}
+.v11-track i{display:block;height:100%;background:linear-gradient(90deg,#987044,#f4d38a);border-radius:20px}
+.v11-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v11-action{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.v11-quick{position:absolute;top:54px;right:8px;z-index:5;max-width:min(230px,70vw);background:#21192ef2;border:1px solid #c5a36c;border-radius:12px;color:#f6e4c3;padding:7px;pointer-events:auto}
+.v11-quick summary{cursor:pointer;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.v11-quick .v11-actions{max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.v11-quick .btn{font-size:11px;padding:8px 5px}
+.v11-quick:not([open]) .v11-actions{display:none}
+.game-page button:focus-visible,.v11-quick button:focus-visible{outline:3px solid #fff0b7;outline-offset:2px}
+.game-page .page-header{min-width:0}.game-page .page-header h2{overflow-wrap:anywhere}
+.v11-section .ward-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v11-section .ward-portrait{object-fit:contain;width:100%;height:90px;max-width:110px}
+.v11-section .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:360px){.v11-section{padding:9px}.v11-card{min-height:115px}.v11-actions{gap:5px}.v11-quick{top:48px}.v11-section .ward-portrait{height:72px}}
+@media(prefers-reduced-motion:reduce){.game-page .reward-rays,.game-page .reward-sparks,.game-page .skin-display-orbit{animation:none!important}}
