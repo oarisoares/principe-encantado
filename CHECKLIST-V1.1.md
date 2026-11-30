@@ -39,7 +39,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [~] **04.1 — Integrar Salão Real:** código na branch, build local com novos assets e motor real; 18/18 verificações passaram. Transferência de assets e QA HTTP/dispositivos pendentes; fallback legado preservado.
 - [~] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
 - [~] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
-- [ ] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
+- [~] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
 - [ ] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
 - [ ] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
 - [ ] **04.7 — Atualizar sistema de cinematográficas:** resolver modo + forma + skin + torre + evento; manter continuidade de traje e narrativa, estado pós-final e revelação, crônicas e Cinema Real com cenas desbloqueadas; retomar filme/fase correta, voz/legenda, pular/rever sem duplicar recompensa, sem usar fallback canônico incompatível.
@@ -504,3 +504,8 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - 38d3f6f: componentes compartilhados; 3b3449f: CSS responsivo de menus; 53ad207: navegação, guarda-roupa, mapa e perfil; e43d6ef: seletores de modos e Cinema Real.
 - 04.3.1–04.3.10: integração inicial de UI, sem substituir assets ausentes. Biblioteca de 20 crônicas mostra progresso, não oferece filmes ainda inexistentes. Dourado/Lunar mantêm requisitos pendentes; cerimônias individuais e QA visual/funcional continuam abertas.
 - 27 verificações estáticas e simuladas aprovadas nesta rodada. Sem testes reais de navegador/dispositivos. Próxima implementação: 04.4. Sem publicação na main.
+
+
+### Checkpoint 04.4 — geometria (30/11/2026)
+- bbf351d: auditoria geométrica das 75 combinações de rota/forma; 75/75 sem falha no modelo analítico, 204 ocorrências de plataformas auxiliares (somadas por combinação). Não equivale a teste de colisão em tempo real, combate ou coleta lateral.
+- Integração no gerador de torres; IDs, rotas originais, inimigos, HP e itens preservados. Assets de cenário, tilesets e inimigos da fase 03 ainda indisponíveis na branch (assets/v1.1 contém somente sprites e índice). QA real e importação continuam pendentes. Não publicar.
