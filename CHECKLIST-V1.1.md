@@ -209,3 +209,7 @@ Nebulosa e Tesoureiro foram reconstruídos na sexta prancha dupla, normalizados 
 ### Sapo Sentinela e Conquistador — candidate-v2 novo modelo
 
 Sentinela e Conquistador foram reconstruídos na sétima prancha dupla, normalizados no mesmo contrato e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Lenda permanece pendente.
+
+### Sapo Lenda — candidate-v2 novo modelo
+
+Lenda foi reconstruída em folha 4×4, normalizada no mesmo contrato e validada: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. A geração técnica das 15 skins do Sapo está concluída; a integração no motor continua pendente.
