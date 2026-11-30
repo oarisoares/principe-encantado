@@ -1,62 +1,68 @@
 # O Príncipe Encantado — A Jornada das Torres
-## Checklist master V1.1 · 30/11/2026
-Versão do código: V1.0.1 Beta. Etapa 02.5 em produção na branch do Codex; inventário auditado em 30/11/2026. Nenhum novo atlas integrado ao motor.
-Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Arte conceitual não significa integração.
+## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
+
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **12/34 macroentregas concluídas no escopo de arte-base/preparação, 1 em andamento e 21 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+
+Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
 ## 01 — Assets gráficos existentes (7/7 arte-base)
-- [x] Conceito do Salão Real
-- [x] Tileset de arquitetura
-- [x] Portais dos cinco reinos
-- [x] Efeitos de teletransporte
-- [x] Seis personagens principais
-- [x] Fichas dos 90 visuais de skins
-- [x] UI Kit conceitual
+- [x] Conceito do Salão Real.
+- [x] Tileset de arquitetura.
+- [x] Portais dos cinco reinos.
+- [x] Efeitos de teletransporte.
+- [x] Conceitos dos seis personagens (cinco jogáveis no lançamento; Tatu arquivado).
+- [x] Fichas dos 90 visuais de skins (somente seleção de lançamento será ativa).
+- [x] UI Kit conceitual.
 
-## 02 — Refinamento técnico (5/6 concluídos no escopo técnico)
-- [x] Separar sprites individuais: lote existente útil, 90 skins estáticas, 96 poses-base, 10 portais, 38 peças do castelo e 10 efeitos.
-- [x] Corrigir transparências do lote exportado; conferência visual e verificação de alfa.
+## 02 — Refinamento técnico (5/6)
+- [x] Separar sprites individuais do lote R2: 90 visuais estáticos, 96 poses-base, 10 portais, 38 peças de castelo, 10 efeitos.
+- [x] Corrigir transparências do lote exportado.
 - [x] Padronizar escala e ancoragem: skins 256×256 (128,244), poses 128×128 (64,116), portais 384×384 (192,368), efeitos 192×192.
-- [x] Organizar atlas de animações (R2): 6 atlas 4×4, 96 slots, 90 poses de origem distintas no total. Ordem de 16 estados conferida com costumes-v083.js, escala uniforme por personagem, y=116 verificado em todos os frames. Seis GIFs de prévia local. Capa do sapo e coelho ajustada para violeta; bruxa com cabelo prateado e 6 slots reutilizados. Fidelidade artística final na adaptação das skins; teste no motor na etapa 04.
-- [~] Preparar e revisar os atlas das skins selecionadas para a primeira versão; os 90 visuais e 70 candidatos anteriores permanecem arquivados para expansões. Ver ponto de retomada.
-- [x] Otimizar PNG/WebP do lote: 257 WebP lossless, 22.507.954 bytes, todos decodificados com alfa. Otimização do carregamento fica na etapa 04.
+- [x] Organizar atlas-base R2: seis atlas 4×4, 96 slots, 90 poses de origem distintas, prévias; este é o lote histórico, não a integração final.
+- [~] **02.5 — Fechar somente os 20 atlas de lançamento (320 slots)**: Real, Aventureiro, Dourado e Lunar de Sapo, Coelho, Raposa, Coruja e Bruxa. Todos os 20 têm manifestos e diretórios runtime localizados no GitHub; selecionar a exportação canônica por manifesto, revisar fidelidade, 16 estados, alfa, âncora, escala e WebP; prévias e QA técnico; tratar bater asas/levitação quando necessário. Testar no motor na etapa 04. Não exigir Nebulosa/Tesoureira, skins extras ou Tatu.
+- [x] Otimizar PNG/WebP do lote R2: 257 WebP lossless, 22.507.954 bytes; carregamento final na etapa 04.
 
-## 03 — Novas artes (0/11)
-- [ ] Fundos em parallax do salão
-- [ ] Dez ambientes internos do castelo
-- [ ] NPCs e suas animações
-- [ ] Componentes definitivos da interface
-- [ ] Telas individuais do jogo
-- [ ] Tilesets dos cinco reinos
-- [ ] Inimigos dos cinco reinos
-- [ ] Cinco chefões
-- [ ] Itens e recompensas
-- [ ] Cenários cinematográficos
-- [ ] Príncipe e princesa em forma humana
+## 03 — Produção de artes e conteúdo narrativo (0/11)
+- [ ] **03.1 — Salão Real:** camadas contínuas de parallax, piso/tapete, vitrais, luz, primeiro plano e portas/portais.
+- [ ] **03.2 — Dez ambientes internos:** espaços modulares correspondentes às funções existentes.
+- [ ] **03.3 — NPCs:** identidade visual, movimentos e reações necessárias.
+- [ ] **03.4 — UI Kit definitivo:** botões, painéis, HUD, ícones, moedas, gemas, conquistas, estados bloqueados e desbloqueados.
+- [ ] **03.5 — Telas individuais:** perfil, mapa, seleção de personagem, guarda-roupa reduzido, desafios, loja/recompensas, Cinema Real, Modo Livre, pausa, vitória/derrota e demais telas existentes.
+- [ ] **03.6 — Tilesets e cenários:** cinco reinos, 15 torres, plataformas e camadas visuais, incluindo caminhos viáveis para todas as formas no pós-jogo.
+- [ ] **03.7 — Inimigos dos cinco reinos:** sprites e movimentos compatíveis com comportamentos reais do motor.
+- [ ] **03.8 — Cinco chefões da campanha principal:** design, estados, dano e derrota; princesa-urso é conteúdo da continuação, cuja extensão no lançamento ainda será definida.
+- [ ] **03.9 — Itens e recompensas:** moedas, gemas, corações, baús, selos, medalhas, efeitos de coleta e cerimônias.
+- [ ] **03.10 — Roteiros, cinematográficas e áudio:** revisar campanha canônica, produzir revelação pós-final da bruxa protetora e origem do sapo; desenvolver crônicas próprias das formas e skins selecionadas (planejamento de 20 crônicas + campanha principal), com continuidade da princesa-urso, abertura, transições, chefes e desfecho coerentes. Planejar assets compartilháveis, vozes e legendas sem repetir cenas incompatíveis. Definir extensão do arco do urso antes de fechar os roteiros.
+- [ ] **03.11 — Príncipe e princesa humanos:** modelos e poses de cinema coerentes com a verdadeira origem do príncipe e com o mistério inicial.
 
-## 04 — Implementação e validação (0/10)
-- [ ] Integrar novos gráficos ao salão
-- [ ] Integrar personagens e skins
-- [ ] Reformular interfaces
-- [ ] Atualizar as 15 torres
-- [ ] Refinar habilidades e combate
-- [ ] Atualizar Torre Infinita
-- [ ] Atualizar cinematográficas
-- [ ] Testar saves existentes
-- [ ] Testar no iOS, Android e PC
-- [ ] Publicar e validar V1.1
+## 04 — Implementação, progressão e validação (0/10)
+- [ ] **04.1 — Integrar Salão Real:** exploração lateral em tela cheia, câmera, portas físicas, portais e botão de interação por proximidade, respeitando os desbloqueios.
+- [ ] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
+- [ ] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
+- [ ] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
+- [ ] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
+- [ ] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
+- [ ] **04.7 — Atualizar sistema de cinematográficas:** resolver modo + forma + skin + torre + evento; manter continuidade de traje e narrativa, estado pós-final e revelação, crônicas e Cinema Real com cenas desbloqueadas; retomar filme/fase correta, voz/legenda, pular/rever sem duplicar recompensa, sem usar fallback canônico incompatível.
+- [ ] **04.8 — Testar saves e progressão:** migração sem perda de moedas, gemas, recordes, conquistas e trajes; validar gates, primeira conclusão, contagem por forma, aquisição Lunar e persistência narrativa; saves anteriores devem manter progresso.
+- [ ] **04.9 — Testar iOS, Android e PC:** tela cheia, instalação/atalho PWA, toque/teclado, áudio, cache, desempenho, todos os 20 conjuntos em movimento e todas as formas nas torres em Modo Livre.
+- [ ] **04.10 — Publicar e validar V1.1:** QA de regressão, backup, versão/cache, testes na branch, revisão de todos os bloqueios e publicação somente com autorização.
 
-## Economia de skins — proposta histórica (substituída pelo novo escopo; não implementar automaticamente)
-Preservar todos os trajes já possuídos e os 15 IDs. Compra continua compartilhada entre formas e exclusivamente cosmética. Preços propostos para balanceamento, ainda não aplicados ao motor:
-- Real: gratuito.
-- Aventureiro: 180 moedas; Ninja: 450 moedas; Mago: 850 moedas.
-- Gelado: 1.600 moedas OU 18 gemas; Dourado: 2.400 moedas OU 28 gemas; Rubi: 3.500 moedas OU 40 gemas; Esmeralda: 5.000 moedas OU 55 gemas.
-- Lunar: 65 gemas; Solar: 95 gemas; Nebulosa: 150 gemas (exclusivas por gemas).
-- Tesoureiro, Sentinela, Conquistador e Lenda: exclusivas de conquistas. Preservar recompensas já obtidas; revisar desafios novos e metas de 15 torres antes da publicação.
-- Mostrar raridade, preço e opção de moeda na prévia; confirmar compra e descontar somente a moeda escolhida. Gemas obtidas por jogo, não dinheiro real. Balancear com 45 fragmentos únicos e 4 gemas por ciclo diário de sete dias; verificar tempo de obtenção. Não alterar física nem propriedade das skins.
- 
+## 05 — Backlog pós-lançamento (não integra os 34 itens)
+
+- [ ] Tatu como novo personagem jogável, 15 trajes e habilidades específicas; nenhuma produção agora.
+- [ ] 11 skins adicionais por cada um dos cinco personagens: Ninja, Mago, Gelado, Rubi, Esmeralda, Solar, Nebulosa, Tesoureiro, Sentinela, Conquistador, Lenda. Preservar todos os arquivos e IDs. Ordem de expansões e valores ainda a definir.
+- [ ] Bruxa Nebulosa e Tesoureira locais: preservar e transferir/revisar quando entrarem em produção de expansão; últimos três trajes da Bruxa ficam adiados. Coruja Rubi e Esmeralda: recuperar manifestos na expansão, sem duplicar artes.
+- [ ] Novas crônicas e cinematográficas das skins adiadas, desafios e recompensas associados.
+- [ ] Novos reinos, torres, personagens, eventos e outros conteúdos de expansão a planejar.
+- [ ] Decisão em aberto: extensão da jornada da princesa-urso na V1.1. A revelação sobre o sapo e a bruxa deve estar na primeira versão; a maldição da princesa é cânone da continuação. Sugestão (não aprovada): introduzir a transformação/gancho no lançamento e reservar eventual campanha ampliada e combate adicional para expansão, se necessário. Não adiar as histórias das skins iniciais automaticamente.
+
+## Economia de skins — histórico arquivado (não implementar)
+
+A tabela antiga de catálogo compartilhado e preços foi substituída pela progressão individual. Valores históricos (referência apenas): Aventureiro 180 moedas, Ninja 450, Mago 850, Gelado 1.600/18 gemas, Dourado 2.400/28, Rubi 3.500/40, Esmeralda 5.000/55, Lunar 65 gemas, Solar 95, Nebulosa 150. Tesoureiro, Sentinela, Conquistador e Lenda por conquistas. **Lunar agora custa 1.000 gemas por personagem.** Não aplicar os preços históricos automaticamente.
+
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 12/34 concluídos no escopo anterior; etapa 02.5 em andamento, replanejada para o lançamento inicial.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 12/34 macroentregas concluídas (arte-base/preparação); etapa 02.5 em andamento com 20/20 conjuntos candidatos localizados; outras 21 macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -67,9 +73,9 @@ Preservar todos os trajes já possuídos e os 15 IDs. Compra continua compartilh
 - Ao concluir as 15 torres da história pela primeira vez, desbloquear Modo Livre para refazer as fases com qualquer um dos cinco personagens e conceder a primeira skin do Sapo. A primeira skin de cada outro personagem exige concluir todas as fases com esse personagem. Contabilizar progressão por forma e torre, preservando os saves existentes.
 - A antiga regra de compras compartilhadas entre formas e o catálogo completo deixam de ser a regra do lançamento. Novos critérios e valores serão definidos; preservar propriedade já conquistada e IDs antigos no save, mesmo que os trajes fiquem temporariamente ocultos.
 
-### Proposta de catálogo inicial — ainda não aprovada
+### Catálogo inicial de trabalho — três trajes além do Real (interpretação de planejamento)
 
-Real (visual padrão) + 01 Aventureiro (recompensa por conclusão), 02 Dourado (domínio e desafios), 03 Lunar (domínio avançado e 1.000 gemas por personagem, preço definido pelo usuário em 30/11/2026). Manter IDs técnicos atuais `real`, `aventureiro`, `dourado`, `lunar` (ordens de produção 01, 02, 06, 09; não renumerar os IDs existentes). A conferência de diretórios da branch localizou manifestos e pastas runtime para todas as 20 combinações dessa proposta (5 personagens × 4 visuais). Isso não substitui QA de pixels, inspeção de fidelidade ou teste no motor. Se o limite de três incluir o Real, reservar Lunar para expansão e reduzir a seleção inicial a 15 combinações.
+Real (visual padrão) + 01 Aventureiro (recompensa por conclusão), 02 Dourado (domínio e desafios), 03 Lunar (domínio avançado e 1.000 gemas por personagem, preço definido pelo usuário em 30/11/2026). Manter IDs técnicos atuais `real`, `aventureiro`, `dourado`, `lunar` (ordens de produção 01, 02, 06, 09; não renumerar os IDs existentes). A conferência de diretórios da branch localizou manifestos e pastas runtime para todas as 20 combinações dessa proposta (5 personagens × 4 visuais). Isso não substitui QA de pixels, inspeção de fidelidade ou teste no motor. O planejamento usa três skins desbloqueáveis além do Real, consistente com a discussão de Aventureiro, Dourado e Lunar. Os critérios adicionais de domínio ainda requerem validação.
 
 **Economia da Lunar:** custo de 1.000 gemas por personagem, além dos requisitos de domínio propostos (possuir Dourado e completar dez torres distintas sem perder corações). Aventureiro e Dourado permanecem recompensas gratuitas por conquistas na proposta. Com três gemas por torre, as 15 torres fornecem apenas 45 gemas na primeira coleta; antes da publicação, definir e testar fontes recorrentes de gemas no pós-jogo (recompensas por desafios, Torre Infinita e/ou eventos), sem pagamento em dinheiro real. Não reativar automaticamente fragmentos únicos já coletados; preservar saves e evitar exploits. As taxas das fontes recorrentes ainda não foram aprovadas. Nenhuma mudança no motor nesta revisão.
 
@@ -119,12 +125,12 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 
 ### Ordem de trabalho atual
 
-- [ ] Confirmar quais três trajes entram no lançamento e suas condições de desbloqueio.
-- [ ] Consolidar apenas os atlas selecionados (20 combinações/320 slots se Real + três trajes), escolher exportações runtime por manifesto e executar QA visual/técnico. Manter demais 70 combinações no backlog, sem obrigar sua conclusão.
+- [ ] Validar critérios adicionais de domínio para Aventureiro/Dourado/Lunar e balancear as fontes recorrentes de gemas; preço Lunar de 1.000 definido.
+- [ ] Consolidar apenas os atlas selecionados (20 combinações/320 slots, Real + três trajes), escolher exportações runtime por manifesto e executar QA visual/técnico. Manter demais 70 combinações no backlog, sem obrigar sua conclusão.
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Próxima ação única: fechar o catálogo e as regras de progressão da primeira versão; depois auditar os atlas selecionados e avançar para a etapa 03.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Próxima ação única: concluir 02.5 para os 20 conjuntos selecionados, sem gerar skins adicionais; depois iniciar 03.1 — Salão Real/parallax. Fechar regras de domínio e roteiros na frente correspondente antes da implementação.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
