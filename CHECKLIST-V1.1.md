@@ -257,3 +257,7 @@ Lenda conclui o pacote técnico de 15 skins da Coruja: asas prismáticas iridesc
 ### Bruxa Real e Aventureiro — candidate-v2 novo modelo
 
 Real e Aventureiro foram reconstruídas em prancha dupla a partir da grade oficial: coroa/vestido violeta/cajado de orbe e chapéu de exploradora com óculos, mochila e lenço vermelho. Ambas têm 16 poses, atlas 4×4, âncora y=116 e WebPs lossless; QA confirmou zero slots vazios, duplicatas ou falhas de âncora e igualdade exata entre atlas e 16 frames. Aventureiro usa `runtime-recovery` completo. Integração/teste no motor, incluindo levitação, permanece pendente.
+
+### Bruxa Ninja e Mago — candidate-v2 novo modelo
+
+Ninja e Mago foram reconstruídas, normalizadas em 16 poses/atlas 4×4/âncora y=116 e exportadas em WebP lossless. QA confirmou zero vazios, duplicatas ou falhas de âncora e igualdade pixel a pixel em 16 frames. Mago usa `runtime-recovery` completo. Integração/teste de levitação segue pendente.
