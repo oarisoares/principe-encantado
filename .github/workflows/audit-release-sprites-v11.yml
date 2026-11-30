@@ -24,6 +24,20 @@ jobs:
         run: |
           python -m pip install 'Pillow==11.3.0'
           python tools/audit-release-sprites-v11.py
+      - name: Collect original selected sources and atlases for visual review
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          report=json.loads(Path('release-audit-v11/report.json').read_text())
+          out=Path('release-audit-v11/originals')
+          out.mkdir(exist_ok=True)
+          for s in report['sets']:
+              if not s.get('technical_pass'): continue
+              for key in ('source','png','manifest'):
+                  p=Path(s[key]); shutil.copy2(p,out/p.name)
+          PY
       - name: Save audit report and visual previews
         if: always()
         uses: actions/upload-artifact@v4
