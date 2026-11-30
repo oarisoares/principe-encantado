@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "status": "release_candidate_pending_visual_and_engine_validation",
+  "character": "bruxa",
+  "skin_id": "aventureiro",
+  "skin_order": 2,
+  "source": {
+    "file": "bruxa-02-aventureiro-16-poses-candidate-v2-source.png",
+    "sha256": "c91c35dc7a44f9025f2048a46406e099a8c90a5e3cad6652ec267d49e2a1d676",
+    "dimensions": [
+      887,
+      887
+    ]
+  },
+  "original_manifest": {
+    "file": "bruxa-02-aventureiro-16-poses-candidate-v2-manifest.json",
+    "sha256": "227b1d4f89dd96a789572100bbd1a23d433f7d957867638a93034b1737c9e5dc"
+  },
+  "method": "connected alpha components from original full source; 16 main components; no equal-cell cutting; antialias margin; selected left-facing witch poses mirrored",
+  "scale": 0.5022421524663677,
+  "anchor": [
+    64,
+    116
+  ],
+  "atlas": {
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4,
+    "png_sha256": "e23fbd640d1c1a5e7157beaef56749a24d471b066801320d15da18726a0f2bac",
+    "webp_sha256": "e991ef8c21c126d7b4e9d4c85a262dd190344d9035f50a35923db3d655b39b26"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "source_bbox": [
+        19,
+        17,
+        208,
+        212
+      ],
+      "mirrored": false,
+      "main_component_area": 24575,
+      "retained_effect_components": 0,
+      "state": "idle0",
+      "bounds": [
+        16,
+        19,
+        111,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "a432a31cccb7aba7d1aebadd93189a0789736bf763e7ad8339413c3cddc5f4c1",
+      "file": "frames/00-idle0.webp"
+    },
+    {
+      "index": 1,
+      "source_bbox": [
+        246,
+        16,
+        422,
+        212
+      ],
+      "mirrored": true,
+      "main_component_area": 23378,
+      "retained_effect_components": 0,
+      "state": "idle1",
+      "bounds": [
+        20,
+        19,
+        108,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "9d95f41d7473156bd123dc981207175dac2cfb6eccf4434ee1ab6f861726bfcf",
+      "file": "frames/01-idle1.webp"
+    },
+    {
+      "index": 2,
+      "source_bbox": [
+        459,
+        17,
+        652,
+        212
+      ],
+      "mirrored": false,
+      "main_component_area": 24750,
+      "retained_effect_components": 0,
+      "state": "idle2",
+      "bounds": [
+        15,
+        19,
+        112,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "6e8fcf81ef3613f61277c53b0b40f0ef45cd6be825583a43404634aa811b0ce3",
+      "file": "frames/02-idle2.webp"
+    },
+    {
+      "index": 3,
+      "source_bbox": [
+        682,
+        13,
+        868,
+        212
+      ],
+      "mirrored": false,
+      "main_component_area": 25714,
+      "retained_effect_components": 0,
+      "state": "idle3",
+      "bounds": [
+        17,
+        17,
+        110,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "0547a6a50a63c79b18a6cf351d342cd4d04a889c7df19951f13329dd584c53be",
+      "file": "frames/03-idle3.webp"
+    },
+    {
+      "index": 4,
+      "source_bbox": [
+        24,
+        234,
+        213,
+        431
+      ],
+      "mirrored": false,
+      "main_component_area": 23765,
+      "retained_effect_components": 0,
+      "state": "walk0",
+      "bounds": [
+        16,
+        18,
+        111,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "20ae7be1185e840633c4db4485f1293e0cf3976d4114abb29997e6d8a50b629e",
+      "file": "frames/04-walk0.webp"
+    },
+    {
+      "index": 5,
+      "source_bbox": [
+        250,
+        227,
+        428,
+        433
+      ],
+      "mirrored": true,
+      "main_component_area": 21973,
+      "retained_effect_components": 0,
+      "state": "walk1",
+      "bounds": [
+        19,
+        14,
+        108,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "ff92e97e5bdc939d58d2df68d4bed165aa1cf6d997958c5ef981ff884b569c59",
+      "file": "frames/05-walk1.webp"
+    },
+    {
+      "index": 6,
+      "source_bbox": [
+        466,
+        235,
+        632,
+        432
+      ],
+      "mirrored": true,
+      "main_component_area": 21569,
+      "retained_effect_components": 0,
+      "state": "walk2",
+      "bounds": [
+        22,
+        18,
+        105,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "59ffea54036863192be6a0cf1d31f05828be56034f089a5c2a4569965b9b4450",
+      "file": "frames/06-walk2.webp"
+    },
+    {
+      "index": 7,
+      "source_bbox": [
+        690,
+        227,
+        871,
+        433
+      ],
+      "mirrored": true,
+      "main_component_area": 22516,
+      "retained_effect_components": 0,
+      "state": "walk3",
+      "bounds": [
+        18,
+        14,
+        109,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "46b7ce38ee3f7cb38a39ce4fb5adf124ef8a50e3045b15f86505e6e085114251",
+      "file": "frames/07-walk3.webp"
+    },
+    {
+      "index": 8,
+      "source_bbox": [
+        14,
+        461,
+        227,
+        655
+      ],
+      "mirrored": false,
+      "main_component_area": 22975,
+      "retained_effect_components": 0,
+      "state": "launch",
+      "bounds": [
+        10,
+        20,
+        117,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "1d4fe8f8638d15e7f54358e6389710302ed84bb5ed5a45709bd5959f0e896420",
+      "file": "frames/08-launch.webp"
+    },
+    {
+      "index": 9,
+      "source_bbox": [
+        245,
+        447,
+        434,
+        652
+      ],
+      "mirrored": false,
+      "main_component_area": 23407,
+      "retained_effect_components": 0,
+      "state": "rise",
+      "bounds": [
+        16,
+        14,
+        111,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "20cc7bf0dfb37b6a92d567f5b5ede5db80104cc245539984ad41965677fe90fa",
+      "file": "frames/09-rise.webp"
+    },
+    {
+      "index": 10,
+      "source_bbox": [
+        447,
+        442,
+        655,
+        650
+      ],
+      "mirrored": false,
+      "main_component_area": 26295,
+      "retained_effect_components": 0,
+      "state": "apex",
+      "bounds": [
+        12,
+        13,
+        116,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "02c06cbdcc7199f0e82a4eecd4879c7828ff106d7547f1684e50246377cb6f6f",
+      "file": "frames/10-apex.webp"
+    },
+    {
+      "index": 11,
+      "source_bbox": [
+        675,
+        459,
+        872,
+        661
+      ],
+      "mirrored": false,
+      "main_component_area": 23075,
+      "retained_effect_components": 0,
+      "state": "fall",
+      "bounds": [
+        14,
+        16,
+        113,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "20b8d67fe9b8cca58e4ebd1b7bfd377e17c70b3a6f3517982be0339155c337ad",
+      "file": "frames/11-fall.webp"
+    },
+    {
+      "index": 12,
+      "source_bbox": [
+        9,
+        715,
+        214,
+        874
+      ],
+      "mirrored": false,
+      "main_component_area": 20776,
+      "retained_effect_components": 0,
+      "state": "land0",
+      "bounds": [
+        12,
+        37,
+        115,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "72f44037fb58c7631570fe9a8210faff2057c4e22436cc61ae49ad0cee90e213",
+      "file": "frames/12-land0.webp"
+    },
+    {
+      "index": 13,
+      "source_bbox": [
+        236,
+        678,
+        431,
+        874
+      ],
+      "mirrored": false,
+      "main_component_area": 24502,
+      "retained_effect_components": 0,
+      "state": "land1",
+      "bounds": [
+        15,
+        19,
+        113,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "cf5f8866f29d12177638cb82ff93e62f8fd14072ab4adf4148540b53794ebbf2",
+      "file": "frames/13-land1.webp"
+    },
+    {
+      "index": 14,
+      "source_bbox": [
+        463,
+        679,
+        642,
+        874
+      ],
+      "mirrored": false,
+      "main_component_area": 24097,
+      "retained_effect_components": 0,
+      "state": "rest",
+      "bounds": [
+        19,
+        19,
+        109,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "9cf19e28c1c650e7ffdbb59aea4a40eb2ab4f658869ccdd38f98494256be9447",
+      "file": "frames/14-rest.webp"
+    },
+    {
+      "index": 15,
+      "source_bbox": [
+        677,
+        685,
+        880,
+        874
+      ],
+      "mirrored": false,
+      "main_component_area": 25644,
+      "retained_effect_components": 0,
+      "state": "hurt",
+      "bounds": [
+        13,
+        22,
+        115,
+        117
+      ],
+      "support_y": 116,
+      "sha256": "33332bb6fb2e3749562f8ff96700e83ffc891bfb7d88de64247461b2a27ca0bd",
+      "file": "frames/15-hurt.webp"
+    }
+  ],
+  "validation": {
+    "nonempty_frames": 16,
+    "duplicate_frame_groups": 0,
+    "anchor_failures": 0,
+    "pixel_match_visible_rgba": true,
+    "engine_tested": false,
+    "approved_for_runtime": false
+  }
+}
