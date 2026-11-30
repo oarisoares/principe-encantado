@@ -19,7 +19,12 @@ if (-not (Test-Path -LiteralPath $atlas)) { throw "Atlas not found: $atlas" }
 if (Test-Path -LiteralPath $destination) { throw "Refusing to overwrite output directory: $destination" }
 
 $expectedSize = $GridSize * $CellSize
-Add-Type -AssemblyName System.Drawing.Common
+try {
+  Add-Type -AssemblyName System.Drawing.Common -ErrorAction Stop
+} catch {
+  # Windows PowerShell 5.1 supplies these types in System.Drawing instead.
+  Add-Type -AssemblyName System.Drawing -ErrorAction Stop
+}
 $source = [System.Drawing.Bitmap]::FromFile($atlas)
 try {
   if ($source.Width -ne $expectedSize -or $source.Height -ne $expectedSize) {

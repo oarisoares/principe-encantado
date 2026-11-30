@@ -141,3 +141,7 @@ Sem candidata anterior aproveitável, a `candidate-v2` foi criada com a coroa do
 ### Raposa Lunar — candidate-v2 preparada
 
 A `candidate-v2` segue a quarta célula da segunda linha da grade oficial: capa índigo/violeta estrelada, gola clara, lua crescente de ombro e fecho de pedra lunar azul, preservando a sequência da Raposa Real. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade de pixels/alfa com o atlas: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-09-lunar-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
+
+### Raposa Solar — candidate-v2 preparada
+
+A `candidate-v2` segue a quinta célula da segunda linha da grade oficial: manto creme/branco com bordados dourados, grande ornamento de sol acoplado ao ombro/costas, fecho de gema âmbar e coroa dourada. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-10-solar-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.

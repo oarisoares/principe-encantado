@@ -8,7 +8,12 @@ param(
   [int]$Padding = 4
 )
 
-Add-Type -AssemblyName System.Drawing.Common
+try {
+  Add-Type -AssemblyName System.Drawing.Common -ErrorAction Stop
+} catch {
+  # Windows PowerShell 5.1 supplies these types in System.Drawing instead.
+  Add-Type -AssemblyName System.Drawing -ErrorAction Stop
+}
 
 function Get-PixelBuffer {
   param([System.Drawing.Bitmap]$Bitmap)
