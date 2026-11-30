@@ -1,8 +1,11 @@
 # O Príncipe Encantado — Lista mestra de imagens V1.1
 
+> **Revisão de escopo de 30/11/2026:** a ordem vigente e o checklist de lançamento estão em [CHECKLIST-V1.1.md](CHECKLIST-V1.1.md). As 90 combinações abaixo representam o inventário histórico e o potencial das expansões, não uma exigência da V1.1. Para lançar, revisar somente os 20 conjuntos Real/Aventureiro/Dourado/Lunar de Sapo, Coelho, Raposa, Coruja e Bruxa (todos já localizados), sem gerar Tatu nem skins adicionais. Depois avançar ao Salão Real, ambientes/UI, cinco reinos, inimigos, chefões, itens e cinematográficas. A revelação pós-final e as crônicas dos trajes iniciais fazem parte da nova direção narrativa; consultar o cânone no checklist. A extensão do arco da princesa-urso permanece a definir. Instruções históricas abaixo que exigem concluir todos os 90 conjuntos antes de avançar estão revogadas.
+
+
 Esta lista organiza a produção sem transformar estimativas em conclusão. Quantidades marcadas como provisórias devem ser reconciliadas com `PROMPT-CODEX-PRINCIPE-V1.1.md` quando o ZIP estiver disponível no workspace.
 
-## 1. Personagens e skins — 90 folhas obrigatórias
+## 1. Personagens e skins — inventário de 90 folhas (20 para o lançamento)
 
 Ordem oficial das skins:
 
@@ -174,17 +177,6 @@ Lista mínima:
 - 2 atlas de 16 poses para os estados exigidos pela história.
 - Retratos/cutouts de cinema somente quando não puderem ser derivados dos modelos finais.
 
-## 14. Arcos de geração e ordem de execução
+## 14. Arcos de geração e ordem de execução vigente
 
-O plano operacional detalhado, com as categorias **aproveitar/testar**, **corrigir/preparar**, **refazer** e **gerar novo**, está em `ARCO-DE-GERACAO-V1.1.md`. Ele substitui a suposição anterior de que a Raposa Gelado local deveria ser apenas aprovada: após a comparação com a grade oficial extraída do handoff, os estudos locais 05–07 foram classificados como visualmente divergentes e não entram na contagem.
-
-1. Triar o ZIP por arcos de geração e classificar as 90 folhas.
-2. Refazer Raposa 05–08 com referência oficial e gerar 09–15; concluir 02–04.
-3. Corrigir pendências do Coelho e do Sapo.
-4. Produzir Coruja, Bruxa e Tatu.
-5. Validar os 90 atlas no motor.
-6. Produzir Salão Real, ambientes e portais.
-7. Produzir UI e telas.
-8. Produzir os cinco reinos, inimigos, chefões e itens.
-9. Produzir cinematográficas e formas humanas.
-10. Integrar, testar saves e dispositivos e só então preparar publicação.
+A ordem única está no [checklist master](CHECKLIST-V1.1.md). Fechar somente os 20 conjuntos selecionados em 02.5, depois produzir Salão Real e demais artes em 03, e integrar/testar em 04. As outras skins e Tatu estão no backlog pós-lançamento. As cinematográficas incluem a revelação e as crônicas próprias do personagem/traje, conforme o cânone e o escopo do master. Não usar a ordem histórica das 90 folhas como condição para avançar.
