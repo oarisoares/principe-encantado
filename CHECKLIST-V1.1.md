@@ -38,7 +38,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 ## 04 — Implementação, progressão e validação (0/10 encerradas; 04.1 parcial)
 - [~] **04.1 — Integrar Salão Real:** código na branch, build local com novos assets e motor real; 18/18 verificações passaram. Transferência de assets e QA HTTP/dispositivos pendentes; fallback legado preservado.
 - [~] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
-- [ ] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
+- [~] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
 - [ ] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
 - [ ] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
 - [ ] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
@@ -261,7 +261,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Ponto de retomada: 04.3 — reformular interfaces, com QA funcional da 04.2 ainda aberto.** 04.2.1–04.2.8 implementadas inicialmente; 04.2.9 auditoria de código e 88 verificações integradas aprovadas. Não considerar QA real concluído; critérios Dourado/Lunar, rotas, dispositivos, filmes e 753 assets continuam pendentes. Não publicar na main.
+**Ponto de retomada: 04.4 — atualizar as 15 torres.** 04.3 recebeu integração inicial das interfaces e base visual, com QA real, assets da fase 03 e cerimônias individuais definitivas ainda pendentes. Não publicar na main.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
@@ -498,3 +498,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Torre Infinita independente do final da campanha, seleção de forma/traje e ranking local: 4d72b51, 6e80c4d; 11 verificações simuladas.
 - Save v16, backup local pré-migração e transferência: 7c6679a, 74eab94, 7f6da1f; 8 verificações de importação e roundtrip da Infinita.
 - Auditoria: 706a4c9; 88/88 verificações conjuntas em cinco módulos com catálogo simulado de 15 torres. QA browser, assets e dispositivos não executado. 04.2 permanece parcial no checklist principal; 04.3 pode iniciar sem publicação.
+
+
+### Checkpoint 04.3 — rodada única (30/11/2026)
+- 38d3f6f: componentes compartilhados; 3b3449f: CSS responsivo de menus; 53ad207: navegação, guarda-roupa, mapa e perfil; e43d6ef: seletores de modos e Cinema Real.
+- 04.3.1–04.3.10: integração inicial de UI, sem substituir assets ausentes. Biblioteca de 20 crônicas mostra progresso, não oferece filmes ainda inexistentes. Dourado/Lunar mantêm requisitos pendentes; cerimônias individuais e QA visual/funcional continuam abertas.
+- 27 verificações estáticas e simuladas aprovadas nesta rodada. Sem testes reais de navegador/dispositivos. Próxima implementação: 04.4. Sem publicação na main.
