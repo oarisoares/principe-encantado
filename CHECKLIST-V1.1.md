@@ -87,11 +87,31 @@ Real (visual padrão) + 01 Aventureiro (recompensa por conclusão), 02 Dourado (
 | Coruja | A vigília dos céus | Além das nuvens | A ordem celestial | A última constelação |
 | Bruxa | O caminho da redenção | O grimório perdido | A guardiã da magia | O eclipse eterno |
 
-Títulos/temas acima são propostas editoriais, não roteiros finais aprovados. Ex.: Bruxa Lunar investiga origem de seus poderes; Coelho Lunar investiga maldição temporal. Real pós-jogo também exige contextualização própria, sem reencenar a maldição inicial como se tivesse acabado de acontecer.
+Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; devem ser revisados à luz do cânone narrativo definido abaixo. Ex.: Bruxa Lunar investiga origem de seus poderes; Coelho Lunar investiga maldição temporal. Real pós-jogo também exige contextualização própria, sem reencenar a maldição inicial como se tivesse acabado de acontecer.
 
 **Critérios de implementação propostos:** manter chave narrativa composta por modo/forma/skin/torre/evento; selecionar filme com a forma e a skin da partida (não somente o reino); preservar o traje e contexto da crônica durante retomadas; separar progresso narrativo por crônica de conquistas por forma/torre; disponibilizar no Cinema Real as cenas já vistas, sem spoiler das bloqueadas; permitir pular/rever sem receber a mesma recompensa duas vezes. Ausência de cena alternativa não deve disparar filme canônico incompatível: usar transição contextual aprovada ou registrar pendência antes de publicar.
 
 **Auditoria de código:** index.html usa phaseFilm(i) em begin(i,form), playFilm(key,done) e storyMenu/canWatch por reino. cinema-v07.js usa PrinceCinema.films, cenas e clips de narração vinculados à chave do filme; narration-source-v07.json contém locução canônica existente. Será necessário ampliar a resolução das chaves, renderização de atores/trajes, roteiros e locução, galeria e persistência. Nenhum código, filme ou áudio novo foi produzido nesta revisão.
+
+### Cânone narrativo — revelação pós-campanha e maldição da princesa
+
+**Direção narrativa definida pelo usuário em 30/11/2026 (substitui propostas de continuidade incompatíveis):**
+- O primeiro arco é apresentado de maneira que o jogador acredita que a bruxa é má e que o príncipe era um humano transformado em sapo. A verdadeira origem fica oculta até depois da conclusão da campanha principal.
+- A revelação pós-campanha: o príncipe sempre foi um sapo. Anteriormente pediu à bruxa um feitiço para tornar-se príncipe e conseguir riquezas. A bruxa também foi contratada para proteger a princesa; na realidade é uma bruxinha boa.
+- Com a verdade exposta, o príncipe quer realmente tornar-se humano e conquistar a princesa, agora com outra motivação.
+- A princesa, em um momento de tristeza, toca rochas mágicas e sofre um feitiço que a transforma em urso. A nova jornada não tem a bruxa como antagonista: o príncipe enfrenta a princesa transformada.
+- Manter a regra já definida de histórias e cinematográficas diferentes por personagem e skin. As crônicas alternativas devem respeitar a verdade revelada e a continuidade acima; não voltar a apresentar a bruxa como vilã verdadeira ou o sapo como originalmente humano.
+
+**Proposta de organização (títulos e detalhes a aprovar):**
+1. Arco I — A Maldição Real: campanha canônica das 15 torres, com visão parcial dos acontecimentos.
+2. Arco II — A Verdade Encantada: cena pós-créditos/revelação que recontextualiza os eventos, sem antecipar o plot antes de zerar; entrega da primeira skin do Sapo conforme a regra de progressão.
+3. Arco III — O Verdadeiro Príncipe: nova jornada pós-revelação, envolvendo a maldição das rochas, a princesa-urso e a transformação moral do protagonista. Proposta de bruxa como aliada/mentora e confronto de resgate, não eliminação da princesa.
+
+**Conexão com os trajes (proposta, não roteiro fechado):** Real explora as consequências da revelação; Aventureiro investiga o caminho e as rochas mágicas; Dourado confronta a ambição por riquezas e o sentido de merecer a coroa; Lunar investiga a origem ancestral do feitiço. Cada forma tem sua perspectiva, objetivos, diálogos, ações e filmes próprios. Para Raposa e Coruja (formas da princesa), definir cronologia anterior à transformação em urso ou perspectiva interna do feitiço, evitando duas princesas simultâneas ou cenas contraditórias. Não tratar a revelação como recompensa opcional que o jogador pode perder por não comprar uma skin.
+
+**Ainda a definir:** quem contratou a bruxa para proteger a princesa, condições do primeiro feitiço, ligação exata da tristeza com a revelação, origem e funcionamento das rochas, desfecho e eventual transformação humana definitiva, ordem detalhada das crônicas e mecânica do confronto com o urso. Não estabelecer esses detalhes como fatos sem decisão do usuário. A princesa-urso é um personagem narrativo/confronto, não uma sexta forma jogável anunciada; seu design, sprites e cinematográficas entram no planejamento narrativo. O momento da entrega do arco do urso (lançamento ou expansão) ainda precisa ser definido; não reabrir o escopo de Tatu ou skins adiadas automaticamente.
+
+**Auditoria de continuidade:** o prólogo e a locução original em narration-source-v07.json descrevem a bruxa como movida por inveja; revisar a apresentação como percepção/versão incompleta do príncipe, preservando o mistério. shadow-art-v090.js define atualmente shadowEnd como uma transição genérica ("O fim da maldição"); será necessário criar a revelação pós-final e as novas cenas com roteiro e locução coerentes. Preservar as chaves de filmes e saves antigos; separar o estado de campanha concluída, revelação vista e progresso das crônicas. Nenhum filme, áudio, sprite do urso ou mudança no motor foi realizado nesta revisão.
 
 ### Inventário histórico preservado — não é a meta de lançamento
 
@@ -101,7 +121,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados. 
 
 - [ ] Confirmar quais três trajes entram no lançamento e suas condições de desbloqueio.
 - [ ] Consolidar apenas os atlas selecionados (20 combinações/320 slots se Real + três trajes), escolher exportações runtime por manifesto e executar QA visual/técnico. Manter demais 70 combinações no backlog, sem obrigar sua conclusão.
-- [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções das crônicas alternativas por personagem e traje. Tatu e skins extras não são bloqueios.
+- [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
 **Próxima ação única: fechar o catálogo e as regras de progressão da primeira versão; depois auditar os atlas selecionados e avançar para a etapa 03.** Não gerar Tatu ou as três skins finais da Bruxa agora.
