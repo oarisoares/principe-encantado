@@ -233,3 +233,7 @@ Ninja e Mago foram reconstruídos em prancha dupla, normalizados e validados: 16
 ### Coruja Gelado e Dourado — candidate-v2 novo modelo
 
 Gelado e Dourado foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG; a integração específica de bater asas continua pendente.
+
+### Coruja Rubi e Esmeralda — candidate-v2 novo modelo
+
+Rubi e Esmeralda foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG; a integração específica de bater asas continua pendente.
