@@ -1,6 +1,6 @@
 # O Príncipe Encantado — A Jornada das Torres
-## Checklist master V1.1 · 29/11/2026
-Versão do código: V1.0.1 Beta. Etapa 02 parcialmente executada em pacote local. Nenhuma mudança no motor nesta etapa.
+## Checklist master V1.1 · 30/11/2026
+Versão do código: V1.0.1 Beta. Etapa 02.5 em produção na branch do Codex; inventário auditado em 30/11/2026. Nenhum novo atlas integrado ao motor.
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Arte conceitual não significa integração.
 
 ## 01 — Assets gráficos existentes (7/7 arte-base)
@@ -17,7 +17,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Arte conc
 - [x] Corrigir transparências do lote exportado; conferência visual e verificação de alfa.
 - [x] Padronizar escala e ancoragem: skins 256×256 (128,244), poses 128×128 (64,116), portais 384×384 (192,368), efeitos 192×192.
 - [x] Organizar atlas de animações (R2): 6 atlas 4×4, 96 slots, 90 poses de origem distintas no total. Ordem de 16 estados conferida com costumes-v083.js, escala uniforme por personagem, y=116 verificado em todos os frames. Seis GIFs de prévia local. Capa do sapo e coelho ajustada para violeta; bruxa com cabelo prateado e 6 slots reutilizados. Fidelidade artística final na adaptação das skins; teste no motor na etapa 04.
-- [ ] Adaptar as 15 skins às animações de cada personagem. Os 90 visuais estáticos foram preservados; produzir movimentos próprios por traje, completar as poses insuficientes da bruxa e revisar fidelidade entre Real e os movimentos. Começar pelo Sapo Real e Aventureiro, seguindo a ordem oficial dos 15 IDs; depois Coelho, Raposa, Coruja, Bruxa e Tatu. Não aprovar simples recoloração ou balanço de imagem estática.
+- [~] Adaptar as 15 skins às animações de cada personagem (68/90 conjuntos candidatos exportados, 66 manifestos localizados; ver ponto de retomada). Os 90 visuais estáticos foram preservados; produzir movimentos próprios por traje, completar as poses insuficientes da bruxa e revisar fidelidade entre Real e os movimentos. Começar pelo Sapo Real e Aventureiro, seguindo a ordem oficial dos 15 IDs; depois Coelho, Raposa, Coruja, Bruxa e Tatu. Não aprovar simples recoloração ou balanço de imagem estática.
 - [x] Otimizar PNG/WebP do lote: 257 WebP lossless, 22.507.954 bytes, todos decodificados com alfa. Otimização do carregamento fica na etapa 04.
 
 ## 03 — Novas artes (0/11)
@@ -54,8 +54,38 @@ Preservar todos os trajes já possuídos e os 15 IDs. Compra continua compartilh
 - Tesoureiro, Sentinela, Conquistador e Lenda: exclusivas de conquistas. Preservar recompensas já obtidas; revisar desafios novos e metas de 15 torres antes da publicação.
 - Mostrar raridade, preço e opção de moeda na prévia; confirmar compra e descontar somente a moeda escolhida. Gemas obtidas por jogo, não dinheiro real. Balancear com 45 fragmentos únicos e 4 gemas por ciclo diário de sete dias; verificar tempo de obtenção. Não alterar física nem propriedade das skins.
  
-## Ponto de retomada único
-12/34 concluídos no escopo indicado (7 arte-base + 5 preparação); 02.5 em andamento, demais 21 pendentes. Auditoria do Coelho: 15/15 folhas de arte-base, 5/15 atlas tecnicamente preparados (Real, Aventureiro, Ninja, Mago, Gelado), 10/15 estudos pendentes de correção e 0/15 validados no motor. Conferidos 80 frames 128x128, alfa e apoio y=116, cinco atlas 512x512 com correspondência exata dos pixels visíveis; ZIP íntegro. Arquivos-fonte originais Aventureiro e Mago foram sobrescritos por gerações posteriores, mas os WebP preparados estão intactos. Os dez estudos foram preservados em pacote local com nomes estáveis. Sapo 10/15 folhas-base (tratamento pendente); Raposa 4/15 (Real: atlas de 16 slots preparado tecnicamente, teste no motor pendente; Aventureiro, Ninja e Mago: atlas parciais de 14 slots preenchidos cada, incluindo recuperação provisória por reaproveitamento de repouso, faltam descida e reação a dano; revisar acessórios e alinhamento corporal); Coruja, Bruxa e Tatu 0/15. Total: 29/90 folhas-base, 6/90 atlas preparados e 3/90 parciais e nenhum validado no motor. Por solicitação expressa do usuário, avançar à Raposa agora, sem dar baixa nas pendências do Coelho. Próxima: Raposa Gelado (05/15), folha individual de 16 poses em 4x4, mantendo a raposa original; depois demais trajes na ordem oficial. Corrigir e preparar todas as folhas pendentes antes de concluir 02.5 e iniciar 03. Economia entra na etapa 04. Nenhum asset novo publicado; jogo permanece V1.0.1 Beta.
+## Ponto de retomada único — auditoria GitHub de 30/11/2026
+
+**Progresso master: 12/34 concluídos no escopo indicado; 02.5 em andamento; 21 outras demandas pendentes.** Main permanece V1.0.1 Beta. O trabalho gráfico do Codex está na branch `codex/v1.1-raposa-gelado`, auditada no commit [1e6a06c](https://github.com/oarisoares/principe-encantado/commit/1e6a06cf777d13361c75c3c76400bf192053592c) (57 commits à frente da main antes desta atualização documental). O código de index.html e costumes-v083.js não incorporou os novos atlas; nenhum merge/publicação autorizado ou efetuado.
+
+### Inventário atual — 90 combinações, 1.440 slots de animação
+
+| Personagem | Conjuntos candidatos/exportados localizados no GitHub | Manifestos localizados | Faltam produzir | Testados no motor V1.1 |
+| --- | ---: | ---: | ---: | ---: |
+| Sapo | 15/15 | 15 | 0 | 0 |
+| Coelho | 15/15 | 15 | 0 | 0 |
+| Raposa | 15/15 | 15 | 0 | 0 |
+| Coruja | 15/15 | 13 | 0 | 0 |
+| Bruxa | 8/15 | 8 | 7 | 0 |
+| Tatu | 0/15 | 0 | 15 | 0 |
+| **Total** | **68/90** | **66/90** | **22** | **0/90** |
+
+68 conjuntos correspondem a 1.088 slots previstos no contrato; 22 restantes correspondem a 352 slots. Os números são inventário de candidatos/pastas de exportação e manifestos, não aprovação visual independente nem validação integral em execução. 29/90 folhas-base, seis atlas preparados e três parciais eram o ponto histórico de transferência, substituído por esta auditoria; não somar os lotes anteriores aos novos candidatos. O Codex relata QA técnico de 16 estados por conjunto e exportação lossless; esta auditoria verificou diretórios e manifestos disponíveis (incluindo os oito da Bruxa), não reexecutou o QA de todos os pixels nem testou o jogo.
+
+### Pendências imediatas e ordem única
+
+- [ ] Bruxa 07 Rubi e 08 Esmeralda: não foram encontrados conjuntos/manifestos nas pastas auditadas. Retomar pela Rubi (07/15) e depois Esmeralda (08/15), antes de dar baixa na coleção.
+- [ ] Bruxa 11 Nebulosa, 12 Tesoureiro, 13 Sentinela, 14 Conquistador, 15 Lenda: produzir e validar tecnicamente.
+- [ ] Tatu: 15 skins, Real até Lenda, com anatomia/peso do casco e estados suplementares de enrolamento/defesa quando exigidos pelo motor.
+- [ ] Coruja 07 Rubi e 08 Esmeralda: atlas.webp e 16 frames por skin estão presentes em runtime-final, mas os manifestos próprios não constam da pasta auditada. Recuperar/criar manifestos e reconferir QA; não duplicar arte existente.
+- [ ] Consolidar os 90 conjuntos em inventário canônico com referência visual, caminho da exportação correta, manifesto e prévia; distinguir runtime-final, runtime-recovery, runtime-release, runtime-exact e runtime-export. Não escolher por sufixo apenas; preservar estudos rejeitados como arquivo histórico, nunca como runtime ativo.
+- [ ] Revisar fidelidade aos seis personagens originais e os 16 estados (128×128, atlas 512×512, âncora 64,116; 0–3 repouso, 4–7 corrida, 8 impulso, 9 subida, 10 ápice, 11 queda, 12–13 pouso, 14 repouso/reação, 15 dano). Validar conjuntos suplementares de bater asas/planagem da Coruja, levitação da Bruxa e enrolamento do Tatu. Não confundir QA de arquivo com teste no motor.
+- [ ] Etapa 03 continua pendente; produzir todos os assets previstos após fechar a preparação da 02.5. Etapa 04 continua pendente, incluindo integração, teste no motor e dispositivos, economia, saves e autorização de publicação.
+
+**Próxima ação única: Bruxa Rubi (07/15), na branch `codex/v1.1-raposa-gelado`.** Última entrega anterior à auditoria: Bruxa Lunar e Solar, commit 1e6a06c. Não criar nova branch ou checklist paralelo. Atualizar esta seção a cada lote real e manter a main informada por documentação, sem mesclar os assets antes da autorização.
+
+Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [arcos de geração](https://github.com/oarisoares/principe-encantado/blob/codex/v1.1-raposa-gelado/ARCO-DE-GERACAO-V1.1.md), [auditoria Codex](https://github.com/oarisoares/principe-encantado/blob/codex/v1.1-raposa-gelado/AUDITORIA-ASSETS-V1.1.md), [inventário de sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas históricas abaixo preservam os estados anteriores e não substituem este ponto de retomada.
+
 
 ### Revisão de produção — Coelho Dourado e Rubi
 A folha Dourado de 16 poses foi gerada como estudo, mas contém estados de ataque/defesa fora da sequência oficial do motor e exige correção antes da contagem técnica. As tentativas Rubi retornaram trajes Mago, Real, Aventureiro ou Dourado e foram rejeitadas. Manter 5/15 atlas preparados e 15/90 folhas contabilizadas. Próxima geração: Coelho Rubi, uma única folha 4×4, capa vermelho-rubi e adornos dourados, anatomia original; retornar depois à correção do Dourado. Não contar versões inadequadas.
