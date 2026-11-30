@@ -225,3 +225,7 @@ Lenda foi reconstruída em folha 4×4, normalizada no mesmo contrato e validada:
 ### Coruja Real e Aventureiro — candidate-v2 novo modelo
 
 Real e Aventureiro foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Os estados launch/rise/apex/fall incluem o movimento de asas; a integração específica de bater asas no motor continua pendente.
+
+### Coruja Ninja e Mago — candidate-v2 novo modelo
+
+Ninja e Mago foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. Ninja não traz armas; Mago não traz cajado, orbe, livro ou conjuração. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG; a integração específica de bater asas continua pendente.
