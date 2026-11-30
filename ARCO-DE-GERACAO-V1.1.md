@@ -128,7 +128,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 
 - [x] Real e Aventureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Ninja e Mago novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Gelado–Lenda no mesmo contrato de 16 poses.
+- [x] Gelado e Dourado novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Rubi–Lenda no mesmo contrato de 16 poses.
 - [ ] Integrar e testar no motor as 15 candidate-v2, incluindo o estado suplementar de bater asas.
 
 **Saída do arco:** 45 folhas comuns, 720 slots únicos, mais conjuntos suplementares que não substituem os 16 estados do motor.

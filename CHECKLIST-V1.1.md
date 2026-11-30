@@ -229,3 +229,7 @@ Real e Aventureiro foram reconstruídos em prancha dupla, normalizados e validad
 ### Coruja Ninja e Mago — candidate-v2 novo modelo
 
 Ninja e Mago foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. Ninja não traz armas; Mago não traz cajado, orbe, livro ou conjuração. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG; a integração específica de bater asas continua pendente.
+
+### Coruja Gelado e Dourado — candidate-v2 novo modelo
+
+Gelado e Dourado foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG; a integração específica de bater asas continua pendente.
