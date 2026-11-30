@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 4 em andamento e 17 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 5 em andamento e 16 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -27,7 +27,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [~] **03.2 — Dez ambientes internos:** lote R1 local com 10 composições e 30 camadas WebP. IDs existentes conferidos e portais dinâmicos; revisar acabamento e importar os binários. Não é integração.
 - [~] **03.3 — NPCs:** Comerciante Real e Guarda Real produzidos, dois atlas 4×2, 16 poses, dois retratos e fontes limpas; pacote local validado, importação na branch e teste no motor pendentes.
 - [~] **03.4 — UI Kit definitivo:** kit R1 produzido e validado localmente, 32 SVG, 12 molduras, 8 famílias de botão em 4 estados, HUD/indicadores e catálogo responsivo. Importação das fontes na branch e integração pendentes.
-- [ ] **03.5 — Telas individuais:** perfil, mapa, seleção de personagem, guarda-roupa reduzido, desafios, loja/recompensas, Cinema Real, Modo Livre, pausa, vitória/derrota e demais telas existentes.
+- [~] **03.5 — Telas individuais:** 20 telas navegáveis produzidas e validadas localmente, 80 verificações de layout e 12 grupos de testes funcionais; HTML autônomo e fontes modulares. Importação e integração real pendentes.
 - [ ] **03.6 — Tilesets e cenários:** cinco reinos, 15 torres, plataformas e camadas visuais, incluindo caminhos viáveis para todas as formas no pós-jogo.
 - [ ] **03.7 — Inimigos dos cinco reinos:** sprites e movimentos compatíveis com comportamentos reais do motor.
 - [ ] **03.8 — Cinco chefões da campanha principal:** design, estados, dano e derrota; princesa-urso é conteúdo da continuação, cuja extensão no lançamento ainda será definida.
@@ -115,6 +115,25 @@ python tools/import-castle-assets-v11.py --hall /caminho/principe-v11-salao-real
 # Após PASS, repetir com --apply; conferir e commitar apenas os assets novos na branch de desenvolvimento.
 ```
 
+### Entrega parcial 03.5 — Vinte telas navegáveis R1 (30/11/2026)
+
+Protótipo autônomo e fontes modulares construídos com o UI Kit R1, os ambientes internos, as camadas/portais do Salão R2 e os 20 retratos derivados dos atlas corrigidos de lançamento. As 20 telas correspondem à lista mestra: abertura, Salão Real, perfil, mapa, detalhe da torre, escolha de forma, Heróis, Loja, Conquistas, recompensa diária, minigames, Memória das Runas, Caça ao Tesouro, Cinema Real, vitória, derrota, pausa, configurações, instalação/backup e ajuda. Navegação de biblioteca para revisar telas independentemente da progressão.
+
+- [x] Quatro estados de simulação: início, campanha intermediária, pós-jogo e domínio avançado. Primeira campanha restringe a forma ao reino; Modo Livre abre após 15 torres; trajes individuais, Sapo Aventureiro após a campanha, demais Aventureiros mediante conclusão individual das 15 torres. Dourado e Lunar usam os requisitos de domínio propostos de 5/10 torres sem dano. Lunar custa 1.000 gemas por forma; compra desconta o saldo de demonstração. Cinema Real mostra disponibilidade de crônicas por forma e traje, sem filmes finais.
+- [x] Salão de demonstração com cinco camadas de parallax, portas e portais dinâmicos, navegação lateral e interação contextual por proximidade. Minigames e recompensa diária têm interações isoladas; perfil, configurações e backup são apenas de teste. Sem leitura/escrita do save real, sem PWA ou motor de combate.
+- [x] QA em Chromium: 20 telas × 4 larguras (320, 390, 768 e 1440 px) = 80 verificações de layout. Rodada final com zero transbordamentos horizontais, recursos ausentes ou erros de JavaScript. 12 grupos de verificações funcionais: bloqueios, campanha canônica, seleção pós-jogo, primeira skin do Sapo, preço/propriedade Lunar, crônica, traje durante replay, recompensa diária sem duplicação, toggle de configuração, proximidade no Salão e interações dos dois minigames. Correção de temporizador do tesouro confirmada. Capturas de 20 telas a 390 px, amostras desktop/mobile e relatório QA incluídos.
+- [x] 36 arquivos novos em `assets/v1.1/screens/`: fontes HTML/CSS/JS, README, manifesto, 10 composições JPG de prévia e 20 retratos WebP derivados. Os retratos e composições não substituem assets canônicos. Manifesto e CRC do ZIP validados localmente.
+- [ ] Importar os arquivos na branch e testar a integração real (04.1–04.9). Os filmes, física, áudio e instalação real ainda precisam ser desenvolvidos/validados. Não tratar metas ilustrativas de missões/recompensas nem títulos de crônicas como definições finais.
+
+Pacote canônico: `principe-v11-telas-r1.zip` (15.315.800 bytes, 63 entradas, SHA-256 `357583aa6cadaed31cb74d685b710970d8e52df32ea8900e518d00179f69bd29`). HTML autônomo: `principe-v11-telas-interativas.html` (7.323.968 bytes). O ZIP contém o HTML autônomo, capturas, relatório e fontes modulares; importar somente `assets/v1.1/screens/`, com Hall R2 e UI Kit R1 já recuperados. As fontes locais ainda não foram transferidas.
+
+Importador ampliado em [0056934](https://github.com/oarisoares/principe-encantado/commit/0056934792e3e4d10c937ae7128fb30584478206) para aceitar `--screens`, validar manifesto, hashes, contagem e contrato de QA. Cobertura prevista dos cinco pacotes: 202 arquivos (166 anteriores + 36 telas). O dry run conjunto ainda deve ser executado antes de aplicar; não substituir index.html, sw.js ou o motor.
+
+```bash
+python tools/import-castle-assets-v11.py --hall /caminho/principe-v11-salao-real-r2.zip --rooms /caminho/principe-v11-ambientes-internos-r1.zip --npcs /caminho/principe-v11-npcs-r1.zip --ui /caminho/principe-v11-ui-kit-r1.zip --screens /caminho/principe-v11-telas-r1.zip
+# Após PASS, repetir com --apply; conferir e commitar apenas os assets importados na branch.
+```
+
 ## 05 — Backlog pós-lançamento (não integra os 34 itens)
 
 - [ ] Tatu como novo personagem jogável, 15 trajes e habilidades específicas; nenhuma produção agora.
@@ -130,7 +149,7 @@ A tabela antiga de catálogo compartilhado e preços foi substituída pela progr
 
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1–03.4 em andamento, 17 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1–03.5 em andamento, 16 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -198,7 +217,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Próxima produção artística: 03.5 — Telas individuais, utilizando o UI Kit R1 e os ambientes já produzidos. Antes de concluir 03.1–03.4, recuperar os quatro ZIPs locais, validar dry run e importar na branch os 166 arquivos previstos; revisar acabamento de 03.2. Não regenerar os lotes existentes nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Próxima produção artística: 03.6 — Tilesets e cenários dos cinco reinos e 15 torres, com plataformas e camadas separadas. Antes de concluir 03.1–03.5, recuperar os cinco ZIPs locais, validar dry run e importar os 202 arquivos previstos; revisar acabamento de 03.2. Não regenerar os lotes existentes nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
