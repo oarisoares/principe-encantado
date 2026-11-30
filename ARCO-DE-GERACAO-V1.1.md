@@ -97,7 +97,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Gelado e Dourado novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Rubi e Esmeralda novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Lunar e Solar novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Nebulosa–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
+- [x] Nebulosa e Tesoureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Sentinela–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
 
 ### Atualização do Sapo
 
