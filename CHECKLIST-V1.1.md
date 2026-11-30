@@ -213,3 +213,7 @@ Sentinela e Conquistador foram reconstruídos na sétima prancha dupla, normaliz
 ### Sapo Lenda — candidate-v2 novo modelo
 
 Lenda foi reconstruída em folha 4×4, normalizada no mesmo contrato e validada: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. A geração técnica das 15 skins do Sapo está concluída; a integração no motor continua pendente.
+
+### Coelho Real e Aventureiro — candidate-v2 novo modelo
+
+Real e Aventureiro foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Ninja–Lenda permanecem pendentes.

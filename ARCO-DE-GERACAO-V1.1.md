@@ -90,6 +90,11 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | Coelho 01–05 | Cinco atlas completos preparados e 80 frames preservados | Aproveitar e testar | Inspeção de semântica/alinhamento e teste de motor antes de integração. |
 | Coelho 06–15 | Dez estudos preservados; checklist e auditoria já registram magia/escudo/chapéu e poses erradas | Refazer folha completa | Corrigir a partir das referências estáticas, não “consertar” por duplicação/recorte. |
 
+### Atualização do Coelho
+
+- [x] Real e Aventureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Ninja–Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
+
 ### Atualização do Sapo
 
 - [x] As folhas atuais foram auditadas: têm 16 células, porém apoio y=125 e não atendem à âncora V1.1.
