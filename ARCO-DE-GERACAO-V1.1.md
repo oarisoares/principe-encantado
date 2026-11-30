@@ -1,5 +1,8 @@
 # Arcos de geração — V1.1
 
+> **Revisão de escopo de 30/11/2026:** a ordem vigente e o checklist de lançamento estão em [CHECKLIST-V1.1.md](CHECKLIST-V1.1.md). As 90 combinações abaixo representam o inventário histórico e o potencial das expansões, não uma exigência da V1.1. Para lançar, revisar somente os 20 conjuntos Real/Aventureiro/Dourado/Lunar de Sapo, Coelho, Raposa, Coruja e Bruxa (todos já localizados), sem gerar Tatu nem skins adicionais. Depois avançar ao Salão Real, ambientes/UI, cinco reinos, inimigos, chefões, itens e cinematográficas. A revelação pós-final e as crônicas dos trajes iniciais fazem parte da nova direção narrativa; consultar o cânone no checklist. A extensão do arco da princesa-urso permanece a definir. Instruções históricas abaixo que exigem concluir todos os 90 conjuntos antes de avançar estão revogadas.
+
+
 Data da triagem: 29/11/2026
 Base de evidência: `principe-v11-handoff-codex` extraído, manifesto com 58/58 hashes SHA-256 conferidos, três pacotes técnicos extraídos (516 arquivos) e referências estáticas abertas.
 Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente divergente como entrega final.
@@ -162,13 +165,14 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [ ] Gerar moedas, gemas, corações, cofres, medalhas, selos e recompensas já existentes.
 - [ ] Gerar cenários/rigs/poses de cada capítulo cinematográfico e o Príncipe/Princesa humanos para narrativa.
 
-## Ordem de produção após a lista
+## Ordem de produção vigente (revisão de 30/11/2026)
 
-1. Corrigir/refazer Raposa 05–08 contra a grade oficial e completar 09–15.
-2. Fechar as lacunas de Raposa 02–04 e preparar todas as folhas de Raposa.
-3. Auditar/preparar Sapo 01–10; produzir 11–15; corrigir Coelho 06–15.
-4. Produzir Coruja, Bruxa e Tatu completos.
-5. Só então iniciar o Salão, ambientes, UI e os demais arcos 4–6, com a etapa 02.5 verdadeiramente fechada.
+1. Concluir QA dos 20 conjuntos selecionados na etapa 02.5; não produzir outras skins ou Tatu agora.
+2. Iniciar Salão Real, ambientes, portais, NPCs e interfaces (etapa 03).
+3. Produzir cinco reinos, 15 torres, inimigos, chefões, itens e recompensas.
+4. Produzir roteiro, artes, cinematográficas e locuções conforme o cânone e as crônicas de lançamento.
+5. Integrar, implementar progressão, testar saves/dispositivos e publicar mediante autorização (etapa 04).
+6. Retomar os demais 70 conjuntos e respectivos conteúdos somente em expansões.
 
 ## Regra de acompanhamento
 
