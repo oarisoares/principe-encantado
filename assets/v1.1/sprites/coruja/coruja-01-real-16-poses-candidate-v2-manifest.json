@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "coruja",
+  "skin_id": "real",
+  "skin_order": 1,
+  "source": {"file": "coruja-01-real-16-poses-candidate-v2-source.png", "width": 887, "height": 887, "sha256": "2bb205a885880f4e09b5ec6819a4f88dbaf603633a1d7fb956bddbb0c3087109"},
+  "png_atlas": {"file": "coruja-01-real-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "sha256": "28f7db0450c5552bdbee91b1f8fda1007fef6b4651f52e3a80ac76df626f2fb9"},
+  "runtime_export": {"directory": "coruja-01-real-16-poses-candidate-v2-runtime-final", "atlas": "atlas.webp", "atlas_sha256": "eef2a27fd84919df89db39acd82a5679e48db98238b42930f30e6c21c1a4603c", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true},
+  "validation": {"nonempty_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "approved_for_runtime": false}
+}

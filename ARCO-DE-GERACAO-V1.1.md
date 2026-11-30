@@ -124,6 +124,12 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | Bruxa | Só visual estático/referência; runtime tem cinco silhuetas efetivas | Gerar novo | 15 folhas comuns + levitação suplementar quando o estado real exigir. |
 | Tatu | Só visual estático/referência; runtime repete vários estados | Gerar novo | 15 folhas comuns + enrolamento/defesa suplementar. |
 
+### Atualização da Coruja
+
+- [x] Real e Aventureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Ninja–Lenda no mesmo contrato de 16 poses.
+- [ ] Integrar e testar no motor as 15 candidate-v2, incluindo o estado suplementar de bater asas.
+
 **Saída do arco:** 45 folhas comuns, 720 slots únicos, mais conjuntos suplementares que não substituem os 16 estados do motor.
 
 ## Arco 4 — reaproveitar R2 e construir o Salão/portais

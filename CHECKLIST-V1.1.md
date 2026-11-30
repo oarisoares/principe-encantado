@@ -221,3 +221,7 @@ Real e Aventureiro foram reconstruídos em prancha dupla, normalizados e validad
 ### Coelho Lenda — candidate-v2 novo modelo
 
 Lenda foi reconstruída em folha 4×4, normalizada no mesmo contrato e validada: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. A geração técnica das 15 skins do Coelho está concluída; a integração no motor continua pendente.
+
+### Coruja Real e Aventureiro — candidate-v2 novo modelo
+
+Real e Aventureiro foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Os estados launch/rise/apex/fall incluem o movimento de asas; a integração específica de bater asas no motor continua pendente.

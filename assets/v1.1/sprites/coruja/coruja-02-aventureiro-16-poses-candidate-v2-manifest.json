@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "coruja",
+  "skin_id": "aventureiro",
+  "skin_order": 2,
+  "source": {"file": "coruja-02-aventureiro-16-poses-candidate-v2-source.png", "width": 887, "height": 887, "sha256": "ba6abf9b3b19aade47d9ec31ecfb40e34917dd8bd77104bf4c397caa90d8e429"},
+  "png_atlas": {"file": "coruja-02-aventureiro-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "sha256": "c7d27daf3aee638032d87300ee567cb327b681a548bad137292166917e9e63a7"},
+  "runtime_export": {"directory": "coruja-02-aventureiro-16-poses-candidate-v2-runtime-final", "atlas": "atlas.webp", "atlas_sha256": "8a6c425ea625b6cdd40b002ea90a43087e617c118fd6b4bcb60840ca42c6ccc3", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true},
+  "validation": {"nonempty_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "approved_for_runtime": false}
+}
