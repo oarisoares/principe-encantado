@@ -181,3 +181,7 @@ A folha parcial oficial foi preservada para auditoria, mas a `candidate-v2` comp
 ### Pacote Raposa — preparação técnica fechada (15/15)
 
 Real oficial V1.1 foi preservada e preparada; Aventureiro, Ninja e Mago passaram de folhas parciais a candidatas completas; Gelado–Lenda estão em `candidate-v2`. As 15 skins têm atlas 4×4 de 16 poses, atlas WebP lossless e 16 frames WebP lossless: **240 frames e 15 atlas (255 WebPs de runtime)**. Todo o conjunto passou em verificação de slots vazios, duplicatas exatas, âncora y=116 e igualdade exata PNG/WebP. A preparação visual está fechada; integração sob fallback e teste no motor continuam pendentes, então a contagem oficial ainda não muda.
+
+### Sapo Real e Aventureiro — candidate-v2 novo modelo
+
+As folhas prévias do Sapo foram mantidas apenas como referência: embora tenham 16 células, todas apoiavam em y=125. A prancha nova usa o modelo visual oficial, separa duas skins em dois blocos 4×4 e entrega Real e Aventureiro com 16 poses próprias, suporte y=116, atlas PNG e 17 WebPs lossless cada, com igualdade exata PNG/WebP. A sequência Ninja–Lenda será gerada no mesmo modelo; não contabilizar este par antes de integração e teste no motor.
