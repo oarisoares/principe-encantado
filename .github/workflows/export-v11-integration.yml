@@ -1,0 +1,32 @@
+name: Export V1.1 integration candidate
+on:
+  push:
+    branches: ['codex/v1.1-raposa-gelado']
+    paths:
+      - '.github/workflows/export-v11-integration.yml'
+      - 'hall-v110.js'
+      - 'hall-v110.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export actual game runtime without historical art candidates
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/prince-runtime
+          cp ./*.js ./*.html ./*.css ./*.json ./*.webmanifest /tmp/prince-runtime/
+          cp -a icons /tmp/prince-runtime/
+          mkdir -p /tmp/prince-runtime/assets
+          find assets -mindepth 1 -maxdepth 1 ! -name v1.1 -exec cp -a {} /tmp/prince-runtime/assets/ \;
+          printf '%s\n' "$GITHUB_SHA" > /tmp/prince-runtime/SOURCE-COMMIT.txt
+          node --check hall-v110.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prince-v11-integration-runtime
+          path: /tmp/prince-runtime/
+          retention-days: 30
