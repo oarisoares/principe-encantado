@@ -261,7 +261,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Ponto de retomada único: 04.2.5 — consolidar o Modo Livre e separar suas sessões da campanha.** 04.2.1–04.2.4 possuem implementação inicial na branch; QA real ainda pendente. A transferência dos 753 assets da fase 03/04.1 continua pendente. Não gerar Tatu ou skins adiadas.
+**Ponto de retomada: 04.3 — reformular interfaces, com QA funcional da 04.2 ainda aberto.** 04.2.1–04.2.8 implementadas inicialmente; 04.2.9 auditoria de código e 88 verificações integradas aprovadas. Não considerar QA real concluído; critérios Dourado/Lunar, rotas, dispositivos, filmes e 753 assets continuam pendentes. Não publicar na main.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
@@ -490,3 +490,11 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Cursor canônico e conclusão ordenada de reinos: fb31a19, 42d4d7c; 52 verificações simuladas da lógica. Revisitas não deslocam o cursor e não repetem desbloqueios de reinos.
 - Torre Infinita e treino aceitam formas já desbloqueadas antes do final. Recordes por forma e seleção dedicada ainda pendentes.
 - Próximo: 04.2.5. QA no navegador, rotas, dispositivos, cinematográficas e transferência de assets pendentes; nenhuma publicação na main.
+
+
+### Checkpoint 04.2.5–04.2.9 (30/11/2026)
+- Modo Livre por personagem/traje: 27136fc, d6ffd76; 13 verificações simuladas.
+- Estatísticas e conquistas individuais: 04d1eff, d50be1f; 13 verificações simuladas.
+- Torre Infinita independente do final da campanha, seleção de forma/traje e ranking local: 4d72b51, 6e80c4d; 11 verificações simuladas.
+- Save v16, backup local pré-migração e transferência: 7c6679a, 74eab94, 7f6da1f; 8 verificações de importação e roundtrip da Infinita.
+- Auditoria: 706a4c9; 88/88 verificações conjuntas em cinco módulos com catálogo simulado de 15 torres. QA browser, assets e dispositivos não executado. 04.2 permanece parcial no checklist principal; 04.3 pode iniciar sem publicação.
