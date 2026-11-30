@@ -17,7 +17,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Arte conc
 - [x] Corrigir transparências do lote exportado; conferência visual e verificação de alfa.
 - [x] Padronizar escala e ancoragem: skins 256×256 (128,244), poses 128×128 (64,116), portais 384×384 (192,368), efeitos 192×192.
 - [x] Organizar atlas de animações (R2): 6 atlas 4×4, 96 slots, 90 poses de origem distintas no total. Ordem de 16 estados conferida com costumes-v083.js, escala uniforme por personagem, y=116 verificado em todos os frames. Seis GIFs de prévia local. Capa do sapo e coelho ajustada para violeta; bruxa com cabelo prateado e 6 slots reutilizados. Fidelidade artística final na adaptação das skins; teste no motor na etapa 04.
-- [~] Adaptar as 15 skins às animações de cada personagem (70/90 conjuntos candidatos exportados, 68 manifestos localizados; ver ponto de retomada). Os 90 visuais estáticos foram preservados; produzir movimentos próprios por traje, completar as poses insuficientes da bruxa e revisar fidelidade entre Real e os movimentos. Começar pelo Sapo Real e Aventureiro, seguindo a ordem oficial dos 15 IDs; depois Coelho, Raposa, Coruja, Bruxa e Tatu. Não aprovar simples recoloração ou balanço de imagem estática.
+- [~] Preparar e revisar os atlas das skins selecionadas para a primeira versão; os 90 visuais e 70 candidatos anteriores permanecem arquivados para expansões. Ver ponto de retomada.
 - [x] Otimizar PNG/WebP do lote: 257 WebP lossless, 22.507.954 bytes, todos decodificados com alfa. Otimização do carregamento fica na etapa 04.
 
 ## 03 — Novas artes (0/11)
@@ -45,7 +45,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Arte conc
 - [ ] Testar no iOS, Android e PC
 - [ ] Publicar e validar V1.1
 
-## Economia de skins — ajuste solicitado (para implementação na etapa 04)
+## Economia de skins — proposta histórica (substituída pelo novo escopo; não implementar automaticamente)
 Preservar todos os trajes já possuídos e os 15 IDs. Compra continua compartilhada entre formas e exclusivamente cosmética. Preços propostos para balanceamento, ainda não aplicados ao motor:
 - Real: gratuito.
 - Aventureiro: 180 moedas; Ninja: 450 moedas; Mago: 850 moedas.
@@ -54,36 +54,37 @@ Preservar todos os trajes já possuídos e os 15 IDs. Compra continua compartilh
 - Tesoureiro, Sentinela, Conquistador e Lenda: exclusivas de conquistas. Preservar recompensas já obtidas; revisar desafios novos e metas de 15 torres antes da publicação.
 - Mostrar raridade, preço e opção de moeda na prévia; confirmar compra e descontar somente a moeda escolhida. Gemas obtidas por jogo, não dinheiro real. Balancear com 45 fragmentos únicos e 4 gemas por ciclo diário de sete dias; verificar tempo de obtenção. Não alterar física nem propriedade das skins.
  
-## Ponto de retomada único — 30/11/2026, revisão da Bruxa
+## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 12/34 concluídos; etapa 02.5 em andamento; 21 outras demandas pendentes.** Versão publicada V1.0.1 Beta, sem integração dos novos atlas. Trabalhar somente na branch `codex/v1.1-raposa-gelado`; não iniciar Tatu antes de fechar e enviar as 15 skins da Bruxa.
+**Progresso master: 12/34 concluídos no escopo anterior; etapa 02.5 em andamento, replanejada para o lançamento inicial.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
-| Personagem | Conjuntos técnicos no GitHub | Manifestos no GitHub | Preparação local adicional | Faltam no GitHub |
-| --- | ---: | ---: | ---: | ---: |
-| Sapo | 15/15 | 15 | 0 | 0 |
-| Coelho | 15/15 | 15 | 0 | 0 |
-| Raposa | 15/15 | 15 | 0 | 0 |
-| Coruja | 15/15 | 13 | 0 | 0 |
-| Bruxa | 10/15 | 10 | 1 | 5 |
-| Tatu | 0/15 | 0 | 0 | 15 |
-| **Total** | **70/90** | **68/90** | **1** | **20** |
+### Escopo confirmado pelo usuário
 
-Os 70 conjuntos são candidatos exportados, não aprovação visual final nem integração. Zero conjuntos novos validados no motor. Coruja 07 e 08 têm frames e atlas, mas manifestos ausentes. Na Bruxa, 07 Rubi e 08 Esmeralda já possuíam fonte e atlas PNG; foram exportadas na branch em 32 frames WebP lossless, dois atlas WebP e dois manifestos. [Workflow de exportação concluído com sucesso](https://github.com/oarisoares/principe-encantado/actions/runs/46455634770), [commit 9078418](https://github.com/oarisoares/principe-encantado/commit/9078418f7985b4540d51ca0821b2db34cd5890c3). Os dois manifestos confirmam 16/16 quadros por skin, zero duplicatas/falhas de apoio, igualdade de pixels visíveis/alfa com PNG e engine_tested=false. Exportador reutilizável: tools/finalize-witch-v11.py.
+- Cinco personagens na primeira versão: Sapo, Coelho, Raposa, Coruja e Bruxa. Tatu e suas 15 skins ficam para expansão, sem bloquear a entrega inicial.
+- Encerrar por agora a geração de skins da Bruxa: 10 candidatos técnicos no GitHub, Nebulosa preparada localmente e Tesoureira como arte-base local de 16 poses (último estado de dano ainda a revisar). Sentinela, Conquistadora e Lenda adiadas. Não considerar as duas artes locais como integradas.
+- No máximo três skins nesta primeira versão por personagem. Interpretação proposta, a confirmar: visual original Real separado de até três trajes desbloqueáveis. Preservar os demais IDs, artes e referências para expansões; ocultá-los no catálogo do lançamento, não apagar arquivos.
+- Primeira campanha: exclusivamente a forma da história em cada reino (1 Sapo, 2 Coelho, 3 Raposa, 4 Coruja, 5 Bruxa). Cada forma é desbloqueada ao chegar ao seu reino, mas não pode substituir a forma narrativa nas torres antes de zerar a campanha.
+- Ao concluir as 15 torres da história pela primeira vez, desbloquear Modo Livre para refazer as fases com qualquer um dos cinco personagens e conceder a primeira skin do Sapo. A primeira skin de cada outro personagem exige concluir todas as fases com esse personagem. Contabilizar progressão por forma e torre, preservando os saves existentes.
+- A antiga regra de compras compartilhadas entre formas e o catálogo completo deixam de ser a regra do lançamento. Novos critérios e valores serão definidos; preservar propriedade já conquistada e IDs antigos no save, mesmo que os trajes fiquem temporariamente ocultos.
 
-### Bruxa: ordem de fechamento obrigatória
-- [x] 01 Real, 02 Aventureiro, 03 Ninja, 04 Mago, 05 Gelado, 06 Dourado — candidatos anteriores no GitHub.
-- [x] 07 Rubi e 08 Esmeralda — exportação QA e commit confirmados.
-- [x] 09 Lunar e 10 Solar — candidatos anteriores no GitHub.
-- [~] 11 Nebulosa — fonte individual 4×4, atlas 512×512 e 16 frames 128×128 WebP lossless preparados localmente, QA sem vazios/duplicatas/falhas de apoio. Ainda não transferidos para a branch. Pacote local principe-v11-bruxa-nebulosa-lote.zip, SHA-256 59c6951f2be0dbf88c8aed8d4d4b1fa012852b447ddb9e9282467cc9f6012d4b. Contém também referências isoladas 11–15. Não contar no GitHub até confirmação do commit.
-- [ ] 12 Tesoureiro, 13 Sentinela, 14 Conquistador, 15 Lenda — folhas individuais ainda faltantes. Gerações em formato catálogo ou repetição da Rubi foram rejeitadas; não recortar catálogos como atlas finais.
-- [ ] Consolidar manifesto de todos os 15 trajes da Bruxa, revisar fidelidade e validar levitação quando houver integração.
-- [ ] Tatu 01–15 somente após upload confirmado dos 15 conjuntos da Bruxa.
-- [ ] Coruja 07/08: recuperar manifestos e conferir QA, sem gerar arte duplicada.
-- [ ] Consolidar 90 conjuntos e revisar todos os estados conforme contrato (128×128, atlas 512×512, âncora 64,116; repouso 0–3, corrida 4–7, impulso 8, subida 9, ápice 10, queda 11, pouso 12–13, repouso/reação 14, dano 15). Manter suítes suplementares de asas, levitação e enrolamento conforme motor. Etapas 03 e 04 continuam pendentes; não publicar sem autorização.
+### Proposta de catálogo inicial — ainda não aprovada
 
-**Próxima ação única: importar e verificar a Nebulosa 11 na branch; concluir Tesoureiro 12, Sentinela 13, Conquistador 14 e Lenda 15 antes de iniciar Tatu.** Não criar uma nova branch. Esta seção substitui todas as contagens históricas.
+Real (visual padrão) + 01 Aventureiro (recompensa por conclusão), 02 Dourado (domínio e desafios), 03 Lunar (domínio avançado e gemas). Manter IDs técnicos atuais `real`, `aventureiro`, `dourado`, `lunar` (ordens de produção 01, 02, 06, 09; não renumerar os IDs existentes). A conferência de diretórios da branch localizou manifestos e pastas runtime para todas as 20 combinações dessa proposta (5 personagens × 4 visuais). Isso não substitui QA de pixels, inspeção de fidelidade ou teste no motor. Se o limite de três incluir o Real, reservar Lunar para expansão e reduzir a seleção inicial a 15 combinações.
 
-Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites da Bruxa](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites/bruxa).
+### Inventário histórico preservado — não é a meta de lançamento
+
+70/90 candidatos técnicos no GitHub, 68 manifestos; Sapo 15, Coelho 15, Raposa 15, Coruja 15, Bruxa 10, Tatu 0, conforme última auditoria. Coruja Rubi e Esmeralda possuem atlas e frames, mas faltam manifestos; regularização e demais trajes ficam no backlog da expansão se não forem selecionados. Nenhum conjunto novo validado no motor. Não apagar nem duplicar os candidatos anteriores.
+
+### Ordem de trabalho atual
+
+- [ ] Confirmar quais três trajes entram no lançamento e suas condições de desbloqueio.
+- [ ] Consolidar apenas os atlas selecionados (20 combinações/320 slots se Real + três trajes), escolher exportações runtime por manifesto e executar QA visual/técnico. Manter demais 70 combinações no backlog, sem obrigar sua conclusão.
+- [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03. Tatu e skins extras não são bloqueios.
+- [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
+
+**Próxima ação única: fechar o catálogo e as regras de progressão da primeira versão; depois auditar os atlas selecionados e avançar para a etapa 03.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+
+Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
 
 ### Revisão de produção — Coelho Dourado e Rubi
