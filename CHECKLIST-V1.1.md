@@ -73,6 +73,26 @@ Real (visual padrão) + 01 Aventureiro (recompensa por conclusão), 02 Dourado (
 
 **Economia da Lunar:** custo de 1.000 gemas por personagem, além dos requisitos de domínio propostos (possuir Dourado e completar dez torres distintas sem perder corações). Aventureiro e Dourado permanecem recompensas gratuitas por conquistas na proposta. Com três gemas por torre, as 15 torres fornecem apenas 45 gemas na primeira coleta; antes da publicação, definir e testar fontes recorrentes de gemas no pós-jogo (recompensas por desafios, Torre Infinita e/ou eventos), sem pagamento em dinheiro real. Não reativar automaticamente fragmentos únicos já coletados; preservar saves e evitar exploits. As taxas das fontes recorrentes ainda não foram aprovadas. Nenhuma mudança no motor nesta revisão.
 
+### Narrativas alternativas por personagem e skin
+
+**Requisito confirmado pelo usuário (30/11/2026):** cada skin desbloqueia uma história e cinematográficas próprias. No replay pós-campanha, a forma escolhida deve aparecer nos filmes; se houver skin equipada, a narrativa e os filmes devem mudar para uma temática que justifique o traje. Não apenas recolorir o personagem nem repetir a história original com o protagonista errado.
+
+**Proposta de arquitetura narrativa (a validar):** manter a campanha canônica separada; no Modo Livre pós-final, selecionar uma crônica pelo par personagem + skin equipada. Com cinco personagens e Real + três skins, são 20 crônicas pós-jogo possíveis (5 Real e 15 de trajes), além da campanha principal. Cada crônica percorre os cinco reinos/15 torres, com abertura, evolução por reino, transições contextualizadas de torre/chefão e desfecho próprio. Reutilizar cenários, animações, composição e efeitos quando coerentes, mas criar roteiros, ações, diálogos e trechos exclusivos para cada crônica. Não exigir 300 filmes longos totalmente independentes; duração e quantidade de cenas inéditas são propostas ainda a definir. Manter IDs de filmes antigos para saves legados.
+
+| Personagem | Real — Crônicas do Reino | Aventureiro — Além das Torres | Dourado — A Ordem da Coroa | Lunar — O Segredo da Lua |
+| --- | --- | --- | --- | --- |
+| Sapo | O retorno do príncipe | O mapa perdido | O juramento do rei | A profecia esquecida |
+| Coelho | O mensageiro real | As rotas secretas | O guardião das areias | O relógio da lua |
+| Raposa | A promessa da princesa | O segredo da floresta | A herdeira da coroa | O espelho lunar |
+| Coruja | A vigília dos céus | Além das nuvens | A ordem celestial | A última constelação |
+| Bruxa | O caminho da redenção | O grimório perdido | A guardiã da magia | O eclipse eterno |
+
+Títulos/temas acima são propostas editoriais, não roteiros finais aprovados. Ex.: Bruxa Lunar investiga origem de seus poderes; Coelho Lunar investiga maldição temporal. Real pós-jogo também exige contextualização própria, sem reencenar a maldição inicial como se tivesse acabado de acontecer.
+
+**Critérios de implementação propostos:** manter chave narrativa composta por modo/forma/skin/torre/evento; selecionar filme com a forma e a skin da partida (não somente o reino); preservar o traje e contexto da crônica durante retomadas; separar progresso narrativo por crônica de conquistas por forma/torre; disponibilizar no Cinema Real as cenas já vistas, sem spoiler das bloqueadas; permitir pular/rever sem receber a mesma recompensa duas vezes. Ausência de cena alternativa não deve disparar filme canônico incompatível: usar transição contextual aprovada ou registrar pendência antes de publicar.
+
+**Auditoria de código:** index.html usa phaseFilm(i) em begin(i,form), playFilm(key,done) e storyMenu/canWatch por reino. cinema-v07.js usa PrinceCinema.films, cenas e clips de narração vinculados à chave do filme; narration-source-v07.json contém locução canônica existente. Será necessário ampliar a resolução das chaves, renderização de atores/trajes, roteiros e locução, galeria e persistência. Nenhum código, filme ou áudio novo foi produzido nesta revisão.
+
 ### Inventário histórico preservado — não é a meta de lançamento
 
 70/90 candidatos técnicos no GitHub, 68 manifestos; Sapo 15, Coelho 15, Raposa 15, Coruja 15, Bruxa 10, Tatu 0, conforme última auditoria. Coruja Rubi e Esmeralda possuem atlas e frames, mas faltam manifestos; regularização e demais trajes ficam no backlog da expansão se não forem selecionados. Nenhum conjunto novo validado no motor. Não apagar nem duplicar os candidatos anteriores.
@@ -81,8 +101,8 @@ Real (visual padrão) + 01 Aventureiro (recompensa por conclusão), 02 Dourado (
 
 - [ ] Confirmar quais três trajes entram no lançamento e suas condições de desbloqueio.
 - [ ] Consolidar apenas os atlas selecionados (20 combinações/320 slots se Real + três trajes), escolher exportações runtime por manifesto e executar QA visual/técnico. Manter demais 70 combinações no backlog, sem obrigar sua conclusão.
-- [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03. Tatu e skins extras não são bloqueios.
-- [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
+- [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções das crônicas alternativas por personagem e traje. Tatu e skins extras não são bloqueios.
+- [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
 **Próxima ação única: fechar o catálogo e as regras de progressão da primeira versão; depois auditar os atlas selecionados e avançar para a etapa 03.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
