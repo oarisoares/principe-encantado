@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 5 em andamento e 16 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 11 com produção local preparada e fechamento pendente, 10 pendentes de implementação.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -28,12 +28,12 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [~] **03.3 — NPCs:** Comerciante Real e Guarda Real produzidos, dois atlas 4×2, 16 poses, dois retratos e fontes limpas; pacote local validado, importação na branch e teste no motor pendentes.
 - [~] **03.4 — UI Kit definitivo:** kit R1 produzido e validado localmente, 32 SVG, 12 molduras, 8 famílias de botão em 4 estados, HUD/indicadores e catálogo responsivo. Importação das fontes na branch e integração pendentes.
 - [~] **03.5 — Telas individuais:** 20 telas navegáveis produzidas e validadas localmente, 80 verificações de layout e 12 grupos de testes funcionais; HTML autônomo e fontes modulares. Importação e integração real pendentes.
-- [ ] **03.6 — Tilesets e cenários:** cinco reinos, 15 torres, plataformas e camadas visuais, incluindo caminhos viáveis para todas as formas no pós-jogo.
-- [ ] **03.7 — Inimigos dos cinco reinos:** sprites e movimentos compatíveis com comportamentos reais do motor.
-- [ ] **03.8 — Cinco chefões da campanha principal:** design, estados, dano e derrota; princesa-urso é conteúdo da continuação, cuja extensão no lançamento ainda será definida.
-- [ ] **03.9 — Itens e recompensas:** moedas, gemas, corações, baús, selos, medalhas, efeitos de coleta e cerimônias.
-- [ ] **03.10 — Roteiros, cinematográficas e áudio:** revisar campanha canônica, produzir revelação pós-final da bruxa protetora e origem do sapo; desenvolver crônicas próprias das formas e skins selecionadas (planejamento de 20 crônicas + campanha principal), com continuidade da princesa-urso, abertura, transições, chefes e desfecho coerentes. Planejar assets compartilháveis, vozes e legendas sem repetir cenas incompatíveis. Definir extensão do arco do urso antes de fechar os roteiros.
-- [ ] **03.11 — Príncipe e princesa humanos:** modelos e poses de cinema coerentes com a verdadeira origem do príncipe e com o mistério inicial.
+- [~] **03.6 — Tilesets e cenários:** 5 tilesets e 15 torres com 45 planos, capas e rotas originais; candidatos locais validados, importação e revisão em movimento pendentes.
+- [~] **03.7 — Inimigos dos cinco reinos:** 15 atlas de 8 quadros, adaptações dos sprites originais com acessórios e paletas por reino; importação e validação no motor pendentes.
+- [~] **03.8 — Cinco chefões da campanha principal:** 5 atlas de 8 quadros, preservando tipos e HP de referência; importação/revisão pendentes. Urso é estudo narrativo, não novo boss jogável.
+- [~] **03.9 — Itens e recompensas:** 12 ícones, 5 fragmentos, 4 capas e 40 quadros de efeitos; importação e integração pendentes.
+- [~] **03.10 — Roteiros, cinematográficas e áudio:** 21 histórias, 361 eventos, 21 faixas-guia MP3/VTT e animatic navegável local; revisão editorial, atuação, voz definitiva, importação e motor pendentes.
+- [~] **03.11 — Príncipe e princesa humanos:** 2 designs oficiais preservados e 32 quadros de rig; pacote local validado, revisão de atuação/importação/motor pendentes.
 
 ## 04 — Implementação, progressão e validação (0/10)
 - [ ] **04.1 — Integrar Salão Real:** exploração lateral em tela cheia, câmera, portas físicas, portais e botão de interação por proximidade, respeitando os desbloqueios.
@@ -134,6 +134,38 @@ python tools/import-castle-assets-v11.py --hall /caminho/principe-v11-salao-real
 # Após PASS, repetir com --apply; conferir e commitar apenas os assets importados na branch.
 ```
 
+### Entrega local consolidada 03.6–03.11 — Fase 03 R1 (30/11/2026)
+
+A pedido do usuário, a produção avançou em sequência até 03.11 e parou antes da integração. Os cinco lotes anteriores foram recuperados e validados por SHA-256 e CRC; os seis novos lotes foram preparados e reunidos com eles em um único pacote. As 11 frentes estão materializadas localmente, mas permanecem parciais até transferência e revisão; não declarar o motor integrado nem publicar.
+
+| Etapa | Pasta em assets/v1.1 | Arquivos | Entrega local |
+| --- | --- | ---: | --- |
+| 03.1 | hall | 74 | Salão R2, 72 WebP e manifestos |
+| 03.2 | rooms | 31 | 10 ambientes, 30 camadas |
+| 03.3 | npcs | 25 | 2 NPCs, 16 frames |
+| 03.4 | ui | 36 | 32 ícones SVG, 12 painéis, 8 famílias de botão |
+| 03.5 | screens | 36 | 20 telas navegáveis |
+| 03.6 | realms | 114 | 5 tilesets de 5 materiais, 15 torres × 3 planos, 15 capas, clareira e referência de rotas reais |
+| 03.7 | enemies | 167 | 15 atlas × 8 frames, guarda/arqueiro/mago por reino |
+| 03.8 | bosses | 56 | 5 atlas × 8 frames dos guardiões reais do motor |
+| 03.9 | rewards | 67 | 12 ícones, 5 fragmentos, 4 capas, 5 efeitos × 8 frames |
+| 03.10 | cinema | 102 | 21 histórias, 361 eventos, 21 áudios-guia MP3/VTT, 16 placas, player |
+| 03.11 | humans | 45 | 2 designs preservados, 2 atlas × 16 quadros de rig |
+| **Total** | **11 pastas** | **753** | **Arquivos importáveis** |
+
+**QA executado:** 607 imagens decodificadas; 22 novos atlas de inimigos/chefes/humanos, 192 frames distintos, ancorados e equivalentes aos recortes; 15 IDs de torre, rotas e plataformas preservados exatamente; 21 histórias e 361 eventos únicos (41 canônicos e 320 das 20 crônicas), 21 faixas e VTT, referências de atores/cenas e restrições de spoiler conferidas. Áudio-guia total 2.083,398 s. Prévia autônoma do Cinema Real testada em Chromium: reprodução MP3, pausa, navegação das 21 histórias, seleção/retorno do conteúdo pós-campanha, 4 larguras (320/390/768/1440), sem erros na rodada final. Acesso direto file:// bloqueado no ambiente de teste; o HTML foi testado por injeção do conteúdo autônomo, e os caminhos modulares por conferência de arquivos. Não houve teste no motor real.
+
+**Limites e decisões de produção:** os 15 cenários são três tratamentos por reino a partir de cinco novas pinturas; revisar emendas e legibilidade no motor. Inimigos e chefões são adaptações dos sprites originais com acessórios, paletas e poses, não desenhos totalmente inéditos. Humanos são 16 variações de rig por personagem a partir das duas poses oficiais; revisar atuação. O Cinema Real é um animatic com atlas em movimento, efeitos, legendas, roteiros candidatos e voz-guia sintética eSpeak pt-BR; não é dublagem final nem 361 filmes finalizados. Regravar voz natural aprovada e refinar encenação antes da publicação. A princesa-urso aparece como estudo do gancho narrativo, não personagem jogável ou chefão implementado. Não canonizar detalhes editoriais não aprovados. A revelação obrigatória pós-campanha preserva a origem do sapo e a bruxinha protetora; formas da princesa nas crônicas são memória/visão interior, sem duplicar a personagem no presente. Não gerar Tatu nem skins extras.
+
+**Pacote canônico local único:** `principe-v11-fase03-completa-r1.zip` — 98.231.488 bytes, 793 entradas, SHA-256 `eabd7cbd1bda7a67a3199cfea7a8d15bf3fa3f6cdc6fc8d23df043f0c1acf647`. Contém as onze pastas de assets, manifesto fechado por SHA-256, QA-FASE-03.json, prévias, scripts de referência e `LEIA-ME-INTEGRACAO.md`. Importador novo dentro do ZIP: `tools/import-phase03-v11.py`. Dry run e duas aplicações consecutivas passaram em worktree local descartável: 753 arquivos, sem sobrescrever conteúdo divergente, sem alterações no motor. Não aplicar os cinco ZIPs anteriores separadamente se utilizar o consolidado.
+
+```bash
+python tools/import-phase03-v11.py --pack /caminho/principe-v11-fase03-completa-r1.zip --root /caminho/repositorio
+# Após PASS, repetir com --apply, revisar git status e commitar somente as 11 pastas em assets/v1.1.
+```
+
+**Próxima rodada única:** recuperar o ZIP consolidado, verificar SHA-256, importar na branch de desenvolvimento e conferir os 753 arquivos. Revisar qualidade de 03.2, cenários, inimigos, chefões, atuações e locução; fechar as frentes da fase 03 no escopo efetivamente aprovado. Em seguida executar 04.1–04.10 de acordo com o master. Os 20 atlas de personagens corrigidos já estão no GitHub; não sobrescrevê-los. O catálogo inicial continua Real + Aventureiro/Dourado/Lunar, Lunar por 1.000 gemas/forma, campanha canônica com forma obrigatória e Modo Livre após as 15 torres. Manter a progressão individual, crônicas por forma+skin e saves. A versão publicada continua intacta.
+
 ## 05 — Backlog pós-lançamento (não integra os 34 itens)
 
 - [ ] Tatu como novo personagem jogável, 15 trajes e habilidades específicas; nenhuma produção agora.
@@ -149,7 +181,7 @@ A tabela antiga de catálogo compartilhado e preços foi substituída pela progr
 
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1–03.5 em andamento, 16 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 03.1–03.11 possuem candidatos locais consolidados, fechamento pendente; 10 macroentregas da etapa 04 pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -217,7 +249,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Próxima produção artística: 03.6 — Tilesets e cenários dos cinco reinos e 15 torres, com plataformas e camadas separadas. Antes de concluir 03.1–03.5, recuperar os cinco ZIPs locais, validar dry run e importar os 202 arquivos previstos; revisar acabamento de 03.2. Não regenerar os lotes existentes nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Ponto de retomada único: fim da 03.11. Recuperar e importar o ZIP unificado Fase 03 R1 (753 arquivos), revisar as pendências de arte/voz e fechar 03 no escopo validado; depois começar 04.1. Não regenerar material existente nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
