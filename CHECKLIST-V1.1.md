@@ -41,7 +41,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [~] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
 - [~] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
 - [~] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
-- [ ] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
+- [~] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
 - [ ] **04.7 — Atualizar sistema de cinematográficas:** resolver modo + forma + skin + torre + evento; manter continuidade de traje e narrativa, estado pós-final e revelação, crônicas e Cinema Real com cenas desbloqueadas; retomar filme/fase correta, voz/legenda, pular/rever sem duplicar recompensa, sem usar fallback canônico incompatível.
 - [ ] **04.8 — Testar saves e progressão:** migração sem perda de moedas, gemas, recordes, conquistas e trajes; validar gates, primeira conclusão, contagem por forma, aquisição Lunar e persistência narrativa; saves anteriores devem manter progresso.
 - [ ] **04.9 — Testar iOS, Android e PC:** tela cheia, instalação/atalho PWA, toque/teclado, áudio, cache, desempenho, todos os 20 conjuntos em movimento e todas as formas nas torres em Modo Livre.
@@ -514,3 +514,8 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 ### Checkpoint 04.5 — economia experimental (30/11/2026)
 - aa058ce/e7c84e5: desafios pós-campanha, domínio individual, Dourado com 5 torres sem perder corações, Lunar com Dourado + 10 torres sem perder corações + 1.000 gemas. Critérios e taxas experimentais, não aprovados para release. Diário 20, semanal 100, domínio único 10 gemas por forma/torre. 12 verificações simuladas aprovadas. Ledger incluído na transferência de save.
 - Física e combate existentes preservados até teste real; balanceamento de combate, economia, proteção contra manipulação de armazenamento/relógio e QA pendentes. Próxima implementação 04.6; não publicar main.
+
+
+### Checkpoint 04.6 — Torre Infinita (30/11/2026)
+- 9f5aceb / ba55cd6: geração de plataformas com limite de distância e altura por forma, setores de 250 m, dificuldade limitada a 12 níveis, inimigos progressivos, descarte de projéteis distantes, marcos individuais únicos com gemas experimentais.
+- 10.000 verificações de geometria gerada (2.000 por forma), testes de recompensa única e sintaxe. Ledger de marcos incluído na transferência. Sem QA real, novos cenários gráficos, mudança visual de fundo por setor, testes de desempenho prolongado ou aprovação de economia. Próxima implementação 04.7; não publicar main.
