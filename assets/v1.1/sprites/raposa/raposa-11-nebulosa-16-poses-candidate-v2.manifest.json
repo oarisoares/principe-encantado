@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "raposa",
+  "skin_id": "nebulosa",
+  "skin_order": 11,
+  "pose_order": ["idle_0", "idle_1", "idle_2", "idle_3", "walk_0", "walk_1", "walk_2", "walk_3", "launch", "jump_rise", "jump_apex", "fall", "land_0", "land_1", "rest", "hurt"],
+  "references": [{"file": "C:/Users/junin/Desktop/TEMP/O PRINCIPE/principe-v11-handoff-codex/referencias/modelos/raposa-15-skins.png", "role": "official static skin catalogue; Nebulosa is row 3, column 1", "sha256": "56f57c9bdae4f5f0a905cd6ffea1d31eaf5b19520bb1e696fa07cc29178e9880"}, {"file": "03-raposa-lote1/sources/real.png", "role": "official 16-pose anatomy and action reference", "sha256": "2f262ed5332ba63d6b8bf8f247e55872a915886e0f9035755458c4fe9a2d02cc"}],
+  "source": {"file": "raposa-11-nebulosa-16-poses-candidate-v2-source.png", "width": 1312, "height": 1199, "mode": "rgba", "sha256": "3dd237a77736309fce42d28f4c4c37899f76faf7073101524457408a4756dbfd"},
+  "png_atlas": {"file": "raposa-11-nebulosa-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "uniform_scale": 0.36585365853658536, "sha256": "81c60e6760bc7c7be48e2fb7039ca4557e7dbe4c17118025d411e8aff286d22c"},
+  "runtime_export": {"directory": "raposa-11-nebulosa-16-poses-candidate-v2-runtime", "atlas": "atlas.webp", "atlas_sha256": "b183e4d9bcc7f52058ddc3f19b3a2a0c8261863e3d74e84026852be33d2f3968", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true},
+  "validation": {"nonempty_frames": 16, "expected_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "initial_visual_reference_match": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "counted_in_master_progress": false, "approved_for_runtime": false}
+}
