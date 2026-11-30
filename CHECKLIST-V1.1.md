@@ -169,3 +169,7 @@ A `candidate-v2` segue a quinta célula da terceira linha da grade oficial: gran
 ### Raposa Aventureiro — candidate-v2 completa
 
 A folha parcial oficial, que não possuía `fall` e `hurt` próprios e reciclava aterrissagem, foi preservada para auditoria mas não é mais a candidata de produção. A `candidate-v2` segue o segundo retrato da primeira linha: goggles bronze, lenço vermelho, arnês de couro, mochila/rolo de viagem e cantil azul presos ao traje. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-02-aventureiro-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.
+
+### Raposa Ninja — candidate-v2 completa
+
+A folha parcial oficial foi preservada para auditoria, mas a `candidate-v2` completa assume a produção: capuz, cowl e manto violeta de acabamento dourado da terceira célula da primeira linha, com a coroa preservada e sem shuriken, pergaminhos ou ações de ataque. Fonte RGBA, atlas PNG 512×512, atlas WebP lossless e 16 frames WebP lossless foram produzidos e a decodificação confirmou igualdade exata de pixels/alfa com os recortes PNG: 16/16 slots, zero vazios/duplicatas/falhas de âncora. Arquivos em `assets/v1.1/sprites/raposa/raposa-03-ninja-16-poses-candidate-v2-*`. Continua **não contabilizada e não integrada** até teste no motor.

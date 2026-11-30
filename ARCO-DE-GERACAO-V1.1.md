@@ -29,6 +29,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 
 - [x] Referência oficial da Raposa aberta e usada como regra de comparação.
 - [x] Aventureiro v2 substituiu a folha parcial: 16 estados distintos, atlas e WebPs validados.
+- [x] Ninja v2 substituiu a folha parcial: 16 estados distintos, atlas e WebPs validados.
 - [x] Gelado v2 criada com referência de traje + folha Real de 16 poses.
 - [x] Gelado v2 normalizada: 16/16 slots, zero duplicatas exatas, âncora y=116.
 - [x] Gelado v2 exportada: atlas WebP lossless + 16 frames WebP lossless, com pixels validados contra o atlas PNG.
@@ -44,6 +45,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Lenda v2 criada, normalizada e exportada com a referência oficial; 16 slots e WebPs validados.
 - [ ] Gelado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Aventureiro v2 integrada e testada no motor; portanto não conta como concluída ainda.
+- [ ] Ninja v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Dourado v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Rubi v2 integrada e testada no motor; portanto não conta como concluída ainda.
 - [ ] Esmeralda v2 integrada e testada no motor; portanto não conta como concluída ainda.
@@ -59,7 +61,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 | --- | --- | --- | --- |
 | 01 Real | Atlas completo + 16 frames em `03-raposa-lote1` | Aproveitar e testar | Revisar semântica do slot 15, integrar somente após teste no motor. |
 | 02 Aventureiro | Pacote oficial parcial preservado; candidate-v2 completa com referência direta | Testar candidata v2 no motor | 16 estados distintos (inclusive descida, recuperação e dano), atlas PNG/WebP e 16 frames WebP QA; ainda não integrada. |
-| 03 Ninja | Igual ao Aventureiro: 14 frames; `fall`/`hurt` ausentes; `land1` reaproveita idle | Refazer 3 estados e revisar folha | Mesmo contrato, sem shuriken/pergaminho nos estados comuns. |
+| 03 Ninja | Pacote oficial parcial preservado; candidate-v2 completa com referência direta | Testar candidata v2 no motor | 16 estados distintos, sem shuriken/pergaminho; atlas PNG/WebP e 16 frames WebP QA; ainda não integrada. |
 | 04 Mago | Igual ao Aventureiro: 14 frames; `fall`/`hurt` ausentes; `land1` reaproveita idle | Refazer 3 estados e revisar folha | Mesmo contrato, sem cajado/livro/feitiço substituindo salto/pouso/dano. |
 | 05 Gelado | Referência estática oficial existe; study-v1 rejeitada; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |
 | 06 Dourado | Referência estática oficial existe; study-v1 rejeitada; candidate-v2 preparada com referência direta | Testar candidata v2 no motor | Fonte, atlas PNG/WebP e 16 frames WebP foram QA; ainda não integrada. |

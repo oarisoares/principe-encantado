@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "raposa",
+  "skin_id": "ninja",
+  "skin_order": 3,
+  "pose_order": ["idle_0", "idle_1", "idle_2", "idle_3", "walk_0", "walk_1", "walk_2", "walk_3", "launch", "jump_rise", "jump_apex", "fall", "land_0", "land_1", "rest", "hurt"],
+  "references": [{"file": "C:/Users/junin/Desktop/TEMP/O PRINCIPE/principe-v11-handoff-codex/referencias/modelos/raposa-15-skins.png", "role": "official static skin catalogue; Ninja is row 1, column 3", "sha256": "56f57c9bdae4f5f0a905cd6ffea1d31eaf5b19520bb1e696fa07cc29178e9880"}, {"file": "03-raposa-lote1/sources/real.png", "role": "official 16-pose anatomy and action reference", "sha256": "2f262ed5332ba63d6b8bf8f247e55872a915886e0f9035755458c4fe9a2d02cc"}],
+  "source": {"file": "raposa-03-ninja-16-poses-candidate-v2-source.png", "width": 1312, "height": 1199, "mode": "rgba", "sha256": "c5afe1056561f2734ef8a833945c306a6980b89f248e20de620458f782b16344"},
+  "png_atlas": {"file": "raposa-03-ninja-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "uniform_scale": 0.36585365853658536, "sha256": "ecbcdb6df6bbdd819ce459fbbed360eca263c84923794ea2418d17b0878964cd"},
+  "runtime_export": {"directory": "raposa-03-ninja-16-poses-candidate-v2-runtime", "atlas": "atlas.webp", "atlas_sha256": "271d93f8b63587854ae80ba642f0b703c0e550c8e4374141c1059f1f03f30842", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true},
+  "validation": {"nonempty_frames": 16, "expected_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "initial_visual_reference_match": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "counted_in_master_progress": false, "approved_for_runtime": false}
+}
