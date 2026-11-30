@@ -95,7 +95,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] As folhas atuais foram auditadas: têm 16 células, porém apoio y=125 e não atendem à âncora V1.1.
 - [x] Novo modelo Real e Aventureiro gerado em prancha dupla 8×4; cada skin foi separada em folha 4×4, normalizada e exportada.
 - [x] Real e Aventureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Ninja–Lenda no mesmo contrato de 16 poses; não reutilizar a arte atual como entrega final.
+- [x] Ninja e Mago novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Gerar e validar Gelado–Lenda no mesmo contrato de 16 poses; não reutilizar a arte atual como entrega final.
 
 ## Arco 3 — personagens ainda inexistentes
 

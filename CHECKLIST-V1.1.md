@@ -185,3 +185,7 @@ Real oficial V1.1 foi preservada e preparada; Aventureiro, Ninja e Mago passaram
 ### Sapo Real e Aventureiro — candidate-v2 novo modelo
 
 As folhas prévias do Sapo foram mantidas apenas como referência: embora tenham 16 células, todas apoiavam em y=125. A prancha nova usa o modelo visual oficial, separa duas skins em dois blocos 4×4 e entrega Real e Aventureiro com 16 poses próprias, suporte y=116, atlas PNG e 17 WebPs lossless cada, com igualdade exata PNG/WebP. A sequência Ninja–Lenda será gerada no mesmo modelo; não contabilizar este par antes de integração e teste no motor.
+
+### Sapo Ninja e Mago — candidate-v2 novo modelo
+
+Ninja e Mago foram reconstruídos na segunda prancha dupla: 16 poses próprias por skin, ninjas sem armas e magos sem cajado, orbe, livro ou conjuração. Ambas as folhas 4×4 passaram em âncora y=116, células vazias/duplicatas e igualdade exata PNG/WebP. Gelado–Lenda continuam pendentes no novo modelo.
