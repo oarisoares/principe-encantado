@@ -1,0 +1,58 @@
+name: Refine release sprites V1.1
+on:
+  push:
+    branches: ['codex/v1.1-raposa-gelado']
+    paths:
+      - '.github/workflows/refine-release-sprites-v11.yml'
+      - 'tools/refine-release-sprites-v11.py'
+permissions:
+  contents: write
+concurrency:
+  group: prince-release-refine-v11
+  cancel-in-progress: false
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Re-extract the 20 original sprite sheets
+        run: |
+          set -euo pipefail
+          python -m pip install 'Pillow==11.3.0' 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88'
+          python tools/refine-release-sprites-v11.py --out /tmp/prince-release-v11
+      - name: Preserve visual previews and index
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-sprites-v11-refined
+          path: /tmp/prince-release-v11/
+          retention-days: 30
+      - name: Commit corrected candidates without replacing original assets
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          src=Path('/tmp/prince-release-v11')
+          index=json.loads((src/'release-sprites.json').read_text())
+          target=Path('assets/v1.1/release-sprites.json')
+          if target.exists(): raise FileExistsError(target)
+          for item in index['sets']:
+              p=Path(item['runtime'])
+              if p.exists(): raise FileExistsError(p)
+          for item in index['sets']:
+              p=Path(item['runtime'])
+              shutil.copytree(src/item['character']/p.name,p)
+          shutil.copy2(src/'release-sprites.json',target)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/v1.1/release-sprites.json assets/v1.1/sprites/*/*-runtime-launch-v1
+          git diff --cached --stat | tail -5
+          git commit -m 'V1.1: corrige recortes e orientacao dos 20 atlas de lancamento'
+          git push origin HEAD:refs/heads/codex/v1.1-raposa-gelado
