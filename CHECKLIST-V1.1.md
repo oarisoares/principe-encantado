@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 11 com produção local preparada e fechamento pendente, 10 pendentes de implementação.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 12 em andamento (11 lotes locais e 04.1 integrada/testada localmente), 9 pendentes de implementação.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -35,8 +35,8 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 - [~] **03.10 — Roteiros, cinematográficas e áudio:** 21 histórias, 361 eventos, 21 faixas-guia MP3/VTT e animatic navegável local; revisão editorial, atuação, voz definitiva, importação e motor pendentes.
 - [~] **03.11 — Príncipe e princesa humanos:** 2 designs oficiais preservados e 32 quadros de rig; pacote local validado, revisão de atuação/importação/motor pendentes.
 
-## 04 — Implementação, progressão e validação (0/10)
-- [ ] **04.1 — Integrar Salão Real:** exploração lateral em tela cheia, câmera, portas físicas, portais e botão de interação por proximidade, respeitando os desbloqueios.
+## 04 — Implementação, progressão e validação (0/10 encerradas; 04.1 parcial)
+- [~] **04.1 — Integrar Salão Real:** código na branch, build local com novos assets e motor real; 18/18 verificações passaram. Transferência de assets e QA HTTP/dispositivos pendentes; fallback legado preservado.
 - [ ] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
 - [ ] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
 - [ ] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
@@ -166,6 +166,18 @@ python tools/import-phase03-v11.py --pack /caminho/principe-v11-fase03-completa-
 
 **Próxima rodada única:** recuperar o ZIP consolidado, verificar SHA-256, importar na branch de desenvolvimento e conferir os 753 arquivos. Revisar qualidade de 03.2, cenários, inimigos, chefões, atuações e locução; fechar as frentes da fase 03 no escopo efetivamente aprovado. Em seguida executar 04.1–04.10 de acordo com o master. Os 20 atlas de personagens corrigidos já estão no GitHub; não sobrescrevê-los. O catálogo inicial continua Real + Aventureiro/Dourado/Lunar, Lunar por 1.000 gemas/forma, campanha canônica com forma obrigatória e Modo Livre após as 15 torres. Manter a progressão individual, crônicas por forma+skin e saves. A versão publicada continua intacta.
 
+### Entrega 04.1 — Salão Real integrado, candidato local R1 (30/11/2026)
+
+- [x] Recuperado o pacote consolidado `principe-v11-fase03-completa-r1.zip`, SHA-256 original conferido. Dry run e importação local na branch de teste: 753 arquivos exatos, 11 pastas, CRC e SHA-256 sem divergência. Recuperados também os 20 atlas canônicos de lançamento, todos com SHA-256 de atlas conferido.
+- [x] Implementados `hall-v110.js`, `hall-v110.css` e referências em `index.html` na branch de desenvolvimento. [Commit final a9e3d86](https://github.com/oarisoares/principe-encantado/commit/a9e3d86f644a462fca59f8ea2390f467d15ace74), [exportação de runtime 46518955145](https://github.com/oarisoares/principe-encantado/actions/runs/46518955145). Os três blobs locais usados no teste têm exatamente os hashes Git da branch. Fallback legado mantido quando a arte nova não está disponível.
+- [x] Renderização real do salão: layout.json R2, cinco camadas de parallax, 14 entradas, 5 portais com estados, movimento lateral, salto, controles de teclado/toque, câmera e ação contextual; efeito de teletransporte; atlas de lançamento no salão quando personagem+skin selecionado existe, fallback legado para visuais antigos; suporte aos atlas de dois NPCs quando estão carregados. Retorno mantém posição, e o salão ocupa a viewport completa sem alterar a dimensão das torres.
+- [x] QA funcional executado com o motor real no Chromium: 18/18 verificações passaram, sem erros JS na rodada final. Inclui 1440×900 e 390×844, portal inicial aberto, portal seguinte bloqueado, ausência de ação entre portas, navegação real para minigames e retorno, movimento, salto, controle visual, teletransporte, entrada no filme canônico e início efetivo da torre. Nenhum save real foi alterado. A navegação HTTP/file:// está bloqueada no ambiente de QA; o teste usa os scripts originais e os assets locais injetados em HTML com transporte estático e armazenamento isolados, não um mock do motor.
+- [ ] Transferir os 753 assets ao repositório. A branch contém o código, mas **não contém os binários locais da fase 03**; enquanto não forem importados, seu salão usa fallback legado. O build local contém os 753 arquivos, 20 conjuntos canônicos e runtime completo. Validar execução HTTP real, dispositivos físicos, renderização dos NPCs e variações de herói no salão durante a integração final. Ainda não houve publicação nem integração das demais artes da fase 03.
+
+**Build canônico para a próxima rodada:** `principe-v11-04.1-build-teste.zip`, 118.903.500 bytes, 1.198 entradas, SHA-256 `189108684f4bdd4c416f50d998c4e5fc2178f1a75958a8633fe5565675a88ac4`. Inclui runtime de teste, 11 pastas da fase 03, 20 atlas, QA, importador e instruções de execução local (Windows: INICIAR-WINDOWS.bat, Python 3; alternativa servidor HTTP local). Não abrir index.html diretamente por file://. Não substituir main nem copiar saves reais.
+
+**Retomada:** 04.2 — personagens e skins, regras de campanha e Modo Livre, progressão individual e catálogo inicial. Trabalhar a partir da branch com o código 04.1 e do build local; antes de fechar 03.1–03.11 e 04.1, transferir o pacote de assets e verificar o funcionamento real. Manter as pendências de qualidade/voz da fase 03. A versão publicada continua V1.0.1 Beta.
+
 ## 05 — Backlog pós-lançamento (não integra os 34 itens)
 
 - [ ] Tatu como novo personagem jogável, 15 trajes e habilidades específicas; nenhuma produção agora.
@@ -181,7 +193,7 @@ A tabela antiga de catálogo compartilhado e preços foi substituída pela progr
 
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 03.1–03.11 possuem candidatos locais consolidados, fechamento pendente; 10 macroentregas da etapa 04 pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 03.1–03.11 e 04.1 em andamento; 9 macroentregas restantes pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -249,7 +261,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Ponto de retomada único: fim da 03.11. Recuperar e importar o ZIP unificado Fase 03 R1 (753 arquivos), revisar as pendências de arte/voz e fechar 03 no escopo validado; depois começar 04.1. Não regenerar material existente nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Ponto de retomada único: 04.2 — integrar personagens e skins, campanha com forma obrigatória, Modo Livre e progressão individual. A 04.1 foi integrada e testada no build local; transferir e validar os 753 assets na branch para fechar a fase 03 e 04.1, sem regenerar os lotes existentes.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
