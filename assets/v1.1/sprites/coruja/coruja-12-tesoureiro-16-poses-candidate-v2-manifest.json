@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "coruja",
+  "skin_id": "tesoureiro",
+  "skin_order": 12,
+  "source": { "file": "coruja-12-tesoureiro-16-poses-candidate-v2-source.png", "width": 640, "height": 1280, "sha256": "985be650607a4a8490b90653b463967c1761ed21f03fa42c8ccdb412663aecb0" },
+  "png_atlas": { "file": "coruja-12-tesoureiro-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "sha256": "fb7997ce744db0236e471d962c660a9bd7235af96592f514db7ae8532c826f86" },
+  "runtime_export": { "directory": "coruja-12-tesoureiro-16-poses-candidate-v2-runtime-recovery", "atlas": "atlas.webp", "atlas_sha256": "bc3938147d6f6743bfba53c2ba172c83d0e8a82553bb7b16bc5e095ac03a1649", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true },
+  "validation": { "nonempty_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "approved_for_runtime": false }
+}

@@ -241,3 +241,7 @@ Rubi e Esmeralda foram reconstruídos em prancha dupla, normalizados e validados
 ### Coruja Lunar e Solar — candidate-v2 novo modelo
 
 Lunar e Solar foram reconstruídos em prancha dupla a partir da referência oficial, normalizados no contrato de 16 poses (4×4, âncora y=116) e exportados em WebP lossless. A validação confirmou 16/16 slots não vazios, zero duplicatas exatas e zero falhas de âncora; a decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Lunar usa a versão runtime final; Solar usa o diretório `runtime-recovery`, completo e validado, preservando também a primeira exportação parcial. Ambos continuam candidatos, não integrados: a ligação/teste do estado de bater asas no motor segue pendente.
+
+### Coruja Nebulosa e Tesoureiro — candidate-v2 novo modelo
+
+Nebulosa e Tesoureiro foram reconstruídos em prancha dupla a partir da grade oficial. Nebulosa preserva o manto índigo/violeta cósmico, galáxia espiral e anéis integrados; Tesoureiro preserva monóculo teal, gola de penas, bolsa de moedas e fecho violeta. Ambos foram normalizados em 16 poses, atlas 4×4 com âncora y=116, e WebP lossless. A validação confirmou 16/16 slots, zero vazios/duplicatas/falhas de âncora e igualdade exata de pixels/alfa entre atlas e os 16 frames. Tesoureiro usa `runtime-recovery`, completo e validado, mantendo a primeira exportação parcial. Permanecem candidatos: a integração/teste do estado de bater asas no motor ainda é pendente.

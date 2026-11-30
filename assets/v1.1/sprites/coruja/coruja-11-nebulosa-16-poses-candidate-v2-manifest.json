@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "coruja",
+  "skin_id": "nebulosa",
+  "skin_order": 11,
+  "source": { "file": "coruja-11-nebulosa-16-poses-candidate-v2-source.png", "width": 640, "height": 1280, "sha256": "f44afbec7abc9202079444db69217a61b597013deeeca89dbecb98ba84020e24" },
+  "png_atlas": { "file": "coruja-11-nebulosa-16-poses-candidate-v2-atlas.png", "width": 512, "height": 512, "columns": 4, "rows": 4, "cell_width": 128, "cell_height": 128, "anchor_x": 64, "anchor_y": 116, "sha256": "16ce7862d42d34806a7118983025aabdd924c3f6a478e5316bfa5d07ff3fabc0" },
+  "runtime_export": { "directory": "coruja-11-nebulosa-16-poses-candidate-v2-runtime-final", "atlas": "atlas.webp", "atlas_sha256": "bd181aba9d6e0be3316fdc49ec08e7bd8c63961e98f1f7a8fa7a5453667bdaf2", "frame_count": 16, "format": "webp", "lossless": true, "pixel_match_with_png_atlas": true },
+  "validation": { "nonempty_frames": 16, "duplicate_frame_groups": 0, "anchor_failures": 0, "transparent_background": true, "official_reference_compared": true, "frame_export_exact_pixel_match": true, "engine_tested": false, "approved_for_runtime": false }
+}
