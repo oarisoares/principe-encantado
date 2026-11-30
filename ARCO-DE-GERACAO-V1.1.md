@@ -130,7 +130,7 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Ninja e Mago novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Gelado e Dourado novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Rubi e Esmeralda novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Lunar–Lenda no mesmo contrato de 16 poses.
+- [x] Lunar–Lenda geradas e validadas no mesmo contrato de 16 poses; as 15 skins possuem atlas e WebPs QA.
 - [ ] Integrar e testar no motor as 15 candidate-v2, incluindo o estado suplementar de bater asas.
 
 **Saída do arco:** 45 folhas comuns, 720 slots únicos, mais conjuntos suplementares que não substituem os 16 estados do motor.
