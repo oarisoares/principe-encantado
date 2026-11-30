@@ -193,3 +193,11 @@ Ninja e Mago foram reconstruídos na segunda prancha dupla: 16 poses próprias p
 ### Sapo Gelado e Dourado — candidate-v2 novo modelo
 
 Gelado e Dourado foram reconstruídos na terceira prancha dupla: cristais integrados e manto azul para Gelado, manto cerimonial dourado para Dourado. Cada um tem 16 poses, suporte y=116, atlas 4×4 e 17 WebPs lossless com igualdade exata PNG/WebP. Rubi–Lenda continuam pendentes.
+
+### Sapo Rubi e Esmeralda — candidate-v2 novo modelo
+
+Rubi e Esmeralda foram reconstruídos na quarta prancha dupla e normalizados no mesmo contrato: 16 poses, âncora y=116, atlas 4×4 e exportação WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Nebulosa–Lenda continuam pendentes.
+
+### Sapo Lunar e Solar — candidate-v2 novo modelo
+
+Lunar e Solar foram reconstruídos na quinta prancha dupla, normalizados no mesmo contrato e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Nebulosa–Lenda permanecem pendentes.
