@@ -69,7 +69,7 @@ const medals=[
  {id:'seal9',name:'Lenda dos reinos',desc:'Conquiste os nove selos.',key:'seals',target:9,icon:'crown',skin:'lenda'}
 ];
 function achievements(s){let z=summary(s);return medals.map(m=>({...m,value:z[m.key]||0,done:(z[m.key]||0)>=m.target}));}
-function refresh(s){let fresh=[];for(const m of achievements(s)){if(m.done&&m.skin&&!s.ownedSkins.includes(m.skin)){s.ownedSkins.push(m.skin);fresh.push(m.skin);}}return fresh;}
+function refresh(s){if(s.formWardrobe)return [];let fresh=[];for(const m of achievements(s)){if(m.done&&m.skin&&!s.ownedSkins.includes(m.skin)){s.ownedSkins.push(m.skin);fresh.push(m.skin);}}return fresh;}
 function record(s,kind,data){
  if(!data||data.custom||!Number.isInteger(data.tower)||!s.towerMissions?.[data.tower])return null;
  const i=data.tower,r=s.towerMissions[i],before=completeCount(s,i),oldSeal=seal(s,i),previous=achievements(s).filter(m=>m.done).map(m=>m.id);
