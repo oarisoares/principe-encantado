@@ -99,7 +99,8 @@ Regra: **não contar** estudo, catálogo, atlas parcial ou arte visualmente dive
 - [x] Lunar e Solar novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Nebulosa e Tesoureiro novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
 - [x] Sentinela e Conquistador novos: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
-- [ ] Gerar e validar Lenda no mesmo contrato de 16 poses; não reutilizar estudos antigos como entrega final.
+- [x] Lenda nova: 16/16 slots, zero duplicatas exatas, âncora y=116 e WebP lossless de pixels/alfa idênticos.
+- [ ] Integrar e testar no motor as 15 candidate-v2 do Coelho; a geração e QA técnico estão fechados.
 
 ### Atualização do Sapo
 
