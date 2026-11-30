@@ -237,3 +237,7 @@ Gelado e Dourado foram reconstruídos em prancha dupla, normalizados e validados
 ### Coruja Rubi e Esmeralda — candidate-v2 novo modelo
 
 Rubi e Esmeralda foram reconstruídos em prancha dupla, normalizados e validados: 16 poses, âncora y=116, atlas 4×4 e WebP lossless. A decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG; a integração específica de bater asas continua pendente.
+
+### Coruja Lunar e Solar — candidate-v2 novo modelo
+
+Lunar e Solar foram reconstruídos em prancha dupla a partir da referência oficial, normalizados no contrato de 16 poses (4×4, âncora y=116) e exportados em WebP lossless. A validação confirmou 16/16 slots não vazios, zero duplicatas exatas e zero falhas de âncora; a decodificação confirmou atlas e 16 frames com pixels/alfa idênticos ao PNG. Lunar usa a versão runtime final; Solar usa o diretório `runtime-recovery`, completo e validado, preservando também a primeira exportação parcial. Ambos continuam candidatos, não integrados: a ligação/teste do estado de bater asas no motor segue pendente.

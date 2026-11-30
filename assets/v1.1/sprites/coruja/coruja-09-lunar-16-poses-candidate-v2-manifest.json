@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "status": "candidate_prepared_pending_engine_validation",
+  "character": "coruja",
+  "skin_id": "lunar",
+  "skin_order": 9,
+  "source": {
+    "file": "coruja-09-lunar-16-poses-candidate-v2-source.png",
+    "width": 887,
+    "height": 887,
+    "sha256": "8ebba9b8481060eb297fb82e0f0cd95464d35368acabdf62d0610742bdb1b332"
+  },
+  "png_atlas": {
+    "file": "coruja-09-lunar-16-poses-candidate-v2-atlas.png",
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 128,
+    "cell_height": 128,
+    "anchor_x": 64,
+    "anchor_y": 116,
+    "sha256": "9fb98f286097448139a3adf95f5ae34cf7e16a042a96e2c6a4ff4ce9d94f9cdb"
+  },
+  "runtime_export": {
+    "directory": "coruja-09-lunar-16-poses-candidate-v2-runtime-final",
+    "atlas": "atlas.webp",
+    "atlas_sha256": "801804681465d92138d6cda8b1877e8e9c133b0ce969901255c761bc1eab7b88",
+    "frame_count": 16,
+    "format": "webp",
+    "lossless": true,
+    "pixel_match_with_png_atlas": true
+  },
+  "validation": {
+    "nonempty_frames": 16,
+    "duplicate_frame_groups": 0,
+    "anchor_failures": 0,
+    "transparent_background": true,
+    "official_reference_compared": true,
+    "frame_export_exact_pixel_match": true,
+    "engine_tested": false,
+    "approved_for_runtime": false
+  }
+}
