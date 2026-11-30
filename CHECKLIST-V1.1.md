@@ -265,3 +265,7 @@ Ninja e Mago foram reconstruídas, normalizadas em 16 poses/atlas 4×4/âncora y
 ### Bruxa Gelado e Dourado — candidate-v2 novo modelo
 
 Gelado e Dourado foram normalizadas em 16 poses, atlas 4×4 com âncora y=116 e WebPs lossless. QA confirmou zero vazios, duplicatas e falhas de âncora, além da igualdade pixel a pixel dos 16 frames. Dourado usa `runtime-recovery` completo; integração/teste de levitação segue pendente.
+
+### Bruxa Lunar e Solar — candidate-v2 novo modelo
+
+Lunar e Solar foram normalizadas em 16 poses, atlas 4×4 com âncora y=116 e WebPs lossless. QA confirmou zero vazios, duplicatas e falhas de âncora, além da igualdade pixel a pixel de atlas e 16 frames. Ambas continuam candidatas pendentes de integração/teste de levitação no motor.
