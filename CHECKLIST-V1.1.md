@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 2 em andamento e 19 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 3 em andamento e 18 pendentes.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -25,7 +25,7 @@ Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo
 ## 03 — Produção de artes e conteúdo narrativo (0/11)
 - [~] **03.1 — Salão Real:** lote R2 local com 72 WebP, 5 camadas e 14 entradas, composição e continuidade revisadas. Importador testado e versionado; falta transferir binários à branch. Integração no motor em 04.1.
 - [~] **03.2 — Dez ambientes internos:** lote R1 local com 10 composições e 30 camadas WebP. IDs existentes conferidos e portais dinâmicos; revisar acabamento e importar os binários. Não é integração.
-- [ ] **03.3 — NPCs:** identidade visual, movimentos e reações necessárias.
+- [~] **03.3 — NPCs:** Comerciante Real e Guarda Real produzidos, dois atlas 4×2, 16 poses, dois retratos e fontes limpas; pacote local validado, importação na branch e teste no motor pendentes.
 - [ ] **03.4 — UI Kit definitivo:** botões, painéis, HUD, ícones, moedas, gemas, conquistas, estados bloqueados e desbloqueados.
 - [ ] **03.5 — Telas individuais:** perfil, mapa, seleção de personagem, guarda-roupa reduzido, desafios, loja/recompensas, Cinema Real, Modo Livre, pausa, vitória/derrota e demais telas existentes.
 - [ ] **03.6 — Tilesets e cenários:** cinco reinos, 15 torres, plataformas e camadas visuais, incluindo caminhos viáveis para todas as formas no pós-jogo.
@@ -77,6 +77,28 @@ python tools/import-castle-assets-v11.py --hall /caminho/principe-v11-salao-real
 
 **Bloqueio:** conexão GitHub desta sessão permite editar texto, mas não transfere diretamente os binários locais; acesso git de rede no container indisponível. Importador está na branch, mas as 102 texturas ainda não estão lá. Recuperar os dois ZIPs gerados, importar, conferir diretórios e commit, finalizar revisão visual 03.2; então iniciar NPCs (03.3). Não gerar novamente o material já produzido.
 
+### Entrega parcial 03.3 — NPCs do castelo R1 (30/11/2026)
+
+Os dois NPCs foram criados a partir da referência oficial `referencias/ambientes-ui/salao-real-conceito.png`: sapo comerciante sem coroa, colete vermelho e dourado; guarda real de armadura prateada e pluma azul. Não são formas jogáveis. O comerciante usa a função existente `ward:shop`; o guarda é decorativo no Salão e pode ser reaproveitado em `training`. Nenhum novo sistema de comércio, missão ou combate foi criado.
+
+- [x] Folha-fonte de 16 poses produzida; fundo residual e áreas negativas internas limpos; duas folhas separadas de oito poses.
+- [x] Comerciante: idle0, idle1, talk, wave, offer, walk0, walk1, bow.
+- [x] Guarda: idle0, alert, salute, point, walk0, walk1, rest, idle1.
+- [x] Dois atlas 512×256 (4×2), 16 quadros WebP lossless 128×128, âncora de apoio (64,116), dois retratos WebP 256×256, duas fontes PNG e dois atlas PNG. Transparência, 16 quadros não vazios e distintos, dimensões, apoio, equivalência de pixels visíveis e integridade do ZIP conferidos. Manifesto inclui escala, estados, limites, hashes e referências. Prévia revisada visualmente. Teste de animação e integração no motor pendentes.
+- [ ] Importar arquivos binários para a branch e conferir no repositório. A arte de NPCs está preparada localmente; não contabilizar como enviada ou integrada.
+
+Pacote canônico: `principe-v11-npcs-r1.zip` (5.217.333 bytes, 28 entradas, SHA-256 `be6410bd92e33082925b03842635761de28ca345c6b0d789bdab1db76b471d93`). Importar somente `assets/v1.1/npcs/`. Originais e prévia acompanham o ZIP. Não gerar outros NPCs sem função existente ou aprovação.
+
+**Importador unificado R2:** [commit 230de4a](https://github.com/oarisoares/principe-encantado/commit/230de4ac392b83a49b1912d8799dd0fc4d5151f2), `tools/import-castle-assets-v11.py` agora aceita `--npcs` além dos dois pacotes anteriores. Dry run e duas aplicações consecutivas testadas no worktree local: 122 WebP + 4 PNG + 4 JSON, total 130 arquivos, com integridade de ZIP, hashes, cobertura de manifestos, restrição de branch e proteção contra sobrescrita. Com os três ZIPs na máquina do Codex:
+
+```bash
+python tools/import-castle-assets-v11.py --hall /caminho/principe-v11-salao-real-r2.zip --rooms /caminho/principe-v11-ambientes-internos-r1.zip --npcs /caminho/principe-v11-npcs-r1.zip
+# Após PASS, repetir com --apply.
+# Conferir git status e commit somente assets/v1.1/hall, assets/v1.1/rooms e assets/v1.1/npcs.
+```
+
+Os dois ZIPs anteriores foram recuperados e seus SHA-256 e CRC reconferidos. A transferência dos três lotes binários permanece pendente: somente o importador e a documentação foram atualizados no GitHub. Não repetir as gerações. Próxima produção artística: 03.4 — UI Kit definitivo, mantendo a importação e revisão final dos três lotes como pendências de fechamento da etapa 03.
+
 ## 05 — Backlog pós-lançamento (não integra os 34 itens)
 
 - [ ] Tatu como novo personagem jogável, 15 trajes e habilidades específicas; nenhuma produção agora.
@@ -92,7 +114,7 @@ A tabela antiga de catálogo compartilhado e preços foi substituída pela progr
 
 ## Ponto de retomada único — revisão de escopo da primeira versão (30/11/2026)
 
-**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1 e 03.2 em andamento, 19 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
+**Progresso master: 13/34 macroentregas concluídas (arte-base/preparação); 02.5 concluída no escopo técnico, 03.1, 03.2 e 03.3 em andamento, 18 outras macroentregas pendentes.** Código publicado V1.0.1 Beta. Trabalhar na branch `codex/v1.1-raposa-gelado`; não publicar nem integrar assets na main sem autorização. Esta seção substitui todas as instruções históricas de completar 90 conjuntos antes de lançar.
 
 ### Escopo confirmado pelo usuário
 
@@ -160,7 +182,7 @@ Títulos/temas acima são propostas editoriais, não roteiros finais aprovados; 
 - [ ] Continuar as artes do salão, ambientes, UI, cinco reinos, inimigos, chefes, itens e cinematográficas da etapa 03; planejar roteiros, assets e locuções da revelação pós-campanha e das crônicas alternativas por personagem e traje, respeitando a princesa-urso e o cânone narrativo. Tatu e skins extras não são bloqueios.
 - [ ] Etapa 04: implementar progressão narrativa, Modo Livre pós-final, desbloqueios por forma, desafios e economia individual; integrar seleção e progresso das crônicas alternativas e Cinema Real; validar rotas de todas as formas nas 15 torres (especialmente Reino Celestial), saves legados, iOS/Android/PC. Só publicar com autorização.
 
-**Próxima ação única: importar e verificar os dois pacotes locais (Salão Real R2 e dez ambientes R1) na branch, concluir 03.1 e a revisão visual 03.2; depois iniciar 03.3 — NPCs. Não regenerar as texturas existentes nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
+**Próxima produção artística: 03.4 — UI Kit definitivo. Antes de concluir 03.1–03.3, recuperar os três ZIPs locais e importar na branch usando o importador unificado R2, confirmar os 130 arquivos e revisar o acabamento de 03.2. Nenhum novo NPC sem função aprovada; não regenerar os lotes existentes nem voltar às skins.** Não gerar Tatu ou as três skins finais da Bruxa agora.
 
 Fontes: [branch de produção](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado), [sprites](https://github.com/oarisoares/principe-encantado/tree/codex/v1.1-raposa-gelado/assets/v1.1/sprites). As notas abaixo são históricas e não substituem este escopo.
 
