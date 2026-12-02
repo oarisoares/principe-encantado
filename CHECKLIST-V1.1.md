@@ -695,3 +695,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - “A promessa dos dois” estava sendo pulado ao sair da Floresta 3-3. Agora o final da Floresta toca antes do capítulo Celestial; o final do Reino das Sombras grava seu registro antes do epílogo. Cada filme fica marcado uma vez, sem novo crédito ou desbloqueio no encerramento.
 - Em duas sessões novas (Edge desktop e mobile emulado), 15/15 primeiras plataformas por controles reais, 15 vitórias por contexto, 23 colisões de pisada em chefes por contexto, portais bloqueados enquanto chefe vivo, 15 filmes de entrada, cinco formas certas, finais e Modo Livre validados. O teste reposiciona o herói nos trechos finais com instrumentação exclusiva do servidor de teste; não força vitória, HP ou save, mas não equivale a escalar todas as torres continuamente à mão.
 - Teste: `tools/test-campaign-endtoend-v110.cjs`. iPhone/Safari, Android físico e publicação continuam fora deste bloco.
+
+### 05.11 Fontes de narração exatas para crônicas
+
+- O registro exige correspondência de personagem, traje, índice da torre e evento no identificador do filme. A biblioteca não lista material de formas/trajes inacessíveis. Um registro sem filme não toca nada.
+- O player aceita uma faixa local aprovada de uma crônica quando o nome da mídia e os intervalos combinam com aquele filme. Faixa ausente, rascunho ou caminho incorreto resulta em legendas, não em áudio de outra história. A faixa canônica existente continua separada.
+- Testado em fixture de contrato, que não instala mídias alternativas, e playback real do Afonso em Edge desktop e mobile emulado. O pacote possui 20 crônicas candidatas, 300 entradas e 20 fins; não foram encontrados masters de voz natural final. Primeiro piloto editorial: “O mapa perdido”, Sapo Aventureiro, na entrada da Torre 1-1. A voz-guia eSpeak não foi publicada.
