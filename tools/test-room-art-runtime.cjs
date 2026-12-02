@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const output=process.env.QA_SCREENSHOT_DIR;
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
  const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1)||'index.html';
  const f=path.resolve(root,rel);
@@ -31,6 +31,10 @@ const cases=Object.freeze({
   page.on('response',r=>{if(r.status()>=400&&r.url().includes('/v1.1/rooms/'))missing.push(r.url())});
   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
   await page.waitForFunction(()=>!window.PrinceSplash.active&&window.PrinceHall.inspect()?.status==='modular',{},{timeout:22000});
+  const settingsIcon=page.locator('.royal-wallet [data-action="settings"] img[data-icon=settings]');
+  await settingsIcon.waitFor({state:'visible'});
+  assert.equal(await settingsIcon.evaluate(e=>e.clientWidth),23);
+  assert.equal(await settingsIcon.getAttribute('alt'),'');
   const tested=[];
   for(const room of selected){
    const cfg=cases[room.id], banner=page.locator('[data-room-scene="'+room.id+'"]');
@@ -53,6 +57,7 @@ const cases=Object.freeze({
    if(output)await page.screenshot({path:path.join(output,'qa-room-'+room.id+'-'+mode+'.png')});
    let home=page.locator('.page-back[data-action="home"]');
    if(!(await home.count()))home=page.locator('#screen [data-action=home]');
+   else {const icon=home.locator('img[data-icon=back]');await icon.waitFor();assert.equal(await icon.evaluate(e=>e.clientWidth),22);assert.equal(await home.getAttribute('aria-label'),'Voltar');}
    await home.first().click();
    await page.waitForFunction(()=>window.PrinceHall.inspect()?.status==='modular');
    tested.push(room.id);
@@ -60,5 +65,14 @@ const cases=Object.freeze({
   assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
   console.log(mode,JSON.stringify(tested));await context.close();
  }
+ const p=await browser.newPage({serviceWorkers:'block'});
+ await p.route('**/assets/v1.1/ui/icons/*.svg',r=>r.fulfill({status:404,body:'negative test'}));
+ await p.goto('http://127.0.0.1:'+server.address().port+'/index.html');
+ await p.waitForFunction(()=>!PrinceSplash.active&&PrinceHall.inspect()?.status==='modular',{},{timeout:22000});
+ const gear=p.locator('.royal-wallet [data-action=settings]');await gear.locator('svg').waitFor();
+ await gear.focus();await p.keyboard.press('Enter');
+ const back=p.locator('.page-back[data-action=home]');await back.locator('svg').waitFor();
+ await back.focus();await p.keyboard.press('Space');await p.waitForFunction(()=>PrinceHall.inspect()?.status==='modular');
+ console.log('legacy icons: keyboard fallback OK');await p.close();
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

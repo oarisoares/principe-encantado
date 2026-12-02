@@ -637,3 +637,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Fluxo de campanha separado validado de ponta a ponta em Edge desktop e mobile emulado: escolher Sapo/Real, entrar com um coração, saltar, pausar, retomar, encerrar e reabrir com ranking e recorde persistidos. Sem contaminar moedas, torres, selos, trajes ou progresso da campanha.
 - Geração avaliada separadamente em 10.000 plataformas (2.000 por cada forma de lançamento), todos os cinco biomas e limites de salto/largura. Marcos pagam só uma vez por personagem. Construção das torres numeradas e novos inimigos não interferem na Infinita.
 - Sem arte exclusiva de percurso no pacote; o interior da entrada já foi integrado e não muda as regras. Alturas extremas e aparelhos físicos ainda requerem ensaio manual.
+
+### 05.8/05.9 Pilotos de efeito de coleta e ícones
+
+- A coleta mantém seu som, incremento, missão e partículas existentes; adiciona no máximo um anel dourado por vez quando o asset está carregado e movimento reduzido está desativado. Em 404/visual reduzido fica o efeito antigo. Teste da colisão real de moeda resultou em 1 moeda, 1 item no mapa e 1 coração nos três cenários, com anel somente em modo normal.
+- Dois SVGs verificados (Ajustes e Voltar) foram ligados às ações existentes com alt vazio e rótulo de botão preservado. Carregamento malsucedido mantém ícone antigo, teclado e toque. Teste desktop/mobile reaprovou as sete telas e teclado do fallback. Sem substituir protótipos, atingir ações globais ou alterar economia.
+- Os demais efeitos e a substituição ampla de UI não foram promovidos: cinco atlas R1 apresentam a mesma silhueta só recolorida; as 20 telas de protótipo são demonstradores com dados fictícios.
