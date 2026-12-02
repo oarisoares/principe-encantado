@@ -5,6 +5,21 @@ Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Est
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
+## Estado atual na branch DEV (02/12/2026)
+
+O resumo abaixo prevalece sobre os checkpoints históricos de 30/11, preservados como registro. As contagens antigas descrevem a preparação, não o estado atual do jogo.
+
+| Bloco | Estado nesta branch |
+| --- | --- |
+| Salão, interiores e NPCs (03.1–03.3, 04.1, 05.1–05.3) | Salão R4, nove interiores e dois NPCs integrados; Galeria dos Reinos preservada; 14 entradas, hall amplo no desktop e vertical no mobile. |
+| Torres, pisos, inimigos e chefões (03.6–03.8, 04.4, 05.4–05.7) | 15 torres, cinco pisos, 30 aberturas/saltos e 75 combinações de rotas. Castelo, Areias e Floresta atualizados; Celestial e Sombras conservados. Ataques e HP confirmados. Falta a campanha manual integral. |
+| UI, telas, itens e recompensas (03.4/03.5/03.9, 04.3, 05.8/05.9) | Dois novos ícones e efeito opcional de coleta verificados; não foram promovidas as 20 telas de protótipo ou efeitos apenas recoloridos. Revisão ampla parcial. |
+| Humanos, filmes e locução (03.10/03.11, 04.7, 05.10/05.11) | Príncipe e princesa animados e faixa de Afonso reproduzida no prólogo. O jogo retoma com filme da fase certa. Sem eSpeak nem narrativa inventada nas crônicas. Novas atuações e vozes naturais alternativas pendentes. |
+| Torre Infinita (04.6, 05.12) | Controle, retorno, ranking e recorde persistido conferidos; 10 mil plataformas analisadas em cinco formas/biomas. Subida manual longa ainda não executada. |
+| Fechamento (04.8–04.10, 05.13) | QA automatizado Edge desktop/mobile emulado, sem homologação iPhone/Safari ou Android físico. Versão pública e branch `main` intactas. |
+
+Retomada prioritária: corrigir defeitos reproduzíveis; criar as crônicas/locuções alternativas a partir de roteiro aprovado; rodar campanha de ponta a ponta e teste em aparelhos físicos antes de pedir publicação.
+
 ## 01 — Assets gráficos existentes (7/7 arte-base)
 - [x] Conceito do Salão Real.
 - [x] Tileset de arquitetura.
@@ -649,3 +664,10 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Novos atlas verificados e integrados nos Reinos das Areias e da Floresta, além do Castelo já integrado. Celestial e Sombras mantêm o visual próprio que o jogo já usava: os candidatos alteravam silhuetas e sinais de ataque e não foram promovidos.
 - Testes controlados no motor em desktop e mobile emulado: assinaturas de surgimento nas 15 torres preservadas; quatro arqueiros efetivamente dispararam; quatro chefes mágicos carregaram e dispararam; HP 3/4/5/5/6 dos cinco chefes preservados. Frames de preparo/disparo de Areias e Floresta agora seguem os eventos reais. Sem JS/404 dos pacotes.
 - Mantém colisão/dano/física originais. Separação visual dos rótulos do portal e chefão em auditoria seguinte. Combate manual completo até vencer todos e teste em celulares físicos seguem como validação de lançamento.
+
+### 05.10/05.11/05.13: cinematográficas canônicas e legibilidade dos chefes
+
+- Em Edge desktop e mobile emulado, o prólogo canônico renderizou os dois humanos pelo rig no Canvas. As quatro imagens canônicas decodificaram. O WAV real de Afonso, produzido no HeyGen, carregou por HTTP 206 e reproduziu; a pausa e a preferência ON/OFF funcionaram. Abrir um save na torre seguinte exibiu “Uma nova pista” e Pular prosseguiu para a torre certa. Teste reproduzível em `tools/test-cinema-canonical-v110.cjs`.
+- Essa conferência não valida novas atuações ou a voz de todas as 15 fases. O mapa de trechos de Afonso termina em forestEnd. As crônicas alternativas ainda não têm filmes naturais aprovados e o jogo não usa fallback narrativo incompatível nem áudio eSpeak.
+- Os rótulos do portal e do chefe passavam muito perto quando ocupavam a mesma plataforma. O rótulo do portal foi elevado somente enquanto o chefe está vivo no objetivo. Os cinco chefes mostraram 32 px lógicos de separação em desktop e mobile, com HP/ataques preservados e sem falhas.
+- Não publicar: falta validação em dispositivos físicos e campanha manual de ponta a ponta. O checklist do início resume o estado atual.

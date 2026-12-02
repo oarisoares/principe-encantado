@@ -34,6 +34,13 @@ const realms=[
  try {
   const mobile=process.env.ENEMY_QA_MOBILE==='1';
   const p=await b.newPage(mobile?{viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,serviceWorkers:'block'}:{viewport:{width:1280,height:720},serviceWorkers:'block'}),errors=[],bad=[],requests=[];
+  await p.addInitScript(()=>{
+   const fill=CanvasRenderingContext2D.prototype.fillText;window.enemyQaLabels=Object.create(null);
+   CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){
+    if(this.canvas.id==='world')window.enemyQaLabels[String(text)]={x,y};
+    return fill.call(this,text,x,y,...rest);
+   };
+  });
   p.on('pageerror',e=>errors.push(e.message));
   p.on('response',r=>{if(r.status()>=400&&r.url().match(/\/v1\.1\/(?:enemies|bosses)\//))bad.push(r.url());});
   p.on('request',r=>{if(r.url().match(/\/v1\.1\/(?:enemies|bosses)\//))requests.push(r.url());});
@@ -81,6 +88,12 @@ const realms=[
     if(spec.asset)await p.waitForFunction(({bkey,initial})=>PrinceEnemyScene.inspect()[bkey]?.count>initial.draws,{bkey,initial},{timeout:5500});
     else await p.waitForFunction(({realm,initial})=>(window.enemyQaLegacy[realm]||0)>initial.legacy,{realm:spec.biome,initial},{timeout:5500});
     assert.equal(await p.locator('#overlay').isVisible(),false);
+    const separation=await p.evaluate(()=>{
+     const tower=PrinceGame.tower, goal=enemyQaLabels[tower.goalLabel||'TOPO DA TORRE'], boss=enemyQaLabels[tower.boss.name];
+     return goal&&boss?boss.y-goal.y:null;
+    });
+    assert(separation>=26,'Boss/portal captions overlap: '+spec.biome+' '+separation);
+    console.log(spec.biome+' caption separation='+separation);
     if(output)await p.screenshot({path:path.join(output,'enemy-realms-boss-'+spec.biome+(mobile?'-mobile':'')+'.png')});
     if(spec.kind==='mago'){
       await p.evaluate(()=>{window.enemyQaPlace('boss'); PrinceGame.resume();});
