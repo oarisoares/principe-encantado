@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source": "Quarto Real R3",
+  "source": "Quarto Real R3 e Cinema Real R3",
   "rooms": [
     {
       "id": "profile",
@@ -38,6 +38,45 @@
       ],
       "state": "r3_candidate_aligned_layers_pending_art_review_and_engine_integration",
       "source": "R3 reference painting; registered pixel extraction and provisional underpainting",
+      "parallax_approved": false
+    },
+    {
+      "id": "cinema",
+      "title": "Cinema Real",
+      "action": "story",
+      "purpose": "Biblioteca de histórias e filmes",
+      "layers": [
+        {
+          "file": "cinema/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 664950,
+          "sha256": "bb554e17bafc380479d4f38e57c4026253d976334e1fee1a2eb8d6fa63327c78"
+        },
+        {
+          "file": "cinema/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 409684,
+          "sha256": "53f41aaa0ac8795a7255c5f519e89aa2ebfe1d5092541bd4257358ca00843a7b"
+        },
+        {
+          "file": "cinema/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 217442,
+          "sha256": "3dffc023dfded7b967d7f2446532f3bbd6c30b24076f8abc632db26af8b3724d"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Cinema Real: Teatro Medieval Fantástico.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "1f6340f5eff46feb698c9eda3f3465fe3c5c9ba6626470621dcd6c6c47897baa",
       "parallax_approved": false
     }
   ]

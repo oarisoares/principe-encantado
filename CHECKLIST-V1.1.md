@@ -595,3 +595,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - **05.3, NPCs do Salão integrados:** Comerciante Real e Guarda Real com dois atlas 512×256, oito quadros por personagem e âncora [64,116]. Exibição dos dois confirmada em movimento no renderer real. Não significa que NPCs extras estejam em produção.
 - **QA automatizado da entrada real:** Edge/Chromium 1280×720 e 390×844 emulados; Salão amplo somente no desktop, mobile vertical, 14 entradas expostas, caminhada/contexto do Quarto, gravação e reabertura do perfil, retorno à posição, NPCs e nenhum erro JS ou asset do Salão, Quarto ou NPC faltando. Reproduzir com `node tools/test-castle-runtime.cjs` (Playwright Core instalado; `BROWSER_EXECUTABLE` opcional).
 - O exportador da branch passou a levar a arte em uso (Salão, ambientes integrados, dois atlas de NPC e 20 trajes de lançamento), sem copiar os candidatos históricos. QA visual em dispositivo físico não feito. **05.2 segue parcial:** próximo ambiente Cinema Real, e depois os demais, um a um. Sem publicação em main.
+
+### 05.2 Cinema Real R3 integrado em desenvolvimento
+
+- Sala integrada à Biblioteca de Histórias a partir da composição R3 mais recente: três planos WebP sem perda de 1280×720, com palco central desobstruído. Composição alinhada pixel a pixel com a arte de referência escalada; deslocamento diagnóstico mostrou emendas, então não foi ativado parallax separado.
+- Validação no jogo por teclado: entrada pelo Salão, imagem carregada, alternância Campanha/Crônicas, filme inicial liberado e os demais bloqueados sem progresso, abertura/pular filme e retorno à mesma posição no Salão. Quarto R3, Galeria dos Reinos, narrativa e saves preservados.
+- Os oito ambientes antigos rejeitados não foram reaproveitados como arte final. Restam os interiores ainda sem revisão no motor, mais aprovação estética/dispositivo físico.
