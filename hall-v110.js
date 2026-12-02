@@ -20,7 +20,8 @@ function load(){
  if(prepared)return prepared;
  prepared=(async()=>{
   const layout=await json(BASE+'layout.json'),c=layout.coordinate_system;
-  if(layout.schema_version!==2||c.logical_height!==360||c.ground_y!==300||c.world_width!==4400||layout.layers.length!==5||layout.rooms.length!==14)throw Error('Layout incompatível');
+  if(layout.schema_version!==2||c.logical_height!==360||c.ground_y!==300||(!Number.isInteger(c.world_width)||c.world_width<1400||c.world_width>4400)||layout.layers.length!==5||layout.rooms.length!==14)throw Error('Layout incompatível');
+  if(layout.rooms.some((r,i)=>!Number.isFinite(r.x)||r.x-r.anchor[0]<0||r.x-r.anchor[0]+r.draw_width>c.world_width||(i>0&&r.x-layout.rooms[i-1].x<Math.max(r.interaction_radius+layout.rooms[i-1].interaction_radius,(r.draw_width+layout.rooms[i-1].draw_width)/2))))throw Error('Entradas incompatíveis');
   const paths=[...layout.layers.map(x=>x.asset),...layout.rooms.flatMap(r=>r.kind==='realm'?[r.open_asset,r.locked_asset,r.active_effect,r.teleport_effect]:[r.entry_asset])];
   const map=new Map(await Promise.all([...new Set(paths)].map(async p=>[p,await img(BASE+p)])));
   // NPC/hero atlas are optional here; do not change ownership or equipped skin.
