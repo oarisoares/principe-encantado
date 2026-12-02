@@ -684,3 +684,8 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - O choque agora usa duas marcas angulares discretas; o retorno com coração restante usa três brilhos ascendentes. São silhuetas diferentes, não o mesmo atlas recolorido; som, partículas, dano e checkpoint existentes permanecem.
 - Edge percorreu colisão real em fixture isolada: 2 corações antes, 1 perdido, 1 restante, 1 moeda preservada; a mesma configuração passou em modo normal, movimento reduzido e atlas de coleta ausente. As duas animações desaparecem com movimento reduzido.
 - O efeito de portal R4 e a cerimônia de desbloqueio já existente não foram substituídos.
+
+### 05.9 Configurações por toque e teclado
+
+- Botões de navegação e preferências agora têm alvo de 44 px. Configurações usa rótulos Ligado/Desligado, estado acessível e mantém o foco no mesmo controle após ativar. Preservados ícones validados e fallback.
+- Edge desktop e mobile emulado 360×800: sete salas revalidadas; testadas as três preferências com tecla Espaço e toque, retorno, foco, tamanhos dos alvos e fallback 404 nos ícones. Sem alteração de bônus, save ou progressão.

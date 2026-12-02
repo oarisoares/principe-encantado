@@ -321,3 +321,10 @@
 .streak-note.compact{margin:6px 0;padding:5px 7px}
 .streak-note.compact b{font-size:11px}.streak-note.compact small{font-size:8px}
 .streak-note.compact .game-icon{width:19px;height:19px}
+
+/* Royal navigation keeps the existing targets and improves touch/keyboard access. */
+.page-header{grid-template-columns:44px minmax(0,1fr) 44px}
+.page-back,.royal-wallet .game-round{width:44px;height:44px}
+.settings-page .setting-block .btn{min-height:44px;min-width:82px;font-size:12px}
+.settings-page .setting-block .btn[aria-pressed="true"]{border-color:#dfa96c}
+.page-back:focus-visible,.royal-wallet .game-round:focus-visible,.settings-page .setting-block button:focus-visible{outline:2px solid #fff0ad;outline-offset:2px}

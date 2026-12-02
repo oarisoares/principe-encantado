@@ -25,7 +25,7 @@ const cases=Object.freeze({
  const data=JSON.parse(fs.readFileSync(path.join(root,'assets/v1.1/rooms/manifest.json'),'utf8'));
  const selected=data.rooms.filter(r=>cases[r.id]);assert(selected.length>=2);
  for(const mode of ['desktop','mobile']){
-  const context=await browser.newContext(mode==='mobile'?{viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,serviceWorkers:'block'}:{viewport:{width:1280,height:720},serviceWorkers:'block'});
+  const context=await browser.newContext(mode==='mobile'?{viewport:{width:360,height:800},hasTouch:true,isMobile:true,deviceScaleFactor:2,serviceWorkers:'block'}:{viewport:{width:1280,height:720},serviceWorkers:'block'});
   const page=await context.newPage(),errors=[],missing=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400&&r.url().includes('/v1.1/rooms/'))missing.push(r.url())});
@@ -35,6 +35,7 @@ const cases=Object.freeze({
   await settingsIcon.waitFor({state:'visible'});
   assert.equal(await settingsIcon.evaluate(e=>e.clientWidth),23);
   assert.equal(await settingsIcon.getAttribute('alt'),'');
+  assert((await settingsIcon.locator('..').boundingBox()).width>=44);
   const tested=[];
   for(const room of selected){
    const cfg=cases[room.id], banner=page.locator('[data-room-scene="'+room.id+'"]');
@@ -49,6 +50,14 @@ const cases=Object.freeze({
    for(const r of room.layers)assert(layers.includes('/rooms/'+r.file));
    await page.evaluate(async room=>Promise.all(room.layers.map(async r=>{const i=new Image();i.src='assets/v1.1/rooms/'+r.file;await i.decode();if(i.naturalWidth!==1280||i.naturalHeight!==720)throw new Error(r.file)})),room);
    if(cfg.expect)await page.locator(cfg.expect).first().waitFor({state:'visible'});
+   if(room.id==='settings')for(const action of ['mute','music','pad']){
+    const button=page.locator('.setting-block [data-action='+action+']'),initial=await button.getAttribute('aria-pressed');
+    assert(['true','false'].includes(initial));assert((await button.boundingBox()).height>=44);
+    if(mode==='desktop'){await button.focus();await page.keyboard.press('Space');}else await button.tap();
+    assert.equal(await button.getAttribute('aria-pressed'),initial==='true'?'false':'true');
+    assert(await button.evaluate(e=>e===document.activeElement));
+    await button.click();assert.equal(await button.getAttribute('aria-pressed'),initial);
+   }
    for(const key of cfg.controls||[]){
      await page.locator('[data-action="'+key+'"]').first().click();
      await banner.waitFor({state:'visible'});
@@ -57,7 +66,7 @@ const cases=Object.freeze({
    if(output)await page.screenshot({path:path.join(output,'qa-room-'+room.id+'-'+mode+'.png')});
    let home=page.locator('.page-back[data-action="home"]');
    if(!(await home.count()))home=page.locator('#screen [data-action=home]');
-   else {const icon=home.locator('img[data-icon=back]');await icon.waitFor();assert.equal(await icon.evaluate(e=>e.clientWidth),22);assert.equal(await home.getAttribute('aria-label'),'Voltar');}
+   else {const icon=home.locator('img[data-icon=back]');await icon.waitFor();assert.equal(await icon.evaluate(e=>e.clientWidth),22);assert.equal(await home.getAttribute('aria-label'),'Voltar');assert((await home.boundingBox()).width>=44);}
    await home.first().click();
    await page.waitForFunction(()=>window.PrinceHall.inspect()?.status==='modular');
    tested.push(room.id);
