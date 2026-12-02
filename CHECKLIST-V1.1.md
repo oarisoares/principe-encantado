@@ -631,3 +631,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - 45 fundos distintos, cinco atlas de plataforma por bioma e recursos auxiliares: 110 arquivos do pacote Fase 03 R1 verificados byte a byte. Carregamento apenas da torre numerada em jogo (cache limitado); fundos decorativos em parallax limitado e sem repetir bordas. Cinematográficas, treino, fases personalizadas e Infinita preservados.
 - Edge 390×844 emulado: 15/15 entradas e saltos por toque, seus WebPs e atlas específicos, viewport de jogo vertical e ausência de JS/404. Capturas das 15 aberturas revisadas visualmente. Piloto 1-1 revalidado também no desktop e com fallback simulado.
 - Auditoria de rotas 15 torres × 5 personagens: 75 combinações e 2.180 trechos, sem erros ou divergência contra referência do pacote; a arte não mudou plataformas, colisão ou meta. Não equivale a completar manualmente as 15 torres ou verificar hardware físico.
+
+### 05.12 Torre Infinita: validação de rodadas e recordes
+
+- Fluxo de campanha separado validado de ponta a ponta em Edge desktop e mobile emulado: escolher Sapo/Real, entrar com um coração, saltar, pausar, retomar, encerrar e reabrir com ranking e recorde persistidos. Sem contaminar moedas, torres, selos, trajes ou progresso da campanha.
+- Geração avaliada separadamente em 10.000 plataformas (2.000 por cada forma de lançamento), todos os cinco biomas e limites de salto/largura. Marcos pagam só uma vez por personagem. Construção das torres numeradas e novos inimigos não interferem na Infinita.
+- Sem arte exclusiva de percurso no pacote; o interior da entrada já foi integrado e não muda as regras. Alturas extremas e aparelhos físicos ainda requerem ensaio manual.
