@@ -28,9 +28,11 @@ const npcs=read(base+'npcs/manifest.json');
 for(const animal of npcs.characters){
   copy(base+'npcs/'+animal.atlas.webp);
 }
-const tower=base+'realms/castle/towers/1-1/';
-for(const file of ['far.webp','middle.webp','foreground.webp','layout.json','cover.webp']) copy(tower+file);
-copy(base+'realms/castle/tiles');
+for(const [i,biome] of ['castle','desert','forest','celestial','shadow'].entries()){
+  const biomeRoot=base+'realms/'+biome+'/';
+  for(const stage of [1,2,3])for(const file of ['far.webp','middle.webp','foreground.webp','layout.json','cover.webp'])copy(biomeRoot+'towers/'+(i+1)+'-'+stage+'/'+file);
+  copy(biomeRoot+'tiles/atlas.webp');
+}
 for(const folder of ['enemies/castle/guarda','enemies/castle/arqueiro','enemies/castle/mago','bosses/guardiao-real']) copy(base+folder+'/atlas.webp');
 const release=read(base+'release-sprites.json');
 assert.equal(release.sets.length,20);

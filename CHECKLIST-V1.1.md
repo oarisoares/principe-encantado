@@ -625,3 +625,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Importadas quatro famílias verificadas: guarda, arqueiro, mago e Guardião Real, com atlas e quadros registrados. O adaptador de arte só funciona em torres numeradas do Castelo; conserva colisão, estados, cenas, treino e Infinita. Arqueiro e mago do Castelo continuam dormentes conforme o projeto original; não foram acrescentados aos encontros.
 - Edge desktop/mobile 1-1: nove guardas idênticos no fluxo real e no fallback por asset ausente; nenhuma magia/flecha nova e zero exceções. 1-3: inspeção do motor com câmera de teste confirmou Guardião desenhado e 3 HP preservados, sem jogar a luta até o final. Quatro atlas/32 quadros validados e fallback inspecionado em canvas.
 - 05.6/05.7 continuam parciais: outros biomas e combate completo continuam por validar.
+
+### 05.4/05.5 Cenários e pisos das 15 torres numeradas
+
+- 45 fundos distintos, cinco atlas de plataforma por bioma e recursos auxiliares: 110 arquivos do pacote Fase 03 R1 verificados byte a byte. Carregamento apenas da torre numerada em jogo (cache limitado); fundos decorativos em parallax limitado e sem repetir bordas. Cinematográficas, treino, fases personalizadas e Infinita preservados.
+- Edge 390×844 emulado: 15/15 entradas e saltos por toque, seus WebPs e atlas específicos, viewport de jogo vertical e ausência de JS/404. Capturas das 15 aberturas revisadas visualmente. Piloto 1-1 revalidado também no desktop e com fallback simulado.
+- Auditoria de rotas 15 torres × 5 personagens: 75 combinações e 2.180 trechos, sem erros ou divergência contra referência do pacote; a arte não mudou plataformas, colisão ou meta. Não equivale a completar manualmente as 15 torres ou verificar hardware físico.

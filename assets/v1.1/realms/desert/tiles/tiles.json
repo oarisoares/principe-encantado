@@ -1,0 +1,70 @@
+{
+  "biome": "desert",
+  "cell_size": [
+    192,
+    64
+  ],
+  "tiles": [
+    {
+      "type": "stone",
+      "file": "desert/tiles/stone.webp",
+      "cell": [
+        0,
+        0,
+        192,
+        64
+      ],
+      "collision_top_y": 0,
+      "visual_only": true
+    },
+    {
+      "type": "moss",
+      "file": "desert/tiles/moss.webp",
+      "cell": [
+        192,
+        0,
+        192,
+        64
+      ],
+      "collision_top_y": 0,
+      "visual_only": true
+    },
+    {
+      "type": "wood",
+      "file": "desert/tiles/wood.webp",
+      "cell": [
+        384,
+        0,
+        192,
+        64
+      ],
+      "collision_top_y": 0,
+      "visual_only": true
+    },
+    {
+      "type": "moving",
+      "file": "desert/tiles/moving.webp",
+      "cell": [
+        576,
+        0,
+        192,
+        64
+      ],
+      "collision_top_y": 0,
+      "visual_only": true
+    },
+    {
+      "type": "sand",
+      "file": "desert/tiles/sand.webp",
+      "cell": [
+        768,
+        0,
+        192,
+        64
+      ],
+      "collision_top_y": 0,
+      "visual_only": true
+    }
+  ],
+  "render": "scale_to_platform_width; top_y=platform.y; physical geometry unchanged"
+}

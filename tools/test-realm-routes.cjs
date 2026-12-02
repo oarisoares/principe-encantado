@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
+const box={window:{PrinceArt:{},PRINCE_CINEMA_ART:{},PrinceCinema:{films:{}}}};vm.createContext(box);
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),inline=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1]);
+const run=file=>vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),box,{filename:file});
+vm.runInContext(inline.find(s=>s.includes('window.PRINCE =')),box,{filename:'configuration'});run('campaign-v06.js');
+vm.runInContext(inline.find(s=>s.includes('C.ownerForForm=id')),box,{filename:'forms'});
+for(const f of ['owl-realm-draft-v085.js','routes-v110.js','shadow-realm-v090.js','secrets-v083.js','owl-v085.js','shadow-art-v090.js']) run(f);
+const {PRINCE:C,PrinceRoutes:R}=box.window, forms=Object.keys(C.animals).filter(id=>id!=='tatu');
+const src=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3],'utf8').replace(/^\ufeff/,'')):null;
+const fields=['id','biome','height','base','goal','route','branches','guards','gems','stage','boss','goalX','goalW'];
+const shape=p=>JSON.stringify(fields.map(k=>p[k]??null));
+const differences=src?C.towers.map((t,i)=>({id:t.id,keys:fields.filter(k=>JSON.stringify(t[k]??null)!==JSON.stringify(src.towers[i]?.[k]??null))})).filter(t=>t.keys.length):[];
+const results=C.towers.flatMap(t=>forms.map(a=>R.audit(t,a)));
+assert.equal(results.length,75);assert.equal(results.flatMap(x=>x.errors).length,0);
+assert.equal(differences.length,0,JSON.stringify(differences));
+console.log(JSON.stringify({towers:C.towers.length,forms,combinations:results.length,checks:results.reduce((n,r)=>n+r.steps,0),assists:results.reduce((n,r)=>n+r.supports,0),errors:0,differences}));
