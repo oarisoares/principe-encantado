@@ -12,7 +12,7 @@ O resumo abaixo prevalece sobre os checkpoints históricos de 30/11, preservados
 | Bloco | Estado nesta branch |
 | --- | --- |
 | Salão, interiores e NPCs (03.1–03.3, 04.1, 05.1–05.3) | Salão R4, nove interiores e dois NPCs integrados; Galeria dos Reinos preservada; 14 entradas, hall amplo no desktop e vertical no mobile. |
-| Torres, pisos, inimigos e chefões (03.6–03.8, 04.4, 05.4–05.7) | 15 torres, cinco pisos, 30 aberturas/saltos e 75 combinações de rotas. Castelo, Areias e Floresta atualizados; Celestial e Sombras conservados. Ataques e HP confirmados. Falta a campanha manual integral. |
+| Torres, pisos, inimigos e chefões (03.6–03.8, 04.4, 05.4–05.7) | 15 torres, cinco pisos, 30 aberturas/saltos e 75 combinações de rotas. Castelo, Areias e Floresta atualizados; Celestial e Sombras conservados. Ataques e HP confirmados. Subida contínua concluída em 6/15 (Castelo e Areias), ainda sem jogada humana integral. |
 | UI, telas, itens e recompensas (03.4/03.5/03.9, 04.3, 05.8/05.9) | Dois novos ícones e efeito opcional de coleta verificados; não foram promovidas as 20 telas de protótipo ou efeitos apenas recoloridos. Revisão ampla parcial. |
 | Humanos, filmes e locução (03.10/03.11, 04.7, 05.10/05.11) | Príncipe e princesa animados e faixa de Afonso reproduzida no prólogo. O jogo retoma com filme da fase certa. Sem eSpeak nem narrativa inventada nas crônicas. Novas atuações e vozes naturais alternativas pendentes. |
 | Torre Infinita (04.6, 05.12) | Controle, retorno, ranking e recorde persistido conferidos; 10 mil plataformas analisadas em cinco formas/biomas. Subida manual longa ainda não executada. |
@@ -714,3 +714,10 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Como jogar retorna às Configurações (botão ou Esc); o foco volta ao controle de origem. Esc em traje volta para a forma anterior, depois aos detalhes e à torre no mapa. A navegação por setas preserva foco utilizável quando a aba anterior fica inerte.
 - Edge desktop: save de teste avançado na torre 2-2; o replay de 1-2 mostrou o filme canônico correto, iniciou como Sapo e reiniciou na mesma torre sem mover o ponteiro da campanha nem alterar tempos, fragmentos ou saldo. Modo Livre manteve a seleção original ao retornar.
 - Edge com toque emulado: tocar no campo com botões ligados não saltou; o comando Pular funcionou; desligar os botões pela pausa reativou o salto por gesto. Sem erros JavaScript no fluxo. Teste reproduzível: `tools/test-menu-replay-v110.cjs`. Não equivale a teste em iPhone/Android físico.
+
+### 04.4/04.9: ascensão contínua a partir do save novo
+
+- Edge desktop: Castelo e Areias completos na ordem 1-1 a 2-3 no mesmo save limpo, 26 tentativas registradas, 7 pisões reais nos dois chefes (3 + 4); ambos os reinos constam como concluídos. Os testes repetidos com configuração padrão completaram as 3 torres do Castelo.
+- A subida usou os eventos do mesmo teclado do jogo e o atualizador de física de 120 Hz; o controlador leu estado, mas não modificou posição, HP, invulnerabilidade, plataformas, resultado, nem save. Medição de altura, pousos, dano e derrota por tentativa. Isso não é jogada humana nem cobre automaticamente as outras nove torres.
+- Em configuração móvel com CDP de toque, sem usar a instrumentação da ascensão, salto com deslize e arraste percorreu base → p0 → p1 → p2 (zero dano); toque curto também saltou.
+- Harness `tools/test-campaign-continuous-v110.cjs`: padrão valida três torres; `QA_CONTINUOUS_TOWERS=6` e `QA_CONTINUOUS_ATTEMPTS=10` reproduzem a execução ampliada; `QA_CONTINUOUS_TOUCH_SAMPLE=1` exercita gestos reais em Edge com emulação. Com `QA_SCREENSHOT_DIR`, grava JSON/PNG etiquetáveis com `QA_CONTINUOUS_TAG`. Se o controlador não terminar o total solicitado, retorna 2 e conserva o relatório. Falha do controlador por contato com inimigo não prova uma rota inalcançável.
