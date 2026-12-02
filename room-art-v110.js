@@ -1,7 +1,7 @@
 /* Art-only room banners: keep all UI behavior and hit targets untouched. */
 (()=>{
 'use strict';
-const rooms=Object.freeze({wardrobe:'wardrobe',collection:'trophies'});
+const rooms=Object.freeze({wardrobe:'wardrobe',collection:'trophies',training:'training',infinite:'infinite',minigames:'games',daily:'daily',settings:'settings'});
 const base=new URL('assets/v1.1/rooms/',document.currentScript?.src||document.baseURI);
 function mount(view,screen){
  const key=Object.hasOwn(rooms,view)?rooms[view]:null;

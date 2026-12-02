@@ -613,3 +613,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Dois ambientes integrados em linha própria, três planos lossless alinhados de 1280×720 cada. Imagens verificadas contra as referências individuais, sem alterar a Galeria dos Reinos, Quarto ou Cinema.
 - Edge desktop e mobile emulado validaram arte e três decodificações por ambiente, abas Heróis/Trajes/Conquistas e Selos/Medalhas, retorno ao Salão e ausência de erros de JavaScript ou imagens faltando. Arte é decorativa, sem mudar posse, conquistas ou desbloqueios.
 - Revisão estética em dispositivo físico segue pendente. Próximos: Treinamento, Infinita, Minijogos, Recompensas e Ajustes. QA repetível em `tools/test-room-art-runtime.cjs`.
+
+### 05.2 Demais interiores do Salão integrados em DEV
+
+- Treinamento, Torre Infinita, Minijogos e Recompensas Diárias reaproveitam as composições individuais R3 do projeto, não os cenários R2 rejeitados. Configurações tem uma arte nova exclusiva. São cinco interiores decorativos, com três planos WebP sem perda alinhados, 1280×720. A Galeria dos Reinos mantém a versão já aprovada.
+- Teste pelo jogo real em Edge desktop e mobile emulado: abertura e retorno dos cinco ambientes e dos dois do bloco anterior, controles principais presentes, imagens decodificadas, 0 erros e 0 assets ausentes. A pintura de portal de Infinita não substitui a interface ou regras de desbloqueio.
+- A integração dos interiores mapeados está pronta na branch DEV; ainda não se declara aprovação artística final, parallax independente ou verificação em iPhone/Android físico.
