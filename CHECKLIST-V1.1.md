@@ -701,3 +701,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - O registro exige correspondência de personagem, traje, índice da torre e evento no identificador do filme. A biblioteca não lista material de formas/trajes inacessíveis. Um registro sem filme não toca nada.
 - O player aceita uma faixa local aprovada de uma crônica quando o nome da mídia e os intervalos combinam com aquele filme. Faixa ausente, rascunho ou caminho incorreto resulta em legendas, não em áudio de outra história. A faixa canônica existente continua separada.
 - Testado em fixture de contrato, que não instala mídias alternativas, e playback real do Afonso em Edge desktop e mobile emulado. O pacote possui 20 crônicas candidatas, 300 entradas e 20 fins; não foram encontrados masters de voz natural final. Primeiro piloto editorial: “O mapa perdido”, Sapo Aventureiro, na entrada da Torre 1-1. A voz-guia eSpeak não foi publicada.
+
+### 05.11 Prévia separada: O mapa perdido
+
+- Animatic silencioso da primeira crônica de Sapo Aventureiro, 11,245 s em 9:16. Usa o atlas oficial, arte do Salão R4 e o mapa como ação visível, com as três legendas do roteiro provisório original. Passou reprodução, pausa, reinício e enquadramento no Edge desktop e mobile emulado. Não fica acessível no jogo.
+- Para revisão local, abra `tools/preview-chronicle-sapo-aventureiro.html` usando um servidor HTTP da raiz do checkout. O preview é separado do exportador do jogo.
+- Para entrar no catálogo: validar narrativa e atuação, gravar a locução natural do texto correto e sincronizar por trecho. Registrar somente `chronicle:sapo:aventureiro:0:enter` (Torre 1-1) e incluir sua própria faixa, sem reaproveitar áudio canônico incompatível. As outras 19 crônicas e as vozes não foram consideradas entregues.

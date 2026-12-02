@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>O mapa perdido · Animatic de revisão</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#15101c;color:#fff2db}
+*{box-sizing:border-box}
+body{margin:0;display:grid;justify-items:center;min-height:100svh;padding:12px}
+main{width:min(100%,398px);margin:auto}
+.preview{display:block;width:100%;aspect-ratio:9/16;border:1px solid #7c5947;border-radius:15px;background:#201525;box-shadow:0 14px 44px #080710a9}
+.controls{display:flex;align-items:center;gap:8px;margin-top:9px}
+button{flex:1;min-height:46px;border:1px solid #c2975e;border-radius:10px;background:#382941;color:#fff0d5;font-size:15px;font-weight:700}
+button:hover{background:#513a51}
+button:focus-visible{outline:3px solid #ffe4a0;outline-offset:2px}
+button:disabled{opacity:.58}
+output{font:12px monospace;color:#dac4a6;min-width:76px;text-align:right}
+small{display:block;color:#dcc5ab;margin:10px 2px 4px;font-size:12px;line-height:1.35}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:600px){main{width:min(398px,calc((100svh - 88px) * .5625))}}
+</style>
+</head>
+<body>
+<main>
+ <h1 class="sr">O mapa perdido</h1>
+ <canvas id="frame" class="preview" width="576" height="1024" aria-label="Animatic de revisão, em formato retrato, da crônica O mapa perdido: o Sapo Aventureiro caminha pelo castelo, observa o mapa incompleto e segue rumo ao portal."></canvas>
+ <p id="caption" class="sr" aria-live="polite"></p>
+ <div class="controls">
+  <button id="play" type="button" disabled>Reproduzir</button>
+  <button id="reset" type="button" disabled>Reiniciar</button>
+  <output id="time" aria-label="Tempo do animatic">0,0 / 11,2 s</output>
+ </div>
+ <small id="notice">Prévia silenciosa. Roteiro provisório. Não altera o jogo nem seus dados.</small>
+</main>
+<script>
+(() => {
+ 'use strict';
+ const canvas=document.getElementById('frame'), ctx=canvas.getContext('2d',{alpha:false});
+ const btn=document.getElementById('play'), reset=document.getElementById('reset');
+ const timer=document.getElementById('time'), textCaption=document.getElementById('caption');
+ const W=576,H=1024,YS=119, S=2, GROUND=300, DURATION=11.245;
+ const heroPath='../assets/v1.1/sprites/sapo/sapo-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1/atlas.webp';
+ const hall='../assets/v1.1/hall/';
+ const artSources={wall:hall+'layers/far-wall.webp',portal:hall+'portals/castle-open.webp',vortex:hall+'effects/castle-vortex.webp',hero:heroPath};
+ const CAPTIONS=[
+  {end:4.20, text:'O sapo veste o traje de viagem para investigar as rochas mágicas.'},
+  {end:8.60, text:'Um mapa incompleto indica cinco caminhos para a clareira;'},
+  {end:Infinity, text:'o sapo prepara sua mochila.'}
+ ];
+ const aperture=[[-54.292,252.347],[-54.292,184.116],[-53.824,180.016],[-52.43,175.987],[-50.134,172.096],[-46.976,168.412],[-43.012,164.996],[-38.313,161.907],[-32.961,159.198],[-26.051,156.915],[-20.586,155.098],[-13.977,153.778],[-7.042,152.976],[0,152.708],[7.026,152.976],[14,153.778],[21.25,155.098],[28.05,157.19],[35.48,160.68],[44.82,166.17],[51.55,174.095],[53.475,184.116],[53.475,252.347]];
+ const images={};let loaded=false,playing=false,elapsed=0,lastTime=null,raf=0,lastPose=null;
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
+ const mix=(a,b,u)=>a+(b-a)*u;
+ const box=(x,y,w,h,r,fill,stroke)=>{
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+ };
+ const ellipse=(x,y,rx,ry,fill)=>{
+  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+ };
+ function words(text,y){
+  const lines=[];let line='';
+  ctx.font='600 24px system-ui';ctx.fillStyle='#fff2d7';ctx.textAlign='center';
+  for(const word of text.split(/\s+/)){
+   const next=line?line+' '+word:word;
+   if(line&&ctx.measureText(next).width>470){lines.push(line);line=word;}else line=next;
+  }
+  if(line)lines.push(line);
+  lines.forEach((s,i)=>ctx.fillText(s,W/2,y+(i-(lines.length-1)/2)*32));
+ }
+ function drawPaper(x,y,t,focus){
+  // Original geometric blocking props, not references required by the game.
+  const light=ctx.createRadialGradient(x,y-9,3,x,y-9,38);
+  light.addColorStop(0,'rgba(255,216,142,'+(.12+focus*.20)+')');light.addColorStop(1,'rgba(255,216,142,0)');
+  ctx.fillStyle=light;ctx.fillRect(x-38,y-47,76,76);
+  ctx.save();ctx.translate(x,y);
+  ellipse(1,18,23,4,'#120b1c8c');
+  const wood=ctx.createLinearGradient(0,-14,0,22);
+  wood.addColorStop(0,'#8f5f42');wood.addColorStop(.55,'#55312e');wood.addColorStop(1,'#2b1220');
+  ctx.lineWidth=.8;
+  ctx.beginPath();ctx.moveTo(-18,-13);ctx.lineTo(18,-13);ctx.lineTo(15,20);ctx.lineTo(10,20);ctx.lineTo(11,-3);ctx.lineTo(-12,-3);ctx.lineTo(-13,20);ctx.lineTo(-18,20);ctx.closePath();ctx.fillStyle=wood;ctx.fill();ctx.strokeStyle='#bd9466';ctx.stroke();
+  ctx.rotate(-.10);
+  const corner=Math.sin(3.3*t)*.52;
+  ctx.beginPath();ctx.moveTo(-16,-16);ctx.bezierCurveTo(-6,-18,8,-17,15,-19+corner);ctx.lineTo(17,-9);ctx.bezierCurveTo(13,-8,9,-8,6,-5);ctx.lineTo(3,-8);ctx.lineTo(-17,-7);ctx.closePath();
+  ctx.fillStyle='#efd29b';ctx.fill();ctx.strokeStyle='#74533b';ctx.stroke();
+  ctx.lineWidth=.62;ctx.strokeStyle='#996242';ctx.setLineDash([.9,.75]);
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-7,-11);ctx.quadraticCurveTo(-3,-12+i*.4,2+i*1.3,-10.2-(i%2)*2.2);ctx.stroke();}
+  ctx.setLineDash([]);ellipse(-7.4,-11,1,1,'#8c443f');
+  ctx.restore();
+ }
+ function world(t){
+  const a=smooth((t-.22)/3.93), b=smooth((t-8.0)/2.0);
+  const x=2332+111*a+71*b;
+  const camera=2247+145*smooth(t/DURATION)+10*smooth((t-4)/4);
+  const walked=(t>.22&&t<4.15)||(t>8.0&&t<10.0);
+  const step=walked?4+Math.floor(t*7.5)%4:(t>=4.15&&t<4.53?13:t>=7.82&&t<8.0?8:Math.floor(t*2.5)%4);
+  const position={phase:t<4.15?'caminhar':t<8.0?'observar o mapa':'seguir rumo ao portal',x,camera,step,lookAt:t<8.0?2490:2621};
+  lastPose=position;
+  ctx.save();ctx.beginPath();ctx.rect(0,YS,W,720);ctx.clip();ctx.translate(0,YS);ctx.scale(S,S);
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(images.wall,camera*S,0,W,720,0,0,W/S,360);
+  const portal=2621-camera;
+  ctx.drawImage(images.portal,portal-102,GROUND-204,204,204);
+  ctx.save();ctx.beginPath();aperture.forEach(([x,y],i)=>i?ctx.lineTo(portal+x,y):ctx.moveTo(portal+x,y));ctx.closePath();ctx.clip();
+  ctx.translate(portal-.25,202.75);ctx.rotate(t*.21);ctx.globalAlpha=.34+.15*Math.sin(t*2.0);ctx.drawImage(images.vortex,-48.6875,-48.6875,97.375,97.375);ctx.restore();
+  const mapFocus=smooth((t-3.55)/1.15)*(1-smooth((t-7.6)/1.0));
+  drawPaper(2488-camera,282,t,mapFocus);
+  const y=GROUND+.65*(walked?Math.abs(Math.sin(t*15)):0);
+  const hx=x-camera, size=90;
+  ellipse(hx,GROUND+3,24,4.6,'#120d20b3');
+  ctx.save();ctx.translate(hx,y);
+  const lean=.088*mapFocus-.038*smooth((t-8)/1.9);
+  ctx.rotate(lean);
+  ctx.drawImage(images.hero,(step%4)*128,Math.floor(step/4)*128,128,128,-size/2,-size*116/128,size,size);
+  ctx.restore();ctx.restore();
+  const shade=ctx.createLinearGradient(0,YS,0,YS+720);shade.addColorStop(0,'#1a0f2673');shade.addColorStop(.16,'#26132914');shade.addColorStop(.86,'#1f0e2200');shade.addColorStop(1,'#120d19a5');
+  ctx.fillStyle=shade;ctx.fillRect(0,YS,W,720);
+ }
+ function draw(t){
+  elapsed=clamp(t,0,DURATION);
+  ctx.fillStyle='#241728';ctx.fillRect(0,0,W,H);
+  if(loaded)world(elapsed);
+  else{ ctx.textAlign='center';ctx.fillStyle='#f2d4a6';ctx.font='600 22px system-ui';ctx.fillText('Preparando a prévia…',W/2,H/2); }
+  const top=ctx.createLinearGradient(0,0,0,YS+22);top.addColorStop(0,'#17101f');top.addColorStop(.82,'#28182d');top.addColorStop(1,'#211724d0');
+  ctx.fillStyle=top;ctx.fillRect(0,0,W,YS+16);
+  ctx.textAlign='center';ctx.font='700 16px system-ui';ctx.fillStyle='#c6996f';ctx.fillText('CRÔNICA • SAPO AVENTUREIRO',W/2,30);
+  ctx.font='bold 42px Georgia,serif';ctx.fillStyle='#fff0cb';ctx.fillText('O mapa perdido',W/2,79);
+  ctx.fillStyle='#aa7d54';ctx.fillRect(28,111,W-56,1.5);
+  ctx.fillStyle='#18101eef';ctx.fillRect(0,829,W,195);
+  ctx.lineWidth=1;box(24,854,W-48,92,13,'#2d2034','#805e57');
+  const s=CAPTIONS.find(c=>elapsed<c.end).text;words(s,910);
+  if(textCaption.textContent!==s)textCaption.textContent=s;
+  ctx.font='700 15px system-ui';ctx.fillStyle='#c6996f';ctx.fillText('ANIMATIC SILENCIOSO • ROTEIRO PROVISÓRIO',W/2,977);
+  ctx.fillStyle='#664659';ctx.fillRect(26,992,W-52,4);ctx.fillStyle='#e6af68';ctx.fillRect(26,992,(W-52)*elapsed/DURATION,4);
+  timer.value=elapsed.toFixed(1).replace('.',',')+' / 11,2 s';
+ }
+ function controls(){btn.textContent=playing?'Pausar':elapsed>=DURATION?'Repetir':'Reproduzir';}
+ function advance(now){
+  if(!playing)return;
+  if(lastTime===null)lastTime=now;
+  draw(elapsed+clamp((now-lastTime)/1000,0,.12));lastTime=now;
+  if(elapsed>=DURATION){playing=false;controls();canvas.dispatchEvent(new Event('animaticend'));return;}
+  raf=requestAnimationFrame(advance);
+ }
+ function stop(){playing=false;lastTime=null;cancelAnimationFrame(raf);controls();}
+ function play(){if(!loaded||playing)return;if(elapsed>=DURATION)draw(0);playing=true;lastTime=null;controls();raf=requestAnimationFrame(advance);}
+ btn.addEventListener('click',()=>playing?stop():play());
+ reset.addEventListener('click',()=>{stop();draw(0);controls();});
+ function load(url){return new Promise((resolve,reject)=>{const o=new Image();o.onload=()=>resolve(o);o.onerror=()=>reject(Error(url));o.src=url;});}
+ const ready=Promise.all(Object.entries(artSources).map(async ([name,url])=>{images[name]=await load(url);}))
+  .then(()=>{if(images.hero.naturalWidth!==512||images.hero.naturalHeight!==512||images.wall.naturalWidth!==7858||images.wall.naturalHeight!==720)throw Error('Dimensões de referência inválidas');loaded=true;btn.disabled=reset.disabled=false;draw(0);controls();return true;})
+  .catch(()=>{document.getElementById('notice').textContent='Não foi possível abrir as referências do jogo. Abra esta prévia no mesmo diretório do repositório.';return false;});
+ window.ChroniclePreview={ready,duration:DURATION,play,pause:stop,renderAt(t){stop();draw(t);controls();},inspect(){return {loaded,playing,elapsed,...lastPose,atlas:images.hero?.src,caption:textCaption.textContent}}};
+ draw(0);
+})();
+</script>
+</body>
+</html>
