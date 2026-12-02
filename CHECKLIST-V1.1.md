@@ -671,3 +671,10 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Essa conferência não valida novas atuações ou a voz de todas as 15 fases. O mapa de trechos de Afonso termina em forestEnd. As crônicas alternativas ainda não têm filmes naturais aprovados e o jogo não usa fallback narrativo incompatível nem áudio eSpeak.
 - Os rótulos do portal e do chefe passavam muito perto quando ocupavam a mesma plataforma. O rótulo do portal foi elevado somente enquanto o chefe está vivo no objetivo. Os cinco chefes mostraram 32 px lógicos de separação em desktop e mobile, com HP/ataques preservados e sem falhas.
 - Não publicar: falta validação em dispositivos físicos e campanha manual de ponta a ponta. O checklist do início resume o estado atual.
+
+### 04.8/04.9: saves, Modo Livre, 20 trajes e tela cheia
+
+- Migração validada em save de teste v12 para v16: 321 moedas, saldo 34 gemas, recorde 68%, tempos, fragmentos, seleções e propriedade de trajes preservados; backup original byte a byte e reload estável. A campanha bloqueia Modo Livre antes de concluir, libera cinco formas depois e não aceita traje não adquirido. Replay com Raposa Dourada manteve o progresso e a seleção da campanha intactos.
+- Os 20 atlas carregaram. Cinco estados de cada um (100 poses controladas no Canvas) passaram; salto testado via teclado e toque. Tela cheia nativa em Edge desktop manteve o Salão amplo e a torre vertical; no mobile emulado, guia de atalho abriu e a torre permaneceu vertical. Não confirma instalação ou iOS/Safari físico.
+- Verificações defensivas em estado isolado: conclusão repetida não adiciona vitória; domínio, diário e semanal não creditam a mesma recompensa duas vezes. Nenhuma escrita em save real de Ari.
+- Reproduzir com `tools/test-progress-release-v110.cjs`. Pendências de lançamento: efeitos/UI adicionais aprovados, crônicas e locuções faltantes, campanha manual, Safari/iOS e Android em hardware, desempenho e áudio real.
