@@ -689,3 +689,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 
 - Botões de navegação e preferências agora têm alvo de 44 px. Configurações usa rótulos Ligado/Desligado, estado acessível e mantém o foco no mesmo controle após ativar. Preservados ícones validados e fallback.
 - Edge desktop e mobile emulado 360×800: sete salas revalidadas; testadas as três preferências com tecla Espaço e toque, retorno, foco, tamanhos dos alvos e fallback 404 nos ícones. Sem alteração de bônus, save ou progressão.
+
+### 04.7/04.10/05.13 Encerramento canônico e regressão da campanha
+
+- “A promessa dos dois” estava sendo pulado ao sair da Floresta 3-3. Agora o final da Floresta toca antes do capítulo Celestial; o final do Reino das Sombras grava seu registro antes do epílogo. Cada filme fica marcado uma vez, sem novo crédito ou desbloqueio no encerramento.
+- Em duas sessões novas (Edge desktop e mobile emulado), 15/15 primeiras plataformas por controles reais, 15 vitórias por contexto, 23 colisões de pisada em chefes por contexto, portais bloqueados enquanto chefe vivo, 15 filmes de entrada, cinco formas certas, finais e Modo Livre validados. O teste reposiciona o herói nos trechos finais com instrumentação exclusiva do servidor de teste; não força vitória, HP ou save, mas não equivale a escalar todas as torres continuamente à mão.
+- Teste: `tools/test-campaign-endtoend-v110.cjs`. iPhone/Safari, Android físico e publicação continuam fora deste bloco.
