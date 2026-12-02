@@ -28,6 +28,9 @@ const npcs=read(base+'npcs/manifest.json');
 for(const animal of npcs.characters){
   copy(base+'npcs/'+animal.atlas.webp);
 }
+const tower=base+'realms/castle/towers/1-1/';
+for(const file of ['far.webp','middle.webp','foreground.webp','layout.json','cover.webp']) copy(tower+file);
+copy(base+'realms/castle/tiles');
 const release=read(base+'release-sprites.json');
 assert.equal(release.sets.length,20);
 copy(base+'release-sprites.json');
