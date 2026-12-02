@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/export-v11-integration.yml'
       - 'index.html'
+      - 'install-v071.js'
+      - 'manifest.webmanifest'
+      - 'sw.js'
       - 'hall-v110.js'
       - 'hall-v110.css'
       - 'realm-scene-v110.js'

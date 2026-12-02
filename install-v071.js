@@ -9,7 +9,7 @@ const fullElement=()=>document.fullscreenElement||document.webkitFullscreenEleme
 const nativeFull=()=>!ios&&(typeof document.documentElement.requestFullscreen==='function'&&document.fullscreenEnabled!==false||typeof document.documentElement.webkitRequestFullscreen==='function'&&document.webkitFullscreenEnabled!==false);
 function label(){return mobile?(standalone()?'Atalho e progresso':'Criar atalho'):(nativeFull()?(fullElement()?'Sair da tela cheia':'Tela cheia'):'Criar atalho');}
 function shortcutLabel(){return standalone()?'Atalho e progresso':'Criar atalho';}
-function labels(){document.querySelectorAll('button[data-action="full"]').forEach(b=>b.textContent=label());document.querySelectorAll('button[data-action="install"]').forEach(b=>b.textContent=shortcutLabel());}
+function labels(){document.querySelectorAll('button[data-action="full"]').forEach(b=>b.textContent=label());document.querySelectorAll('button.shortcut-link[data-action="install"]').forEach(b=>b.textContent=shortcutLabel());}
 function fit(){let v=window.visualViewport,h=Math.floor(v?.height||window.innerHeight),w=Math.floor(v?.width||window.innerWidth);if(h>100&&w>100){document.documentElement.style.setProperty('--app-h',h+'px');document.documentElement.style.setProperty('--app-w',w+'px');}}
 function status(t){$('installStatus').textContent=t;}
 function describe(){let installed=standalone(),msg=$('installInstructions');$('installNative').hidden=!promptEvent||installed;$('installNative').disabled=installing;$('installShare').hidden=!nav.share||installed;
