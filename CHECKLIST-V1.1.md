@@ -678,3 +678,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Os 20 atlas carregaram. Cinco estados de cada um (100 poses controladas no Canvas) passaram; salto testado via teclado e toque. Tela cheia nativa em Edge desktop manteve o Salão amplo e a torre vertical; no mobile emulado, guia de atalho abriu e a torre permaneceu vertical. Não confirma instalação ou iOS/Safari físico.
 - Verificações defensivas em estado isolado: conclusão repetida não adiciona vitória; domínio, diário e semanal não creditam a mesma recompensa duas vezes. Nenhuma escrita em save real de Ari.
 - Reproduzir com `tools/test-progress-release-v110.cjs`. Pendências de lançamento: efeitos/UI adicionais aprovados, crônicas e locuções faltantes, campanha manual, Safari/iOS e Android em hardware, desempenho e áudio real.
+
+### 05.8 Retorno de checkpoint e impacto
+
+- O choque agora usa duas marcas angulares discretas; o retorno com coração restante usa três brilhos ascendentes. São silhuetas diferentes, não o mesmo atlas recolorido; som, partículas, dano e checkpoint existentes permanecem.
+- Edge percorreu colisão real em fixture isolada: 2 corações antes, 1 perdido, 1 restante, 1 moeda preservada; a mesma configuração passou em modo normal, movimento reduzido e atlas de coleta ausente. As duas animações desaparecem com movimento reduzido.
+- O efeito de portal R4 e a cerimônia de desbloqueio já existente não foram substituídos.
