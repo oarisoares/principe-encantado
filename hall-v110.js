@@ -106,6 +106,7 @@ function start(s,data,hero){
  for(const name of ['pointerup','pointercancel','lostpointercapture'])on(wrap,name,e=>{if(drag?.id===e.pointerId)drag=null});
  function drawLayer(l){
   const im=map.get(l.asset),scroll=cam*l.parallax,offset=l.x_offset||0;
+  if(l.repeat_x===false){if(im.naturalWidth===1&&im.naturalHeight===1)return;const a=Math.max(0,scroll-offset),b=Math.min(l.width,scroll+view-offset);if(b>a)c.drawImage(im,a/l.width*im.naturalWidth,0,(b-a)/l.width*im.naturalWidth,im.naturalHeight,offset+a-scroll,l.y,b-a,l.height);return;}
   const start=offset+Math.floor((scroll-offset)/l.width)*l.width;
   for(let xx=start;xx<scroll+view+l.width;xx+=l.width)c.drawImage(im,xx-scroll,l.y,l.width,l.height);
  }
@@ -126,7 +127,7 @@ function start(s,data,hero){
    const px=r.x-cam,path=r.kind==='realm'?(r.locked?r.locked_asset:r.open_asset):r.entry_asset;
    const [ax,ay]=r.anchor;c.drawImage(map.get(path),px-ax,ground-ay,r.draw_width,r.draw_height);
    if(r.kind==='realm'&&!r.locked){
-    const fx=map.get(r.active_effect);c.save();c.translate(px,ground-85);c.globalAlpha=.38+.13*Math.sin(t*2.5);c.rotate(t*.19);c.drawImage(fx,-57,-57,114,114);c.restore();
+    const fx=map.get(r.active_effect);c.save();const a=r.aperture;let size=114;if(a&&Array.isArray(a.points)&&a.points.length>=3){c.beginPath();a.points.forEach(([dx,dy],i)=>i?c.lineTo(px+dx,dy):c.moveTo(px+dx,dy));c.closePath();c.clip();c.translate(px+a.center_x,a.center_y);size=a.effect_size;}else c.translate(px,ground-85);c.globalAlpha=.38+.13*Math.sin(t*2.5);c.rotate(t*.19);c.drawImage(fx,-size/2,-size/2,size,size);c.restore();
    }
    c.save();c.shadowColor='#0a0815';c.shadowBlur=4;c.fillStyle='#25192df2';const plaqueWidth=Math.min(172,Math.max(110,view-10));c.fillRect(px-plaqueWidth/2,ground-220,plaqueWidth,24);c.strokeStyle=near===r?'#ffe5a4':'#b59263';c.lineWidth=1;c.strokeRect(px-plaqueWidth/2,ground-220,plaqueWidth,24);c.font='600 12px Georgia';const fontSize=Math.min(12,12*(plaqueWidth-8)/Math.max(1,c.measureText(r.title).width));text(r.title,px,ground-205,fontSize);c.restore();
   }
