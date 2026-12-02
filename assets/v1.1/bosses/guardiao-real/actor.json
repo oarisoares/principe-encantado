@@ -1,0 +1,120 @@
+{
+  "biome": "castle",
+  "name": "GUARDIÃO REAL",
+  "kind": "guarda",
+  "hp_reference": 3,
+  "attack_support": "physical patrol; contact and stomp",
+  "design_status": "adapted_candidate",
+  "physical_values_unchanged": true,
+  "cell_size": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frames": [
+    {
+      "index": 0,
+      "state": "idle0",
+      "file": "frames/00-idle0.webp",
+      "bbox": [
+        13,
+        6,
+        114,
+        117
+      ],
+      "sha256": "3807343553f8ad47943272a970e9e41d4fdf0af2362b90251d3d7a379899c93e"
+    },
+    {
+      "index": 1,
+      "state": "idle1",
+      "file": "frames/01-idle1.webp",
+      "bbox": [
+        13,
+        8,
+        114,
+        117
+      ],
+      "sha256": "540171a0d673448ea5b02a576504191a083a08889d79ea7569cb6926b703697e"
+    },
+    {
+      "index": 2,
+      "state": "walk0",
+      "file": "frames/02-walk0.webp",
+      "bbox": [
+        13,
+        4,
+        114,
+        117
+      ],
+      "sha256": "d88acc297ab3dec2c50583bbe6095f2cecc33c1453cc7909bb468f028505f46c"
+    },
+    {
+      "index": 3,
+      "state": "walk1",
+      "file": "frames/03-walk1.webp",
+      "bbox": [
+        13,
+        4,
+        114,
+        117
+      ],
+      "sha256": "b8eb1cc5fd9c10df4cd2284d800a9768245ed9a86fe4f4f15911baf9e92bcf12"
+    },
+    {
+      "index": 4,
+      "state": "anticipate",
+      "file": "frames/04-anticipate.webp",
+      "bbox": [
+        13,
+        10,
+        114,
+        117
+      ],
+      "sha256": "28a8981a6d42ff35a4ee381e0e6316622b20472bbdd1266a961c5ee7ea2fe114"
+    },
+    {
+      "index": 5,
+      "state": "attack",
+      "file": "frames/05-attack.webp",
+      "bbox": [
+        13,
+        5,
+        114,
+        117
+      ],
+      "sha256": "4ef360ab1a596da6da417b8d8438e19adec508d838d054de8c4d8bb67a5b25cb"
+    },
+    {
+      "index": 6,
+      "state": "hurt",
+      "file": "frames/06-hurt.webp",
+      "bbox": [
+        9,
+        4,
+        118,
+        117
+      ],
+      "sha256": "8730f4877c9191a3404988642fad8772c57cb50a9e4df4539dcaecb997ff5bda"
+    },
+    {
+      "index": 7,
+      "state": "defeat",
+      "file": "frames/07-defeat.webp",
+      "bbox": [
+        11,
+        4,
+        116,
+        117
+      ],
+      "sha256": "fe0485a70dc19e0b2969f55a0d53058cc6bb435b80833f0b5639ac99c7f0e4b1"
+    }
+  ],
+  "atlas": "atlas.webp",
+  "portrait": "portrait.webp",
+  "engine_tested": false
+}

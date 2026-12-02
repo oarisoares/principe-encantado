@@ -619,3 +619,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Treinamento, Torre Infinita, Minijogos e Recompensas Diárias reaproveitam as composições individuais R3 do projeto, não os cenários R2 rejeitados. Configurações tem uma arte nova exclusiva. São cinco interiores decorativos, com três planos WebP sem perda alinhados, 1280×720. A Galeria dos Reinos mantém a versão já aprovada.
 - Teste pelo jogo real em Edge desktop e mobile emulado: abertura e retorno dos cinco ambientes e dos dois do bloco anterior, controles principais presentes, imagens decodificadas, 0 erros e 0 assets ausentes. A pintura de portal de Infinita não substitui a interface ou regras de desbloqueio.
 - A integração dos interiores mapeados está pronta na branch DEV; ainda não se declara aprovação artística final, parallax independente ou verificação em iPhone/Android físico.
+
+### 05.6/05.7 Piloto de inimigos e chefão do Castelo
+
+- Importadas quatro famílias verificadas: guarda, arqueiro, mago e Guardião Real, com atlas e quadros registrados. O adaptador de arte só funciona em torres numeradas do Castelo; conserva colisão, estados, cenas, treino e Infinita. Arqueiro e mago do Castelo continuam dormentes conforme o projeto original; não foram acrescentados aos encontros.
+- Edge desktop/mobile 1-1: nove guardas idênticos no fluxo real e no fallback por asset ausente; nenhuma magia/flecha nova e zero exceções. 1-3: inspeção do motor com câmera de teste confirmou Guardião desenhado e 3 HP preservados, sem jogar a luta até o final. Quatro atlas/32 quadros validados e fallback inspecionado em canvas.
+- 05.6/05.7 continuam parciais: outros biomas e combate completo continuam por validar.

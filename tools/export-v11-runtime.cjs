@@ -31,6 +31,7 @@ for(const animal of npcs.characters){
 const tower=base+'realms/castle/towers/1-1/';
 for(const file of ['far.webp','middle.webp','foreground.webp','layout.json','cover.webp']) copy(tower+file);
 copy(base+'realms/castle/tiles');
+for(const folder of ['enemies/castle/guarda','enemies/castle/arqueiro','enemies/castle/mago','bosses/guardiao-real']) copy(base+folder+'/atlas.webp');
 const release=read(base+'release-sprites.json');
 assert.equal(release.sets.length,20);
 copy(base+'release-sprites.json');
