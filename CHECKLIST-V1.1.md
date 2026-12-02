@@ -607,3 +607,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Candidato da Torre dos Guardas: três WebP 768×1364 e atlas 960×64, de 12 arquivos verificados da Fase 03 R1. Cenário decorativo em parallax limitado com margem, sem a faixa visível que o loop criava; plataformas continuam na frente do cenário e batem com os colisores.
 - Edge no fluxo real (Salão, filme, Torre 1-1, salto e retorno): desktop, mobile emulado e ausência de asset simulada passaram. Os mesmos 44 colisores e meta foram preservados nos três casos; filme, treinamento e demais torres não recebem essa arte. Sem erros de JS ou falhas imprevistas de assets.
 - 05.4 e 05.5 seguem parciais: falta revisar as 14 outras torres, seus biomas e a leitura em dispositivo físico. Reproduzir com `node tools/test-realm-pilot.cjs` (Playwright Core instalado; `BROWSER_EXECUTABLE` opcional).
+
+### 05.2 Guarda-roupa Real e Salão de conquistas R3
+
+- Dois ambientes integrados em linha própria, três planos lossless alinhados de 1280×720 cada. Imagens verificadas contra as referências individuais, sem alterar a Galeria dos Reinos, Quarto ou Cinema.
+- Edge desktop e mobile emulado validaram arte e três decodificações por ambiente, abas Heróis/Trajes/Conquistas e Selos/Medalhas, retorno ao Salão e ausência de erros de JavaScript ou imagens faltando. Arte é decorativa, sem mudar posse, conquistas ou desbloqueios.
+- Revisão estética em dispositivo físico segue pendente. Próximos: Treinamento, Infinita, Minijogos, Recompensas e Ajustes. QA repetível em `tools/test-room-art-runtime.cjs`.

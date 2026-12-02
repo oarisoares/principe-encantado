@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source": "Quarto Real R3 e Cinema Real R3",
+  "source": "R3 paint references; runtime layers fixed and registered",
   "rooms": [
     {
       "id": "profile",
@@ -77,6 +77,84 @@
       "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
       "source": "Cinema Real: Teatro Medieval Fantástico.png; recortes registrados e reconstrução provisória de oclusões",
       "source_sha256": "1f6340f5eff46feb698c9eda3f3465fe3c5c9ba6626470621dcd6c6c47897baa",
+      "parallax_approved": false
+    },
+    {
+      "id": "wardrobe",
+      "title": "Guarda-roupa Real",
+      "action": "ward:shop",
+      "purpose": "Seleção dos heróis e trajes",
+      "layers": [
+        {
+          "file": "wardrobe/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 884014,
+          "sha256": "a8a3e9c3fad784c25208f97745820c1f466a5a4f5e97a78cc6c5f5bbd7230f8d"
+        },
+        {
+          "file": "wardrobe/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 365566,
+          "sha256": "fc9873871188a9488641d2dc780311f6376537a299bf8ca850589a50e1d8c2e6"
+        },
+        {
+          "file": "wardrobe/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 314446,
+          "sha256": "0edbdc3f04e9298588dbb8a210b2e96f810364062acdc784b569fca5af4ffbff"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Ateliê Real no Castelo.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "bf284fea5fa7bbbfaabf08b337b16a1653136a4bb2eae4c2f719846f2c085f9c",
+      "parallax_approved": false
+    },
+    {
+      "id": "trophies",
+      "title": "Sala de Troféus",
+      "action": "collection",
+      "purpose": "Coleção de conquistas e recordes; vitrines decorativas sem substituir os dados do jogador",
+      "layers": [
+        {
+          "file": "trophies/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 1088364,
+          "sha256": "39b358b6c40ffc08ec74dad0824ec136ec53ae5fb57c9c20f7ee37c8ed681f8a"
+        },
+        {
+          "file": "trophies/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 265618,
+          "sha256": "1858cc64b05233cf865ba319a83616488140fa433ee42c0b1c59316d64c9d4eb"
+        },
+        {
+          "file": "trophies/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 47828,
+          "sha256": "22c9d51fd4d5c0a813b6150d4e0473dd48eaaae11db57f85de6860308c756d8a"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Salão Real de Troféus em Pixel Art.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "f6e43f3d0d20a45a11334d59c37cb101688d9b63c5d3bd468f5461384829dff3",
       "parallax_approved": false
     }
   ]
