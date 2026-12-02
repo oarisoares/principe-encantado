@@ -707,3 +707,10 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Animatic silencioso da primeira crônica de Sapo Aventureiro, 11,245 s em 9:16. Usa o atlas oficial, arte do Salão R4 e o mapa como ação visível, com as três legendas do roteiro provisório original. Passou reprodução, pausa, reinício e enquadramento no Edge desktop e mobile emulado. Não fica acessível no jogo.
 - Para revisão local, abra `tools/preview-chronicle-sapo-aventureiro.html` usando um servidor HTTP da raiz do checkout. O preview é separado do exportador do jogo.
 - Para entrar no catálogo: validar narrativa e atuação, gravar a locução natural do texto correto e sincronizar por trecho. Registrar somente `chronicle:sapo:aventureiro:0:enter` (Torre 1-1) e incluir sua própria faixa, sem reaproveitar áudio canônico incompatível. As outras 19 crônicas e as vozes não foram consideradas entregues.
+
+### Navegação e controles: replay e retorno de foco
+
+- Corrigido o disparo de efeitos, música e tela cheia ao digitar M, N ou F no nome do perfil. Atalhos do jogo não engolem teclas de campos editáveis nem do diálogo de instalação.
+- Como jogar retorna às Configurações (botão ou Esc); o foco volta ao controle de origem. Esc em traje volta para a forma anterior, depois aos detalhes e à torre no mapa. A navegação por setas preserva foco utilizável quando a aba anterior fica inerte.
+- Edge desktop: save de teste avançado na torre 2-2; o replay de 1-2 mostrou o filme canônico correto, iniciou como Sapo e reiniciou na mesma torre sem mover o ponteiro da campanha nem alterar tempos, fragmentos ou saldo. Modo Livre manteve a seleção original ao retornar.
+- Edge com toque emulado: tocar no campo com botões ligados não saltou; o comando Pular funcionou; desligar os botões pela pausa reativou o salto por gesto. Sem erros JavaScript no fluxo. Teste reproduzível: `tools/test-menu-replay-v110.cjs`. Não equivale a teste em iPhone/Android físico.
