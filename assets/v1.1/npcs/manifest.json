@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "status": "art_candidate_prepared_pending_engine_validation",
+  "source": {
+    "name": "a_clean_png_style_sprite_sheet_on_a_transparent_ba.png",
+    "sha256": "f18aaf39510e3a56c9bc4cbc922bf6ad985ea79fc7fdf7b1152b6dab6acf916e",
+    "design_reference": "referencias/ambientes-ui/salao-real-conceito.png"
+  },
+  "frame_size": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "characters": [
+    {
+      "id": "merchant",
+      "display_name": "Comerciante Real",
+      "action": "ward:shop",
+      "existing_roles": [
+        "Loja Real"
+      ],
+      "scale": 0.3790849673202614,
+      "atlas": {
+        "png": "merchant/atlas.png",
+        "webp": "merchant/atlas.webp",
+        "sha256": "1a64d52c03e2daaa2d1d6770a8242bc587edda70505bc8c884dc687fceccc900",
+        "columns": 4,
+        "rows": 2
+      },
+      "source": {
+        "file": "merchant/source.png",
+        "sha256": "4c87c3d90da707323740d8fab09b075c387d6d44f5a225504e595238ebd99c30"
+      },
+      "portrait": {
+        "file": "merchant/portrait.webp",
+        "sha256": "5aedebafb1274f8c1366f5834055e86d9f123672c8e6ff6edb9681165ef043d3"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "state": "idle0",
+          "file": "merchant/frames/00-idle0.webp",
+          "sha256": "b3ccae0b126d779b7b3780b5152b578e193ee640c3d67ba3212cd17eeeb8b0e6",
+          "bounds": [
+            23,
+            18,
+            105,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 1,
+          "state": "idle1",
+          "file": "merchant/frames/01-idle1.webp",
+          "sha256": "a8310595816dfea069cbfcd7c07668e6f160fbb2ed3d328632064503e76121cc",
+          "bounds": [
+            24,
+            18,
+            106,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 2,
+          "state": "talk",
+          "file": "merchant/frames/02-talk.webp",
+          "sha256": "c911ec8940000d9e3b794e23854cac6df4ea792045d81a3d85ca2624f1683d6f",
+          "bounds": [
+            22,
+            18,
+            115,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 3,
+          "state": "wave",
+          "file": "merchant/frames/03-wave.webp",
+          "sha256": "e6a33bf9a1e325d87c82b4058de892c7e208c8b0fd003e8c60d1b0407637027d",
+          "bounds": [
+            22,
+            18,
+            116,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 4,
+          "state": "offer",
+          "file": "merchant/frames/04-offer.webp",
+          "sha256": "b51553a424668ba2e4efa63339c3477660b85e1e3cac67a8c391eb7a2ddedc4a",
+          "bounds": [
+            22,
+            18,
+            122,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 5,
+          "state": "walk0",
+          "file": "merchant/frames/05-walk0.webp",
+          "sha256": "a503f9f308b03c574a0070e792aa0512b4ed4a4f1b8bad51c35828d5597e78ea",
+          "bounds": [
+            25,
+            19,
+            107,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 6,
+          "state": "walk1",
+          "file": "merchant/frames/06-walk1.webp",
+          "sha256": "a4c83f3a875a918f38d7eb5e7a28f169a53e0559ab59a1ec765f4c0229a2c641",
+          "bounds": [
+            28,
+            22,
+            101,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 7,
+          "state": "bow",
+          "file": "merchant/frames/07-bow.webp",
+          "sha256": "13dd72af4848676cd80bf492dab74c84fa28531e92e3550726338f5d69c2d5a9",
+          "bounds": [
+            22,
+            27,
+            105,
+            117
+          ],
+          "support_y": 116
+        }
+      ],
+      "validation": {
+        "nonempty": 8,
+        "unique": 8,
+        "anchor_failures": 0,
+        "pixel_match": true,
+        "engine_tested": false
+      }
+    },
+    {
+      "id": "guard",
+      "display_name": "Guarda Real",
+      "action": "training",
+      "existing_roles": [
+        "decorative palace guard",
+        "Patio de treinamento"
+      ],
+      "scale": 0.4,
+      "atlas": {
+        "png": "guard/atlas.png",
+        "webp": "guard/atlas.webp",
+        "sha256": "c5f0c255c15b1802dfb05247e3bc1a8ff938f2307b011dd358f693322ba26d80",
+        "columns": 4,
+        "rows": 2
+      },
+      "source": {
+        "file": "guard/source.png",
+        "sha256": "bd242fa139f631ea4ca53ef476bccd8c9111171d04d7fef8a63514dc648d7acb"
+      },
+      "portrait": {
+        "file": "guard/portrait.webp",
+        "sha256": "39dd9d0f35922bc49b7b7461ef38617a545721d1de084b54fbc1193d79977246"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "state": "idle0",
+          "file": "guard/frames/00-idle0.webp",
+          "sha256": "2a515eaeb75df91499e751f3f564f7e09a2e96df8029899713838afd0597d08e",
+          "bounds": [
+            20,
+            7,
+            102,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 1,
+          "state": "alert",
+          "file": "guard/frames/01-alert.webp",
+          "sha256": "5607f52e01a43234bc8b6d4004f792c439b3cfcec41b792c86fcf7a6a77d19f6",
+          "bounds": [
+            22,
+            9,
+            104,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 2,
+          "state": "salute",
+          "file": "guard/frames/02-salute.webp",
+          "sha256": "af099c32af787d1ef1d25dc065167286f7ac6007a7cef1ab722fe2e725b806ad",
+          "bounds": [
+            21,
+            9,
+            104,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 3,
+          "state": "point",
+          "file": "guard/frames/03-point.webp",
+          "sha256": "f56b9b9d664f4e516d26cbb296e8ec5e8f511ce2aac4cd95e760da6db78ab272",
+          "bounds": [
+            21,
+            9,
+            120,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 4,
+          "state": "walk0",
+          "file": "guard/frames/04-walk0.webp",
+          "sha256": "570996cd7411b3fb5da3a44761cf665522af38192af7e5bf390c149f9ce52df7",
+          "bounds": [
+            22,
+            5,
+            102,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 5,
+          "state": "walk1",
+          "file": "guard/frames/05-walk1.webp",
+          "sha256": "df80c5a5721f02f20be0818bb1341c43a5c338f0aba7f76f8e365d489e06ee3a",
+          "bounds": [
+            22,
+            7,
+            102,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 6,
+          "state": "rest",
+          "file": "guard/frames/06-rest.webp",
+          "sha256": "7a8f11ae194201c13f7a49e5c5eed9afb7defeb07606afabf938500e86f90b7d",
+          "bounds": [
+            20,
+            5,
+            101,
+            117
+          ],
+          "support_y": 116
+        },
+        {
+          "index": 7,
+          "state": "idle1",
+          "file": "guard/frames/07-idle1.webp",
+          "sha256": "9b97a5c17823226359deb5e18ab92c835472d9090f2d139ee503a0a2ad78e372",
+          "bounds": [
+            22,
+            5,
+            100,
+            117
+          ],
+          "support_y": 116
+        }
+      ],
+      "validation": {
+        "nonempty": 8,
+        "unique": 8,
+        "anchor_failures": 0,
+        "pixel_match": true,
+        "engine_tested": false
+      }
+    }
+  ],
+  "scope": "two reference-grounded support NPCs; no new game mechanics"
+}

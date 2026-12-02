@@ -4,8 +4,15 @@ on:
     branches: ['codex/v1.1-raposa-gelado']
     paths:
       - '.github/workflows/export-v11-integration.yml'
+      - 'index.html'
       - 'hall-v110.js'
       - 'hall-v110.css'
+      - 'tools/export-v11-runtime.cjs'
+      - 'assets/v1.1/hall/**'
+      - 'assets/v1.1/rooms/**'
+      - 'assets/v1.1/npcs/**'
+      - 'assets/v1.1/release-sprites.json'
+      - 'assets/v1.1/sprites/**/*runtime-launch-v1/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,11 +25,7 @@ jobs:
       - name: Export actual game runtime without historical art candidates
         run: |
           set -euo pipefail
-          mkdir -p /tmp/prince-runtime
-          cp ./*.js ./*.html ./*.css ./*.json ./*.webmanifest /tmp/prince-runtime/
-          cp -a icons /tmp/prince-runtime/
-          mkdir -p /tmp/prince-runtime/assets
-          find assets -mindepth 1 -maxdepth 1 ! -name v1.1 -exec cp -a {} /tmp/prince-runtime/assets/ \;
+          node tools/export-v11-runtime.cjs /tmp/prince-runtime
           printf '%s\n' "$GITHUB_SHA" > /tmp/prince-runtime/SOURCE-COMMIT.txt
           node --check hall-v110.js
       - uses: actions/upload-artifact@v4

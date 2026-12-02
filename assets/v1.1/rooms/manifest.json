@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source": "Quarto Real R3",
+  "rooms": [
+    {
+      "id": "profile",
+      "title": "Quarto Real",
+      "action": "profile",
+      "purpose": "Perfil e titulos do jogador",
+      "layers": [
+        {
+          "file": "profile/background.webp",
+          "sha256": "09fff0c4ec70390143bb7ceba8b8449b83dab34a1e16975acb3a1c88a2b1d255",
+          "bytes": 1034290,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "profile/foreground.webp",
+          "sha256": "63763abd062736fbc7945ab0fd41548275f3664e4aea9d56b009c36c523e85c0",
+          "bytes": 76658,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "profile/middle.webp",
+          "sha256": "0f861e00ea12699b510c0ffa4b6aabc9edf1bf4536359ac39670abc8f4428a59",
+          "bytes": 239696,
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_candidate_aligned_layers_pending_art_review_and_engine_integration",
+      "source": "R3 reference painting; registered pixel extraction and provisional underpainting",
+      "parallax_approved": false
+    }
+  ]
+}

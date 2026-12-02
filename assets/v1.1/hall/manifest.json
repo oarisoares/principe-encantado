@@ -1,0 +1,593 @@
+{
+  "schema_version": 2,
+  "status": "R4_continuous_architecture_candidate_pending_visual_approval",
+  "source": "R4 single continuous panoramic painting mapped to original 14 actions; floor reconstructed from original clean texture; five stateful apertures derived from R4 and original realm art. No foreground railing.",
+  "layout": "layout.json",
+  "layout_sha256": "1df30b24c3326cb0cdec474d05fb61e83a41883b7953e8bb001713518df52bc9",
+  "assets": [
+    {
+      "file": "effects/castle-teleport.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "15b5250e2991bb16ba6c6a360ac5af14a967944da773efa097d83af6c248b76e",
+      "bytes": 22148
+    },
+    {
+      "file": "effects/castle-vortex.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "389ef376841f3bd5f7532e71afc672cfdec8207f1280002ec892dee0bdff2216",
+      "bytes": 31036
+    },
+    {
+      "file": "effects/celestial-teleport.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "836b8b568455163dd90bc3a0540dddf476ccbdc92b5acffc18a2ce9986649f3c",
+      "bytes": 24004
+    },
+    {
+      "file": "effects/celestial-vortex.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "63cc2b61a39853806165da35ab4bc9f079476bcdcebb8f881af69993f7086864",
+      "bytes": 31986
+    },
+    {
+      "file": "effects/desert-teleport.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "fd31bf3979e39e9baa30e3bdcd88587b72feb25561657650ac052717ab09e456",
+      "bytes": 23386
+    },
+    {
+      "file": "effects/desert-vortex.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "ad2f5a893df6bf752cba83e9aea83cd9b01883a8acd6d3f0297b592a8ec2d6fb",
+      "bytes": 31764
+    },
+    {
+      "file": "effects/forest-teleport.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "bd0fcbc8aff1b43f1ee0ed77ee4d1fe01f1a970c17c57547d8fa2d74a9840623",
+      "bytes": 24324
+    },
+    {
+      "file": "effects/forest-vortex.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "88a03386f615399f13a05da3f08a888baf66fed30cceccaab8da3690b40fb4d2",
+      "bytes": 32852
+    },
+    {
+      "file": "effects/shadow-teleport.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "16d8eb7f3bdb1ecb06d4c5ca89811f666ff37085a80af4d480f8fc170e9dfbcd",
+      "bytes": 25184
+    },
+    {
+      "file": "effects/shadow-vortex.webp",
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "sha256": "c23ab9223e9284179c3092245e44149109ae5c7c29f89759c09c34cd46f7fb9b",
+      "bytes": 31970
+    },
+    {
+      "file": "entrances/cinema.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/games.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/heroes.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/infinite.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/shop.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/throne.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/training.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/treasure.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "entrances/trophies.webp",
+      "width": 480,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
+      "bytes": 46
+    },
+    {
+      "file": "layers/far-wall.webp",
+      "width": 7858,
+      "height": 720,
+      "mode": "RGB",
+      "sha256": "e3decc95b3a23d4a45592325ad907806c57f96f4348737ad81e490eb513b15d3",
+      "bytes": 5077570
+    },
+    {
+      "file": "layers/foreground.webp",
+      "width": 1,
+      "height": 1,
+      "mode": "RGBA",
+      "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+      "bytes": 34
+    },
+    {
+      "file": "layers/near-architecture.webp",
+      "width": 1,
+      "height": 1,
+      "mode": "RGBA",
+      "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+      "bytes": 34
+    },
+    {
+      "file": "layers/stained-glass.webp",
+      "width": 1,
+      "height": 1,
+      "mode": "RGBA",
+      "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+      "bytes": 34
+    },
+    {
+      "file": "layers/walkway.webp",
+      "width": 1,
+      "height": 1,
+      "mode": "RGBA",
+      "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+      "bytes": 34
+    },
+    {
+      "file": "portals/castle-locked.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "0ba7fed4927f25b609975ea0dec1c6e7739fb786f2048dadeda01f44ae7d1de6",
+      "bytes": 44800
+    },
+    {
+      "file": "portals/castle-open.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "89466836aa667f8e62839ab08f4104cd45f5293ac287dc57fce8854c39646649",
+      "bytes": 50078
+    },
+    {
+      "file": "portals/celestial-locked.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "96cc93c86b05f43de18d2aa13e5604e11891175aa28069dc820f40475d7e0fe4",
+      "bytes": 37928
+    },
+    {
+      "file": "portals/celestial-open.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "49fed518d4dc81b829cbf8c8b512e8336be3f41c29f148822a28839bb0762b6c",
+      "bytes": 54046
+    },
+    {
+      "file": "portals/desert-locked.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "688567f6991f2b4dcf29ae673c01077d3060a61becd7b82bf9daf0fcae525b96",
+      "bytes": 40292
+    },
+    {
+      "file": "portals/desert-open.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "e0e1824c1527951c194e1e82710bf469ca67217fc49446293b0cfbb3bd572f6c",
+      "bytes": 55530
+    },
+    {
+      "file": "portals/forest-locked.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "64f1d559bbfb1373701dbff34ca2d562b8a4c9dbf78be1989ec3f2ee4fdefeea",
+      "bytes": 38192
+    },
+    {
+      "file": "portals/forest-open.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "a3b79df69eeb58b94bee157bd0192d6604526b3f9d7afefaecf9ee6ee9974931",
+      "bytes": 66124
+    },
+    {
+      "file": "portals/shadow-locked.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "911880af86f25585ca4f54fcb3b72f79b7bc816e402524ce3eeb08f0be1b0a0e",
+      "bytes": 44262
+    },
+    {
+      "file": "portals/shadow-open.webp",
+      "width": 408,
+      "height": 408,
+      "mode": "RGBA",
+      "sha256": "670cf212527f5b43a7dbe01fd2094ecef9d2770c2a4a395ed70a3c6cb08c1385",
+      "bytes": 65954
+    },
+    {
+      "file": "tiles/arch_double.webp",
+      "width": 186,
+      "height": 267,
+      "mode": "RGBA",
+      "sha256": "e26be36bf8fe318d40978284a718b1991a00e4f1709d3bc5eeddff2f8517f8c2",
+      "bytes": 70014
+    },
+    {
+      "file": "tiles/arch_single.webp",
+      "width": 119,
+      "height": 267,
+      "mode": "RGBA",
+      "sha256": "fc29da568962f25af44a014d336a622163fb7fe6e871b1e15f84a464737073a9",
+      "bytes": 44856
+    },
+    {
+      "file": "tiles/armor.webp",
+      "width": 89,
+      "height": 158,
+      "mode": "RGBA",
+      "sha256": "b4126f34fd6b06bd8ccef3ac4f4fc2b255be5ab74bba2d28ccb9ca63ecd3fa4b",
+      "bytes": 21364
+    },
+    {
+      "file": "tiles/banner_blue.webp",
+      "width": 97,
+      "height": 160,
+      "mode": "RGBA",
+      "sha256": "6e2c834153a9812dc851d1cb4efabf0361a9d3bdec069ef6185b099bb736cb95",
+      "bytes": 21836
+    },
+    {
+      "file": "tiles/banner_purple.webp",
+      "width": 104,
+      "height": 161,
+      "mode": "RGBA",
+      "sha256": "ae780274cd0afa5d2e2e209722500b5ff0eef49f3071bc980f136194ab676c1b",
+      "bytes": 25872
+    },
+    {
+      "file": "tiles/banner_red.webp",
+      "width": 99,
+      "height": 160,
+      "mode": "RGBA",
+      "sha256": "7b675a0da08cc20ac06f6c84c76810d2cf7dd2bc4646550e5a1659a9eecd46af",
+      "bytes": 22228
+    },
+    {
+      "file": "tiles/banner_swords.webp",
+      "width": 86,
+      "height": 160,
+      "mode": "RGBA",
+      "sha256": "cc1a68b760a29116bf097043697995888f96dcd2f447f7367edba08e3aad1c37",
+      "bytes": 21048
+    },
+    {
+      "file": "tiles/carpet_long.webp",
+      "width": 262,
+      "height": 85,
+      "mode": "RGBA",
+      "sha256": "31b6199767de0fa046792147d2fbd975b5c2a5ed6bf42a44095b706e98a94f44",
+      "bytes": 31902
+    },
+    {
+      "file": "tiles/carpet_red.webp",
+      "width": 232,
+      "height": 100,
+      "mode": "RGBA",
+      "sha256": "f03fa08d1cff2aa3e8362ca682670ba240dd1b304d57f7c33040c0b71f5292fc",
+      "bytes": 34912
+    },
+    {
+      "file": "tiles/chandelier.webp",
+      "width": 144,
+      "height": 141,
+      "mode": "RGBA",
+      "sha256": "2b77c1bf0ffa4576eefed516ff66a4df160883197d5c5092c04156229ebf6d78",
+      "bytes": 30294
+    },
+    {
+      "file": "tiles/chandelier_gold.webp",
+      "width": 122,
+      "height": 139,
+      "mode": "RGBA",
+      "sha256": "31c2efa94a6b087c3f5c1b672f69d717936ec9fdbe0179c9036414ea20c15c22",
+      "bytes": 26408
+    },
+    {
+      "file": "tiles/column_banner.webp",
+      "width": 74,
+      "height": 270,
+      "mode": "RGBA",
+      "sha256": "e05e4d8aa80747cf0903fc98aa6870fd77c4131f4c7bd505d131c22a51907998",
+      "bytes": 28934
+    },
+    {
+      "file": "tiles/column_gold.webp",
+      "width": 80,
+      "height": 271,
+      "mode": "RGBA",
+      "sha256": "f2548aa8691337c7099e1118848c09dafa36cd3193dcc786ef9de5e6106291e5",
+      "bytes": 24540
+    },
+    {
+      "file": "tiles/column_ivy.webp",
+      "width": 86,
+      "height": 270,
+      "mode": "RGBA",
+      "sha256": "91021f462a01439614033da8703a4ef4a92c379ada905ffc5658cc9ebb584e65",
+      "bytes": 36244
+    },
+    {
+      "file": "tiles/column_stone.webp",
+      "width": 75,
+      "height": 270,
+      "mode": "RGBA",
+      "sha256": "fb3e8b993396dce77d238795c69e5930c2180d653f18e60bc22170126ee33eba",
+      "bytes": 22304
+    },
+    {
+      "file": "tiles/crystal_orb.webp",
+      "width": 73,
+      "height": 106,
+      "mode": "RGBA",
+      "sha256": "099db0fbdfa6c26d5fa27ea76ac30e675d4af8de9647af468ee410888c71f8d3",
+      "bytes": 11030
+    },
+    {
+      "file": "tiles/curtain_red.webp",
+      "width": 139,
+      "height": 153,
+      "mode": "RGBA",
+      "sha256": "eef061b36a1afc82ec0c64574b7b597679e2cd6d0b82c16c1b4b1e3557687af1",
+      "bytes": 25746
+    },
+    {
+      "file": "tiles/curtain_royal.webp",
+      "width": 191,
+      "height": 160,
+      "mode": "RGBA",
+      "sha256": "b4a8ed49c94ffebd5a7cec3ca59b8db79a431111feff8f176284175fa99efbc8",
+      "bytes": 41302
+    },
+    {
+      "file": "tiles/door_locked.webp",
+      "width": 118,
+      "height": 174,
+      "mode": "RGBA",
+      "sha256": "d9b2a176f2014e278496e47aa57021071e064ead0095f829e97c7aa3339acae8",
+      "bytes": 34552
+    },
+    {
+      "file": "tiles/door_wood.webp",
+      "width": 128,
+      "height": 168,
+      "mode": "RGBA",
+      "sha256": "3cdcc4c6bdbdbf9652982c219ff78f7d03b6fd427c61da30cfdd261988ab4826",
+      "bytes": 29454
+    },
+    {
+      "file": "tiles/floor_stone.webp",
+      "width": 188,
+      "height": 79,
+      "mode": "RGBA",
+      "sha256": "22c58556f329209990bdcc5ffb8c3b86c8fbaf66470d85b3a4d4708bbcc66446",
+      "bytes": 21692
+    },
+    {
+      "file": "tiles/flower_pot.webp",
+      "width": 119,
+      "height": 165,
+      "mode": "RGBA",
+      "sha256": "8055a90da709f10d696d8908e0d6914eeff468c89fc192ad259d408dfcc01626",
+      "bytes": 26098
+    },
+    {
+      "file": "tiles/ivy.webp",
+      "width": 110,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "9328b9311823b0511153a76bba68000caf26e83deea239b848f53f080e341c06",
+      "bytes": 16582
+    },
+    {
+      "file": "tiles/lantern_gold.webp",
+      "width": 56,
+      "height": 132,
+      "mode": "RGBA",
+      "sha256": "95a5604958feeb52d657f64eabbb8d1433347dcab742959d2112cf9db4a14c93",
+      "bytes": 12064
+    },
+    {
+      "file": "tiles/railing.webp",
+      "width": 197,
+      "height": 116,
+      "mode": "RGBA",
+      "sha256": "ec193bf008dd8a284d93dbc8839e75dbe2f5993726bf296bc5943520f7dbf75d",
+      "bytes": 32168
+    },
+    {
+      "file": "tiles/shield.webp",
+      "width": 72,
+      "height": 143,
+      "mode": "RGBA",
+      "sha256": "e8754b6492007f849797e470848e68f7e1c0a7b8bd63bba3eeb2e51cdcadabf8",
+      "bytes": 12714
+    },
+    {
+      "file": "tiles/stairs.webp",
+      "width": 139,
+      "height": 105,
+      "mode": "RGBA",
+      "sha256": "3c629d53febc4cd25947f69c92e4bf85a705d092d64465f3f42ef1b26a013cd7",
+      "bytes": 21658
+    },
+    {
+      "file": "tiles/swords.webp",
+      "width": 97,
+      "height": 137,
+      "mode": "RGBA",
+      "sha256": "f6cd2fd739c1845bc5958ac71fd83c21c354c4ccab0081f24b9cdb2a69ef3ece",
+      "bytes": 17484
+    },
+    {
+      "file": "tiles/throne.webp",
+      "width": 145,
+      "height": 173,
+      "mode": "RGBA",
+      "sha256": "053a8df0fd35355483fd883419715093604a3e553bdc7b4c81f7c42bac20b345",
+      "bytes": 34150
+    },
+    {
+      "file": "tiles/torch.webp",
+      "width": 52,
+      "height": 131,
+      "mode": "RGBA",
+      "sha256": "9189d4c54e579cc7d906cf1dde9c7c04c77a6dfaa3e43155e44b0b4872e2f621",
+      "bytes": 11098
+    },
+    {
+      "file": "tiles/torch_blue.webp",
+      "width": 54,
+      "height": 131,
+      "mode": "RGBA",
+      "sha256": "6308228780e6a41f0f3b79019ecda35cfb388b9e6d8464c03a951979e5320285",
+      "bytes": 11094
+    },
+    {
+      "file": "tiles/treasure.webp",
+      "width": 97,
+      "height": 93,
+      "mode": "RGBA",
+      "sha256": "41263568c151f027db0982756f8e6abcc32c747974fcf656a60d203ea931615e",
+      "bytes": 14762
+    },
+    {
+      "file": "tiles/wall_gold.webp",
+      "width": 109,
+      "height": 267,
+      "mode": "RGBA",
+      "sha256": "a307d4c0fd3b54607bd15337786dea5306b71fd05e8359dba700a7e985c0b909",
+      "bytes": 40916
+    },
+    {
+      "file": "tiles/wall_plain.webp",
+      "width": 95,
+      "height": 267,
+      "mode": "RGBA",
+      "sha256": "7eeced9a335e8547b00245011d4f878024000ef9ea535f33558043cab509913e",
+      "bytes": 32302
+    },
+    {
+      "file": "tiles/window_castle.webp",
+      "width": 103,
+      "height": 183,
+      "mode": "RGBA",
+      "sha256": "83a2aa5154aa90cba1272305e31cea681b34986a3058bb5a6f00a3ecc55a0183",
+      "bytes": 32886
+    },
+    {
+      "file": "tiles/window_crown.webp",
+      "width": 100,
+      "height": 183,
+      "mode": "RGBA",
+      "sha256": "5555039b6eee187dd0e77ecdd0b66954f9be32efba2462bddfc3834e2c5bf474",
+      "bytes": 34546
+    },
+    {
+      "file": "tiles/window_frog.webp",
+      "width": 160,
+      "height": 189,
+      "mode": "RGBA",
+      "sha256": "9d0c0183797cfb154c3576a777d4dc7f22f3e07267c70462c66072e4f77a9146",
+      "bytes": 56386
+    },
+    {
+      "file": "tiles/window_rose.webp",
+      "width": 106,
+      "height": 183,
+      "mode": "RGBA",
+      "sha256": "8cd718f0e9964a250459466d2bf868979a3ad91d7634ffdff484187da62e3c8b",
+      "bytes": 36224
+    }
+  ],
+  "validation": {
+    "decoded_assets": 72,
+    "world_width": 3929,
+    "ground_y": 300,
+    "entry_count": 14,
+    "foreground_rendered": false,
+    "visual_approval": "pending"
+  }
+}
