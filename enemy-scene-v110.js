@@ -1,20 +1,27 @@
-/* V1.1 castle enemy presentation. The engine remains the source of truth for encounters and hits. */
+/* V1.1 realm enemy presentation. The engine remains the source of truth for encounters and hits. */
 (()=>{
 'use strict';
 const root=new URL('assets/v1.1/',document.currentScript?.src||document.baseURI);
-const roles=Object.freeze({
-  guarda:['enemies/castle/guarda','patrol'],
-  arqueiro:['enemies/castle/arqueiro','archer'],
-  mago:['enemies/castle/mago','patrol'],
-  guardian:['bosses/guardiao-real','guardian']
+const realmSpecs=Object.freeze({
+  castle:{prefix:1,bossFile:'guardiao-real',bossLabel:'guardiao real',bossKind:'guarda'},
+  desert:{prefix:2,bossFile:'mago-da-lua',bossLabel:'mago da lua',bossKind:'mago'},
+  forest:{prefix:3,bossFile:'guardiao-esmeralda',bossLabel:'guardiao esmeralda',bossKind:'mago'}
 });
+// Celestial and Shadow keep the established dedicated renderers, rather than recolors.
+const actorKey=(biome,name)=>biome==='castle'?name:biome+':'+name;
+const roles=Object.freeze(Object.fromEntries(Object.entries(realmSpecs).flatMap(([biome,spec])=>[
+  ...[['guarda','patrol'],['arqueiro','archer'],['mago','contact-mage']].map(([kind,style])=>[actorKey(biome,kind),['enemies/'+biome+'/'+kind,style]]),
+  [actorKey(biome,'guardian'),['bosses/'+spec.bossFile,spec.bossKind==='mago'?'caster':'guardian']]
+])));
 const entries=new Map(), painted=Object.create(null);
-const castle=(tower)=>tower?.biome==='castle'&&['1-1','1-2','1-3'].includes(tower.id)&&!tower.training&&!tower.infinite;
-const royal=(name)=>typeof name==='string'&&name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()==='guardiao real';
+const normalize=(name)=>typeof name==='string'?name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim():'';
 function role(tower,e){
-  if(!castle(tower)||!e)return null;
-  if(e.boss)return tower.id==='1-3'&&tower.boss?.kind==='guarda'&&royal(tower.boss.name)&&e.kind==='guarda'&&royal(e.name)?'guardian':null;
-  return ['guarda','arqueiro','mago'].includes(e.kind)?e.kind:null;
+  const realm=tower?.biome;
+  if(!e||!Object.prototype.hasOwnProperty.call(realmSpecs,realm)||tower.training||tower.infinite)return null;
+  const spec=realmSpecs[realm],last=spec.prefix+'-3';
+  if(![spec.prefix+'-1',spec.prefix+'-2',last].includes(tower.id))return null;
+  if(e.boss)return tower.id===last&&tower.boss?.kind===spec.bossKind&&normalize(tower.boss.name)===spec.bossLabel&&e.kind===spec.bossKind&&normalize(e.name)===spec.bossLabel?actorKey(realm,'guardian'):null;
+  return ['guarda','arqueiro','mago'].includes(e.kind)?actorKey(realm,e.kind):null;
 }
 function load(key){
   if(entries.has(key))return entries.get(key);
@@ -34,11 +41,16 @@ function pose(key,e,t){
     if(e.aim>0)return 4;
     if(e.shotAnim>0)return 5;
   }
-  // Guardian Royal and normal mages have no separate cast/charge state in Castle.
-  // Never fabricate an attack animation from a timer not tied to a game event.
+  if(style==='caster'){
+    if(e.magicCharge>0)return 4;
+    if(e.shotAnim>0)return 5;
+  }
+  // A normal mage has contact only; skip the idle/walk cells that imitate a cast.
+  if(style==='contact-mage')return e.speed>0?2+phase(t,e.id,7,3):0;
+  // No spurious charge on the contact-only Royal Guardian.
   if(!(e.speed>0))return phase(t,e.id,3,2);
   const count=style==='patrol'?4:2;
-  return 2+phase(t,e.id,style==='guardian'?5:7,count);
+  return 2+phase(t,e.id,style==='guardian'||style==='caster'?5:7,count);
 }
 function draw(ctx,tower,e,t,x,y,w,h){
   const key=role(tower,e);

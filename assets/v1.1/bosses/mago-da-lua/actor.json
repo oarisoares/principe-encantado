@@ -1,0 +1,120 @@
+{
+  "biome": "desert",
+  "name": "MAGO DA LUA",
+  "kind": "mago",
+  "hp_reference": 4,
+  "attack_support": "charge and horizontal spell; projectile separate",
+  "design_status": "adapted_candidate",
+  "physical_values_unchanged": true,
+  "cell_size": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frames": [
+    {
+      "index": 0,
+      "state": "idle0",
+      "file": "frames/00-idle0.webp",
+      "bbox": [
+        14,
+        6,
+        114,
+        117
+      ],
+      "sha256": "7a464be502168d1950911eda9f248ef3bdeb1cd300f22738a413175ae9d23842"
+    },
+    {
+      "index": 1,
+      "state": "idle1",
+      "file": "frames/01-idle1.webp",
+      "bbox": [
+        11,
+        8,
+        116,
+        117
+      ],
+      "sha256": "5c0d6b3a9f1751963951a133f987a5cb2cf7265a94233166c1e12e05c748a0f4"
+    },
+    {
+      "index": 2,
+      "state": "walk0",
+      "file": "frames/02-walk0.webp",
+      "bbox": [
+        11,
+        4,
+        117,
+        117
+      ],
+      "sha256": "9d7d1412023105b9fad1211f9269d1af82bd2a69f714b570b5e7ec68c1178dbc"
+    },
+    {
+      "index": 3,
+      "state": "walk1",
+      "file": "frames/03-walk1.webp",
+      "bbox": [
+        11,
+        4,
+        117,
+        117
+      ],
+      "sha256": "9011064f0a39751d8f65dc44b1e738a1c6d6d397e0eddc5d944295983409c9fd"
+    },
+    {
+      "index": 4,
+      "state": "anticipate",
+      "file": "frames/04-anticipate.webp",
+      "bbox": [
+        11,
+        10,
+        116,
+        117
+      ],
+      "sha256": "101f7c17852d9af58d812755b4d8964cb93fa32b70230f96e13091d7dfbf8b6b"
+    },
+    {
+      "index": 5,
+      "state": "attack",
+      "file": "frames/05-attack.webp",
+      "bbox": [
+        9,
+        5,
+        118,
+        117
+      ],
+      "sha256": "7cd2ce45010429384510bbe0a6dca426172c42b94c715cfa0291e234f8e036d5"
+    },
+    {
+      "index": 6,
+      "state": "hurt",
+      "file": "frames/06-hurt.webp",
+      "bbox": [
+        9,
+        4,
+        119,
+        117
+      ],
+      "sha256": "28d6671759b86742f7f0d82c6ec5924394c5e8391427cb4c233c216ed1595750"
+    },
+    {
+      "index": 7,
+      "state": "defeat",
+      "file": "frames/07-defeat.webp",
+      "bbox": [
+        15,
+        5,
+        113,
+        117
+      ],
+      "sha256": "4a4aeeacd4b972e9d0f09d8ab4716b3f3c5a5b2571922bc1ad1b0ffd02835ebd"
+    }
+  ],
+  "atlas": "atlas.webp",
+  "portrait": "portrait.webp",
+  "engine_tested": false
+}

@@ -33,7 +33,8 @@ for(const [i,biome] of ['castle','desert','forest','celestial','shadow'].entries
   for(const stage of [1,2,3])for(const file of ['far.webp','middle.webp','foreground.webp','layout.json','cover.webp'])copy(biomeRoot+'towers/'+(i+1)+'-'+stage+'/'+file);
   copy(biomeRoot+'tiles/atlas.webp');
 }
-for(const folder of ['enemies/castle/guarda','enemies/castle/arqueiro','enemies/castle/mago','bosses/guardiao-real']) copy(base+folder+'/atlas.webp');
+for(const biome of ['castle','desert','forest'])for(const role of ['guarda','arqueiro','mago'])copy(base+'enemies/'+biome+'/'+role+'/atlas.webp');
+for(const boss of ['guardiao-real','mago-da-lua','guardiao-esmeralda'])copy(base+'bosses/'+boss+'/atlas.webp');
 copy(base+'rewards/effects/collect/atlas.webp');
 for(const icon of ['back','settings'])copy(base+'ui/icons/'+icon+'.svg');
 const release=read(base+'release-sprites.json');

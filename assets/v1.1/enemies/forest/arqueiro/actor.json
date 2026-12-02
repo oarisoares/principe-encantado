@@ -1,0 +1,119 @@
+{
+  "biome": "forest",
+  "kind": "arqueiro",
+  "source": "original-enemy.png",
+  "attack_support": "arrow",
+  "design_status": "adapted_candidate",
+  "spawn_rule": "castle spawns guards only; unused castle archer/mage retained as assets, not spawned automatically",
+  "cell_size": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frames": [
+    {
+      "index": 0,
+      "state": "idle0",
+      "file": "frames/00-idle0.webp",
+      "bbox": [
+        12,
+        6,
+        115,
+        117
+      ],
+      "sha256": "b6375e261a1c513f8c5273dbc3e9eb8d59be65fd6fb5d4d1f838b46c33152811"
+    },
+    {
+      "index": 1,
+      "state": "idle1",
+      "file": "frames/01-idle1.webp",
+      "bbox": [
+        12,
+        8,
+        115,
+        117
+      ],
+      "sha256": "e428e2c1b66f80792a7cf379cdba698e9052662d30cb6d5ecc40518bda0b4be4"
+    },
+    {
+      "index": 2,
+      "state": "walk0",
+      "file": "frames/02-walk0.webp",
+      "bbox": [
+        12,
+        4,
+        115,
+        117
+      ],
+      "sha256": "7ee07b731ab5846b675224f915476528e55f87737d4e3be638ec4271a2df628d"
+    },
+    {
+      "index": 3,
+      "state": "walk1",
+      "file": "frames/03-walk1.webp",
+      "bbox": [
+        12,
+        4,
+        115,
+        117
+      ],
+      "sha256": "d0ee519f51fc06a144f8bee0dec4b336e5de3723ca176da103e69fa0e0010cb1"
+    },
+    {
+      "index": 4,
+      "state": "aim",
+      "file": "frames/04-aim.webp",
+      "bbox": [
+        11,
+        4,
+        117,
+        117
+      ],
+      "sha256": "610936496ac4883a64df89e340771391373091b9d46775c71ebac553488ee52b"
+    },
+    {
+      "index": 5,
+      "state": "release",
+      "file": "frames/05-release.webp",
+      "bbox": [
+        12,
+        4,
+        115,
+        117
+      ],
+      "sha256": "2e6cd60b7b353090d928c04b86f865181ac0b90c291922ce2e97dd9600cce1d9"
+    },
+    {
+      "index": 6,
+      "state": "hurt",
+      "file": "frames/06-hurt.webp",
+      "bbox": [
+        15,
+        4,
+        112,
+        117
+      ],
+      "sha256": "371afc45db6b72bf823a1ce15e4163d9c95101823a4131b94b26322018bc808b"
+    },
+    {
+      "index": 7,
+      "state": "defeat",
+      "file": "frames/07-defeat.webp",
+      "bbox": [
+        8,
+        4,
+        119,
+        117
+      ],
+      "sha256": "2426ab7f6739971c1c0a88e373f8782407523edf423903ef17fd315d225a1b84"
+    }
+  ],
+  "atlas": "atlas.webp",
+  "portrait": "portrait.webp",
+  "engine_tested": false
+}

@@ -1,0 +1,120 @@
+{
+  "biome": "forest",
+  "name": "GUARDIÃO ESMERALDA",
+  "kind": "mago",
+  "hp_reference": 5,
+  "attack_support": "charge and horizontal spell; projectile separate",
+  "design_status": "adapted_candidate",
+  "physical_values_unchanged": true,
+  "cell_size": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frames": [
+    {
+      "index": 0,
+      "state": "idle0",
+      "file": "frames/00-idle0.webp",
+      "bbox": [
+        13,
+        6,
+        114,
+        117
+      ],
+      "sha256": "7f382e942265160ceacb1abe56ab20d5c051998e436fcee3ad932c94d3470433"
+    },
+    {
+      "index": 1,
+      "state": "idle1",
+      "file": "frames/01-idle1.webp",
+      "bbox": [
+        11,
+        8,
+        117,
+        117
+      ],
+      "sha256": "48cfdca84a1cf771190929ec893498eb4bdd3c0d3faaf2602ebd4a91f1611561"
+    },
+    {
+      "index": 2,
+      "state": "walk0",
+      "file": "frames/02-walk0.webp",
+      "bbox": [
+        10,
+        4,
+        117,
+        117
+      ],
+      "sha256": "3252ebd8a4e14b7ce054a3ef20777a01b21acee7e4b712d4d3ffee5598598945"
+    },
+    {
+      "index": 3,
+      "state": "walk1",
+      "file": "frames/03-walk1.webp",
+      "bbox": [
+        10,
+        4,
+        117,
+        117
+      ],
+      "sha256": "2220954732b17b099f39df22732386bc68d5d8e800d399175726efab7b55f5d8"
+    },
+    {
+      "index": 4,
+      "state": "anticipate",
+      "file": "frames/04-anticipate.webp",
+      "bbox": [
+        11,
+        10,
+        117,
+        117
+      ],
+      "sha256": "6785baff77b9ddd52c23ebc7959fb7af3da726981fe14805ff117fdd874ad29c"
+    },
+    {
+      "index": 5,
+      "state": "attack",
+      "file": "frames/05-attack.webp",
+      "bbox": [
+        9,
+        5,
+        119,
+        117
+      ],
+      "sha256": "e6fb1cf3a1381816daebb9c330ab984e025391fdc406eac7092a4f35ac1c1284"
+    },
+    {
+      "index": 6,
+      "state": "hurt",
+      "file": "frames/06-hurt.webp",
+      "bbox": [
+        11,
+        4,
+        116,
+        117
+      ],
+      "sha256": "0b73d4373e237f91bb0e44a12c610a7492f09df461255385a9120023f31f6b0d"
+    },
+    {
+      "index": 7,
+      "state": "defeat",
+      "file": "frames/07-defeat.webp",
+      "bbox": [
+        15,
+        5,
+        113,
+        117
+      ],
+      "sha256": "a2ad4b3db0acc5380bb96cf9c00dc5c293023b6df1e74300da6e5e18fe838928"
+    }
+  ],
+  "atlas": "atlas.webp",
+  "portrait": "portrait.webp",
+  "engine_tested": false
+}

@@ -643,3 +643,9 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - A coleta mantém seu som, incremento, missão e partículas existentes; adiciona no máximo um anel dourado por vez quando o asset está carregado e movimento reduzido está desativado. Em 404/visual reduzido fica o efeito antigo. Teste da colisão real de moeda resultou em 1 moeda, 1 item no mapa e 1 coração nos três cenários, com anel somente em modo normal.
 - Dois SVGs verificados (Ajustes e Voltar) foram ligados às ações existentes com alt vazio e rótulo de botão preservado. Carregamento malsucedido mantém ícone antigo, teclado e toque. Teste desktop/mobile reaprovou as sete telas e teclado do fallback. Sem substituir protótipos, atingir ações globais ou alterar economia.
 - Os demais efeitos e a substituição ampla de UI não foram promovidos: cinco atlas R1 apresentam a mesma silhueta só recolorida; as 20 telas de protótipo são demonstradores com dados fictícios.
+
+### 05.6/05.7 Inimigos e chefões: expansão revisada
+
+- Novos atlas verificados e integrados nos Reinos das Areias e da Floresta, além do Castelo já integrado. Celestial e Sombras mantêm o visual próprio que o jogo já usava: os candidatos alteravam silhuetas e sinais de ataque e não foram promovidos.
+- Testes controlados no motor em desktop e mobile emulado: assinaturas de surgimento nas 15 torres preservadas; quatro arqueiros efetivamente dispararam; quatro chefes mágicos carregaram e dispararam; HP 3/4/5/5/6 dos cinco chefes preservados. Frames de preparo/disparo de Areias e Floresta agora seguem os eventos reais. Sem JS/404 dos pacotes.
+- Mantém colisão/dano/física originais. Separação visual dos rótulos do portal e chefão em auditoria seguinte. Combate manual completo até vencer todos e teste em celulares físicos seguem como validação de lançamento.
