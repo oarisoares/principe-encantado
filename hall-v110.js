@@ -5,6 +5,7 @@
 const legacy=window.PrinceHall;
 if(!legacy)throw Error('PrinceHall legacy renderer missing');
 const BASE='assets/v1.1/hall/';
+const ART_REV='hall-r5-14';
 const releaseBase='assets/v1.1/';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const verbs={'ward:shop':'Entrar na loja',daily:'Receber recompensa',story:'Assistir',collection:'Ver conquistas',profile:'Meu perfil','ward:characters':'Visitar heróis',training:'Treinar',infinite:'Entrar na torre infinita',minigames:'Jogar'};
@@ -12,14 +13,14 @@ const images=new Map();let last=null,session=null,prepared=null;
 function img(url){
  if(images.has(url))return images.get(url);
  const promise=new Promise((resolve,reject)=>{const im=new Image(),timer=setTimeout(()=>reject(Error('Tempo de carregamento: '+url)),12000);
- im.onload=()=>{clearTimeout(timer);resolve(im)};im.onerror=()=>{clearTimeout(timer);reject(Error('Asset indisponível: '+url))};im.src=url;});
+ im.onload=()=>{clearTimeout(timer);resolve(im)};im.onerror=()=>{clearTimeout(timer);reject(Error('Asset indisponível: '+url))};im.src=url.startsWith(BASE)?url+'?v='+ART_REV:url;});
  images.set(url,promise);promise.catch(()=>{if(images.get(url)===promise)images.delete(url)});return promise;
 }
 async function json(url){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return await r.json()}finally{clearTimeout(timer)}}
 function load(){
  if(prepared)return prepared;
  prepared=(async()=>{
-  const layout=await json(BASE+'layout.json'),c=layout.coordinate_system;
+  const layout=await json(BASE+'layout.json?v='+ART_REV),c=layout.coordinate_system;
   if(layout.schema_version!==2||c.logical_height!==360||c.ground_y!==300||(!Number.isInteger(c.world_width)||c.world_width<1400||c.world_width>4400)||layout.layers.length!==5||layout.rooms.length!==14)throw Error('Layout incompatível');
   if(layout.rooms.some((r,i)=>!Number.isFinite(r.x)||r.x-r.anchor[0]<0||r.x-r.anchor[0]+r.draw_width>c.world_width||(i>0&&r.x-layout.rooms[i-1].x<Math.max(r.interaction_radius+layout.rooms[i-1].interaction_radius,(r.draw_width+layout.rooms[i-1].draw_width)/2))))throw Error('Entradas incompatíveis');
   const paths=[...layout.layers.map(x=>x.asset),...layout.rooms.flatMap(r=>r.kind==='realm'?[r.open_asset,r.locked_asset,r.active_effect,r.teleport_effect]:[r.entry_asset])];
@@ -116,6 +117,38 @@ function start(s,data,hero){
   const start=offset+Math.floor((scroll-offset)/l.width)*l.width;
   for(let xx=start;xx<scroll+view+l.width;xx+=l.width)c.drawImage(im,xx-scroll,l.y,l.width,l.height);
  }
+function drawRealmSurround(px,r){
+ const outline=(l,h,b)=>{c.beginPath();c.moveTo(px-l,b);c.lineTo(px-l,184);c.bezierCurveTo(px-l,165,px-l*.58,h,px,h);c.bezierCurveTo(px+l*.58,h,px+l,165,px+l,184);c.lineTo(px+l,b);c.closePath()};
+ if(!r.aperture?.points?.length)return;
+ const points=r.aperture.points,xs=points.map(([x])=>x),ys=points.map(([,y])=>y);
+ const low=Math.min(...xs),high=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+ const sw=(high-low)/107.767,sh=(bottom-top)/99.639;
+ const hues={castle:['#a56851','#dcad72'],desert:['#ab7850','#ecc987'],forest:['#53634c','#b7bb79'],celestial:['#716499','#d3beeb'],shadow:['#62476c','#bc8fae']};
+ const [stone,metal]=hues[r.theme]||hues.castle;
+ c.save();
+ c.translate(px*(1-sw)+(high+low)/2+.4085*sw,bottom-252.347*sh);
+ c.scale(sw,sh);
+ c.shadowColor='#21142694';c.shadowBlur=9;c.shadowOffsetY=4;
+ const body=c.createLinearGradient(px-70,0,px+70,0);
+ ['#573449','#9b614d','#7a4a59',stone,'#523145'].forEach((v,i)=>body.addColorStop(i/4,v));
+ c.fillStyle=body;outline(68,130,290);c.fill();c.shadowBlur=0;c.shadowOffsetY=0;
+ c.strokeStyle='#3d2639';c.lineWidth=2;c.stroke();
+ for(const [a,b] of [[-68,-53],[53,68]]){
+   for(let y=192;y<283;y+=18){c.strokeStyle='#4d3042';c.lineWidth=1;c.beginPath();c.moveTo(px+a,y);c.lineTo(px+b,y);c.stroke();
+   c.strokeStyle='#c28d69';c.beginPath();c.moveTo(px+a+1,y+1.5);c.lineTo(px+b-1,y+1.5);c.stroke();}
+ }
+ const brass=c.createLinearGradient(0,132,0,194);
+ brass.addColorStop(0,'#f3d28b');brass.addColorStop(.35,'#b77b4a');brass.addColorStop(.65,metal);brass.addColorStop(1,'#613635');
+ outline(59,145,253);c.strokeStyle='#4f302d';c.lineWidth=9;c.stroke();c.strokeStyle=brass;c.lineWidth=5;c.stroke();
+ c.fillStyle='#3d2b3f';c.beginPath();c.moveTo(px-54,250);c.lineTo(px+54,250);c.lineTo(px+59,270);c.lineTo(px-59,270);c.closePath();c.fill(); c.fillStyle='#a87766';c.fillRect(px-56,257,112,2); c.fillStyle='#735060';c.fillRect(px-57,259,114,9); c.beginPath();c.moveTo(px-15,146);c.quadraticCurveTo(px,140,px+15,146);c.quadraticCurveTo(px+13,156,px,161);c.quadraticCurveTo(px-13,156,px-15,146);c.closePath();c.fillStyle='#473045';c.fill();c.lineWidth=2;c.strokeStyle=metal;c.stroke();c.fillStyle='#ffeaba';c.beginPath();c.moveTo(px,145);c.lineTo(px+3,151);c.lineTo(px,155);c.lineTo(px-3,151);c.closePath();c.fill();
+ for(let i=0;i<3;i++){
+  const w=61+i*5, y=269+i*10;
+  c.fillStyle=['#875662','#6a4557','#583a50'][i];c.fillRect(px-w,y,w*2,9);
+  c.fillStyle='#bc8d75';c.fillRect(px-w,y,w*2,1.5);
+  c.fillStyle='#38243a';c.fillRect(px-w,y+8,w*2,1);
+ }
+ c.restore()
+}
  function text(value,x,y,size,color='#fff0cc'){c.font='600 '+size+'px Georgia';c.textAlign='center';c.fillStyle=color;c.fillText(value,x,y)}
  function atlas(im,index,px,py,size,flip){
   if(!im)return false;c.save();c.translate(px,py);if(flip)c.scale(-1,1);
@@ -131,11 +164,12 @@ function start(s,data,hero){
   for(const r of rooms){
    if(r.x<cam-170||r.x>cam+view+170)continue;
    const px=r.x-cam,path=r.kind==='realm'?(r.locked?r.locked_asset:r.open_asset):r.entry_asset;
+   if(r.kind==='realm')drawRealmSurround(px,r);
    const [ax,ay]=r.anchor;c.drawImage(map.get(path),px-ax,ground-ay,r.draw_width,r.draw_height);
    if(r.kind==='realm'&&!r.locked){
     const fx=map.get(r.active_effect);c.save();const a=r.aperture;let size=114;if(a&&Array.isArray(a.points)&&a.points.length>=3){c.beginPath();a.points.forEach(([dx,dy],i)=>i?c.lineTo(px+dx,dy):c.moveTo(px+dx,dy));c.closePath();c.clip();c.translate(px+a.center_x,a.center_y);size=a.effect_size;}else c.translate(px,ground-85);c.globalAlpha=.38+.13*Math.sin(t*2.5);c.rotate(t*.19);c.drawImage(fx,-size/2,-size/2,size,size);c.restore();
    }
-   c.save();c.shadowColor='#0a0815';c.shadowBlur=4;c.fillStyle='#25192df2';const plaqueWidth=Math.min(172,Math.max(110,view-10));c.fillRect(px-plaqueWidth/2,ground-220,plaqueWidth,24);c.strokeStyle=near===r?'#ffe5a4':'#b59263';c.lineWidth=1;c.strokeRect(px-plaqueWidth/2,ground-220,plaqueWidth,24);c.font='600 12px Georgia';const fontSize=Math.min(12,12*(plaqueWidth-8)/Math.max(1,c.measureText(r.title).width));text(r.title,px,ground-205,fontSize);c.restore();
+   c.save();c.shadowColor='#0a0815';c.shadowBlur=4;c.fillStyle='#25192df2';const plaqueWidth=Math.min(135,view-10);c.fillRect(px-plaqueWidth/2,ground-193,plaqueWidth,18);c.strokeStyle=near===r?'#ffe5a4':'#b59263';c.lineWidth=1;c.strokeRect(px-plaqueWidth/2,ground-193,plaqueWidth,18);c.font='600 10px Georgia';const fontSize=Math.min(10,10*(plaqueWidth-8)/Math.max(1,c.measureText(r.title).width));text(r.title,px,ground-181,fontSize);c.restore();
   }
   npcDrawn=0;
   drawNPC('merchant',rooms[0].x+88,-1,Math.abs(x-rooms[0].x)<115?(Math.floor(t*2)%2?3:2):Math.floor(t*2)%2);

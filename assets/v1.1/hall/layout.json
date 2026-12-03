@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "R4_continuous_architecture_candidate_pending_visual_approval",
+  "status": "R5_hall_14_entries",
   "coordinate_system": {
     "logical_height": 360,
     "ground_y": 300,
@@ -264,7 +264,7 @@
             152.976
           ],
           [
-            0.0,
+            0,
             152.708
           ],
           [
@@ -398,7 +398,7 @@
             166.991
           ],
           [
-            0.0,
+            0,
             166.787
           ],
           [
@@ -532,7 +532,7 @@
             166.991
           ],
           [
-            0.0,
+            0,
             166.787
           ],
           [
@@ -588,7 +588,7 @@
             256.679
           ]
         ],
-        "center_x": 0.0,
+        "center_x": 0,
         "center_y": 211.75,
         "effect_size": 87.875
       }
@@ -666,7 +666,7 @@
             166.991
           ],
           [
-            0.0,
+            0,
             166.787
           ],
           [
@@ -800,7 +800,7 @@
             166.991
           ],
           [
-            0.0,
+            0,
             166.787
           ],
           [
@@ -856,7 +856,7 @@
             256.679
           ]
         ],
-        "center_x": 6.0,
+        "center_x": 6,
         "center_y": 211.75,
         "effect_size": 87.875
       }

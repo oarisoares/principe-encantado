@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "status": "R4_continuous_architecture_candidate_pending_visual_approval",
-  "source": "R4 single continuous panoramic painting mapped to original 14 actions; floor reconstructed from original clean texture; five stateful apertures derived from R4 and original realm art. No foreground railing.",
+  "status": "R5_hall_14_entries",
+  "source": "Salão R5: panorama modular contínuo alinhado à escala aprovada, nove portas distintas e cinco portais com molduras de tema.",
   "layout": "layout.json",
-  "layout_sha256": "1df30b24c3326cb0cdec474d05fb61e83a41883b7953e8bb001713518df52bc9",
+  "layout_sha256": "9dc19ec309e846673b799f9bb7e91c3cb1f770cb1d6d492481e163e860c0ae31",
   "assets": [
     {
       "file": "effects/castle-teleport.webp",
@@ -90,80 +90,80 @@
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "9e9ae0433844498ac27e63ea72d187219b3e8118b8fa38d74a4f2b655dc25479",
+      "bytes": 44546
     },
     {
       "file": "entrances/games.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "0b5be53995c11f565bc9449727eb981ce130eb85c667b46fd71b7b02417be4d1",
+      "bytes": 44350
     },
     {
       "file": "entrances/heroes.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "59c29017fa4b5c6b92245efee7f66d61de42162dedee1826412ef122a64ec829",
+      "bytes": 51012
     },
     {
       "file": "entrances/infinite.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "f28c076323032ad7bbb6a7949f89bf1a0226baef69fb9ce5744ba4d6dfdbbc47",
+      "bytes": 44502
     },
     {
       "file": "entrances/shop.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "3bd4dcb02c443346959f23f8b80eb04cb6d0d0a4bdd1cefb8a6f82711b5a29c2",
+      "bytes": 49206
     },
     {
       "file": "entrances/throne.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "75e7de5e99480841fd19594160d402aab598d93a41ea592f4f615f39cc13e0a7",
+      "bytes": 49950
     },
     {
       "file": "entrances/training.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "83171bd9baa97f20cf1b6f8627ab958fa96f6e76183f54f5f29331b338a22488",
+      "bytes": 54678
     },
     {
       "file": "entrances/treasure.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "33c3c7d0fbe09f4ee2873cb31d1c73351c3e05a5112c6d8b720fdfc3e7a9bb49",
+      "bytes": 44646
     },
     {
       "file": "entrances/trophies.webp",
       "width": 480,
       "height": 408,
       "mode": "RGBA",
-      "sha256": "c7101c3bf83935349d5f74e8a8763935a8267093343b9dff992f0e9651b8e5f3",
-      "bytes": 46
+      "sha256": "581b846f737f4e66cc106f4dff704d64ec646b6c7d582dabefea7747ebe7e539",
+      "bytes": 50946
     },
     {
       "file": "layers/far-wall.webp",
       "width": 7858,
       "height": 720,
       "mode": "RGB",
-      "sha256": "e3decc95b3a23d4a45592325ad907806c57f96f4348737ad81e490eb513b15d3",
-      "bytes": 5077570
+      "sha256": "78023471edc91f6a230e4f9b5b4ad891844e6282f883be84c4f28bcd9b37d4ca",
+      "bytes": 1189118
     },
     {
       "file": "layers/foreground.webp",
