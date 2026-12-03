@@ -1,0 +1,20 @@
+name: Royal UI candidate audit
+on:
+  push:
+    branches: ['codex/v1.1-ui-acabamento']
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser test harness
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1.55.0
+          npx playwright-core install --with-deps chromium webkit
+      - name: Verify the real Hall and shop flows
+        run: node tools/test-ui-polish-runtime-v110.cjs
