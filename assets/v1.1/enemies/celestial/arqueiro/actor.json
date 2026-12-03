@@ -1,0 +1,185 @@
+{
+  "role": "arqueiro",
+  "realm": "celestial",
+  "status": "pilot_pending_personal_review",
+  "atlas_sha256": "fc1d8af63ef36f6ce547f98ca15e6195c907fd9cecd577e57b6d75d149140142",
+  "source_sha256": "057cad7692411c85f40afda9369e1c854e2a6c94248b663859bd00a50dfea616",
+  "source_file": "poses-arqueiro-celestial.png",
+  "low_alpha_pixels_removed": 119537,
+  "cell_size": [
+    128,
+    128
+  ],
+  "canvas_size": [
+    512,
+    256
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "source_facing": "left",
+  "atlas_facing": "right",
+  "frames": [
+    {
+      "cell": 0,
+      "pose": "idle0",
+      "frame": "00-idle0.webp",
+      "frame_sha256": "c7a9363111d29fc74eebc5f9df5fd52ad17cb3a8e31218e1e1a6a87642503074",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        29,
+        17,
+        103,
+        117
+      ],
+      "source_x_anchor": 229,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 1,
+      "pose": "idle1",
+      "frame": "01-idle1.webp",
+      "frame_sha256": "0f39083d906f472563043490135c9fc762aaafca9990bb648e64d6cd9d8440cb",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        30,
+        16,
+        104,
+        117
+      ],
+      "source_x_anchor": 673,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 2,
+      "pose": "walk0",
+      "frame": "02-walk0.webp",
+      "frame_sha256": "6f6e15916a748e78406e0cb5a5af91ce83c3df7dd6b4dcd1dfcaa3eb613358d8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        27,
+        18,
+        104,
+        118
+      ],
+      "source_x_anchor": 1117,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 3,
+      "pose": "walk1",
+      "frame": "03-walk1.webp",
+      "frame_sha256": "4fefef8cde3b8690ba3d9da4cfed511281ed81dc89c74a79ebc76c5e6bf781c9",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        29,
+        18,
+        103,
+        118
+      ],
+      "source_x_anchor": 1558,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 4,
+      "pose": "aim",
+      "frame": "04-aim.webp",
+      "frame_sha256": "9648454410425d3b7157f7da6f5574fa8d611ff4b2bb2e896559fb679248366d",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        25,
+        18,
+        108,
+        118
+      ],
+      "source_x_anchor": 232,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 5,
+      "pose": "release",
+      "frame": "05-release.webp",
+      "frame_sha256": "a4d04abce12945a62013aa322e2a1d169ef42c8fab81fc41e9db0f1245924238",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        19,
+        18,
+        110,
+        118
+      ],
+      "source_x_anchor": 668,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 6,
+      "pose": "hurt",
+      "frame": "06-hurt.webp",
+      "frame_sha256": "c4df6c9f1b5ee7d25ae51f8b535fed5aae564b045f440fa0e0508590419296c8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        21,
+        21,
+        108,
+        118
+      ],
+      "source_x_anchor": 1115,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    },
+    {
+      "cell": 7,
+      "pose": "defeat",
+      "frame": "07-defeat.webp",
+      "frame_sha256": "a1cbc836b3257703ffb2d387eae0083d26b32c1ca600630df17c3ea28224e07b",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        56,
+        118,
+        118
+      ],
+      "source_x_anchor": 1543,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.254
+    }
+  ]
+}

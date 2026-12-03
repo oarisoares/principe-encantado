@@ -35,6 +35,12 @@ for(const [i,biome] of ['castle','desert','forest','celestial','shadow'].entries
 }
 for(const biome of ['castle','desert','forest'])for(const role of ['guarda','arqueiro','mago'])copy(base+'enemies/'+biome+'/'+role+'/atlas.webp');
 for(const boss of ['guardiao-real','mago-da-lua','guardiao-esmeralda'])copy(base+'bosses/'+boss+'/atlas.webp');
+const rollout=require('../enemy-atlas-rollout-v110.js');
+for(const [biome,boss] of [['celestial','guardiao-celestial'],['shadow','guardiao-abismo']]){
+  if(!rollout[biome])continue;
+  for(const role of ['guarda','arqueiro','mago'])if(rollout[biome][role])copy(base+'enemies/'+biome+'/'+role+'/atlas.webp');
+  if(rollout[biome].guardian)copy(base+'bosses/'+boss+'/atlas.webp');
+}
 copy(base+'rewards/effects/collect/atlas.webp');
 copy(base+'cinema/narration-pt-br.mp3');
 for(const icon of ['back','settings'])copy(base+'ui/icons/'+icon+'.svg');

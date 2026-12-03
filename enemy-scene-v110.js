@@ -2,16 +2,20 @@
 (()=>{
 'use strict';
 const root=new URL('assets/v1.1/',document.currentScript?.src||document.baseURI);
+const rollout=window.PrinceEnemyAtlasRollout||{};
 const realmSpecs=Object.freeze({
   castle:{prefix:1,bossFile:'guardiao-real',bossLabel:'guardiao real',bossKind:'guarda'},
   desert:{prefix:2,bossFile:'mago-da-lua',bossLabel:'mago da lua',bossKind:'mago'},
-  forest:{prefix:3,bossFile:'guardiao-esmeralda',bossLabel:'guardiao esmeralda',bossKind:'mago'}
+  forest:{prefix:3,bossFile:'guardiao-esmeralda',bossLabel:'guardiao esmeralda',bossKind:'mago'},
+  ...(rollout.celestial?{celestial:{prefix:4,bossFile:'guardiao-celestial',bossLabel:'guardiao celestial',bossKind:'mago'}}:{}),
+  ...(rollout.shadow?{shadow:{prefix:5,bossFile:'guardiao-abismo',bossLabel:'guardiao do abismo',bossKind:'mago'}}:{})
 });
-// Celestial and Shadow keep the established dedicated renderers, rather than recolors.
+// Keep the established dedicated renderers until each realm's complete art is approved and opted in.
 const actorKey=(biome,name)=>biome==='castle'?name:biome+':'+name;
+const atlasAllowed=(biome,role)=>!['celestial','shadow'].includes(biome)||Boolean(rollout[biome]?.[role]);
 const roles=Object.freeze(Object.fromEntries(Object.entries(realmSpecs).flatMap(([biome,spec])=>[
-  ...[['guarda','patrol'],['arqueiro','archer'],['mago','contact-mage']].map(([kind,style])=>[actorKey(biome,kind),['enemies/'+biome+'/'+kind,style]]),
-  [actorKey(biome,'guardian'),['bosses/'+spec.bossFile,spec.bossKind==='mago'?'caster':'guardian']]
+  ...[['guarda','patrol'],['arqueiro','archer'],['mago',rollout[biome]?'caster':'contact-mage']].filter(([kind])=>atlasAllowed(biome,kind)).map(([kind,style])=>[actorKey(biome,kind),['enemies/'+biome+'/'+kind,style]]),
+  ...(atlasAllowed(biome,'guardian')?[[actorKey(biome,'guardian'),['bosses/'+spec.bossFile,spec.bossKind==='mago'?'caster':'guardian']]]:[])
 ])));
 // Refresh only the five atlases whose decorative backing was removed.
 const refreshedAtlases=new Set(['guardian','desert:guardian','desert:guarda','desert:arqueiro','desert:mago']);
@@ -22,8 +26,8 @@ function role(tower,e){
   if(!e||!Object.prototype.hasOwnProperty.call(realmSpecs,realm)||tower.training||tower.infinite)return null;
   const spec=realmSpecs[realm],last=spec.prefix+'-3';
   if(![spec.prefix+'-1',spec.prefix+'-2',last].includes(tower.id))return null;
-  if(e.boss)return tower.id===last&&tower.boss?.kind===spec.bossKind&&normalize(tower.boss.name)===spec.bossLabel&&e.kind===spec.bossKind&&normalize(e.name)===spec.bossLabel?actorKey(realm,'guardian'):null;
-  return ['guarda','arqueiro','mago'].includes(e.kind)?actorKey(realm,e.kind):null;
+  if(e.boss)return atlasAllowed(realm,'guardian')&&tower.id===last&&tower.boss?.kind===spec.bossKind&&normalize(tower.boss.name)===spec.bossLabel&&e.kind===spec.bossKind&&normalize(e.name)===spec.bossLabel?actorKey(realm,'guardian'):null;
+  return ['guarda','arqueiro','mago'].includes(e.kind)&&atlasAllowed(realm,e.kind)?actorKey(realm,e.kind):null;
 }
 function load(key){
   if(entries.has(key))return entries.get(key);
@@ -32,8 +36,10 @@ function load(key){
   im.onload=()=>{entry.state=im.naturalWidth===512&&im.naturalHeight===256?'ready':'fallback';};
   im.onerror=()=>{entry.state='fallback';};
   const asset=new URL(roles[key][0]+'/atlas.webp',root);
+  const [biome,kind]=key.split(':');
   if(refreshedAtlases.has(key))asset.searchParams.set('v','clear-backing-1');
   else if(key.startsWith('forest:'))asset.searchParams.set('v','clear-shards-1');
+  else if(rollout[biome]?.[kind])asset.searchParams.set('v',rollout[biome][kind]);
   im.src=asset.href;
   return entry;
 }

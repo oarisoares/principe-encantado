@@ -1,6 +1,9 @@
 'use strict';
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..')), mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'};
+const configFile=path.join(root,'enemy-atlas-rollout-v110.js');
+const lateAtlas=fs.existsSync(configFile)?require(configFile):{};
+const included=(spec,role)=>spec.asset||Boolean(lateAtlas[spec.biome]?.[role]);
 const hooks=[
  "window.enemyQaFrame=(which)=>{const actor=enemies.find(e=>which==='boss'?e.boss:!e.boss&&e.kind===which);if(!actor)throw Error('Actor missing '+which);cam=clamp(actor.feet-H*.6,0,currentTower.height-H);return actor.feet;};",
  "window.enemyQaPlace=(which)=>{const actor=enemies.find(e=>which==='boss'?e.boss:!e.boss&&e.kind===which);if(!actor)throw Error('Actor missing '+which);const q=actor.plat;p.x=Math.min(W-16,q.x+q.w-8);p.y=q.y;p.vx=p.vy=0;p.ground=q;p.invul=10;cam=clamp(actor.feet-H*.6,0,currentTower.height-H);return {actorX:actor.x,x:p.x,y:p.y};};",
@@ -71,12 +74,12 @@ const realms=[
        PrinceGame.start(current.i);PrinceGame.setMode('paused');window.enemyQaFrame(role);
        return {draws:PrinceEnemyScene.inspect()[key]?.count||0,legacy:window.enemyQaLegacy[realm]||0};
       },{current,role,key,realm:spec.biome});
-      if(spec.asset)await p.waitForFunction(({key,n})=>PrinceEnemyScene.inspect()[key]?.count>n.draws,{key,n},{timeout:5000});
+      if(included(spec,role))await p.waitForFunction(({key,n})=>PrinceEnemyScene.inspect()[key]?.count>n.draws,{key,n},{timeout:5000});
       else await p.waitForFunction(({realm,n})=>(window.enemyQaLegacy[realm]||0)>n.legacy,{realm:spec.biome,n},{timeout:5000});
       if(role==='arqueiro'){
        await p.evaluate(()=>{window.enemyQaPlace('arqueiro'); PrinceGame.resume();});
        await p.waitForFunction(()=>window.enemyQaActor('arqueiro')?.aim>0,{},{timeout:6500});
-       if(spec.asset)await p.waitForFunction(key=>PrinceEnemyScene.inspect()[key]?.frame===4,key,{timeout:1200});
+       if(included(spec,role))await p.waitForFunction(key=>PrinceEnemyScene.inspect()[key]?.frame===4,key,{timeout:1200});
        const arrow=await p.waitForFunction(()=>PrinceGame.inspect().arrows.find(a=>Math.hypot(a.vx,a.vy)>175),{},{timeout:3500}).then(x=>x.jsonValue());
        assert(Math.hypot(arrow.vx,arrow.vy)>=180);
        console.log(spec.biome+' archer arrow speed='+Math.round(Math.hypot(arrow.vx,arrow.vy)));
@@ -85,7 +88,7 @@ const realms=[
     const bkey=spec.biome==='castle'?'guardian':spec.biome+':guardian';
     const initial=await p.evaluate(({spec,bkey})=>{PrinceGame.start(spec.boss);PrinceGame.setMode('paused');window.enemyQaFrame('boss');return {boss:window.enemyQaActor('boss'),draws:PrinceEnemyScene.inspect()[bkey]?.count||0,legacy:window.enemyQaLegacy[spec.biome]||0};},{spec,bkey});
     assert.equal(initial.boss.hp,spec.hp);assert.equal(initial.boss.kind,spec.kind);
-    if(spec.asset)await p.waitForFunction(({bkey,initial})=>PrinceEnemyScene.inspect()[bkey]?.count>initial.draws,{bkey,initial},{timeout:5500});
+    if(included(spec,'guardian'))await p.waitForFunction(({bkey,initial})=>PrinceEnemyScene.inspect()[bkey]?.count>initial.draws,{bkey,initial},{timeout:5500});
     else await p.waitForFunction(({realm,initial})=>(window.enemyQaLegacy[realm]||0)>initial.legacy,{realm:spec.biome,initial},{timeout:5500});
     assert.equal(await p.locator('#overlay').isVisible(),false);
     const separation=await p.evaluate(()=>{
@@ -98,14 +101,19 @@ const realms=[
     if(spec.kind==='mago'){
       await p.evaluate(()=>{window.enemyQaPlace('boss'); PrinceGame.resume();});
       await p.waitForFunction(()=>window.enemyQaActor('boss')?.magicCharge>0,{},{timeout:7500});
-      if(spec.asset)await p.waitForFunction(bkey=>PrinceEnemyScene.inspect()[bkey]?.frame===4,bkey,{timeout:1800});
+      if(included(spec,'guardian'))await p.waitForFunction(bkey=>PrinceEnemyScene.inspect()[bkey]?.frame===4,bkey,{timeout:1800});
       const spell=await p.waitForFunction(()=>PrinceGame.inspect().spells.find(s=>Math.abs(s.vx)>130),{},{timeout:3500}).then(x=>x.jsonValue());
-      if(spec.asset)await p.waitForFunction(bkey=>PrinceEnemyScene.inspect()[bkey]?.frame===5,bkey,{timeout:1100});
+      if(included(spec,'guardian'))await p.waitForFunction(bkey=>PrinceEnemyScene.inspect()[bkey]?.frame===5,bkey,{timeout:1100});
       console.log(spec.biome+' boss hp='+spec.hp+' real spell speed='+Math.abs(spell.vx)+' r='+spell.r);
     }
-    console.log(spec.biome+' roles='+JSON.stringify(seen.map(x=>[x.id,x.roles]))+' mode='+(spec.asset?'new':'dedicated fallback'));
+    console.log(spec.biome+' roles='+JSON.stringify(seen.map(x=>[x.id,x.roles]))+' mode='+(spec.asset?'new':lateAtlas[spec.biome]?'selective atlas and fallback':'dedicated fallback'));
   }
-  assert(!requests.some(u=>/\/(?:enemies\/(?:celestial|shadow)|bosses\/(?:guardiao-celestial|guardiao-abismo))\//.test(u)));
+  for(const [biome,boss] of [['celestial','guardiao-celestial'],['shadow','guardiao-abismo']]){
+   for(const role of ['guarda','arqueiro','mago','guardian']){
+    const target=role==='guardian'?'/bosses/'+boss+'/':'/enemies/'+biome+'/'+role+'/';
+    assert.equal(requests.some(u=>u.includes(target)),Boolean(lateAtlas[biome]?.[role]),target);
+   }
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);
  }finally{await b.close();fileServer.close();}
 })().catch(e=>{console.error(e);fileServer.close();process.exitCode=1});

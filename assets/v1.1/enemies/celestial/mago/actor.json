@@ -1,0 +1,185 @@
+{
+  "role": "mago",
+  "realm": "celestial",
+  "status": "pilot_pending_personal_review",
+  "atlas_sha256": "cafe9f5f0b43c454ec912e485e428e2b4a3d58243a91627a712ffcd2dc80da2b",
+  "source_sha256": "852e54d0fb07eccda933fb4cff36f3dcb9d3ede893c018fb1155c4dc00a24ef8",
+  "source_file": "poses-mago-celestial.png",
+  "low_alpha_pixels_removed": 132320,
+  "cell_size": [
+    128,
+    128
+  ],
+  "canvas_size": [
+    512,
+    256
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "source_facing": "left",
+  "atlas_facing": "right",
+  "frames": [
+    {
+      "cell": 0,
+      "pose": "idle0",
+      "frame": "00-idle0.webp",
+      "frame_sha256": "e3fbcbfb32537617afa3cb8960a0d16b27341ecf6886e51ab64034e255fe5850",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        17,
+        18,
+        98,
+        118
+      ],
+      "source_x_anchor": 218,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.285
+    },
+    {
+      "cell": 1,
+      "pose": "idle1",
+      "frame": "01-idle1.webp",
+      "frame_sha256": "26ebf058a5c587c551c1346d5e49456ab3592a3a6fa5c220c8838388052a94ef",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        17,
+        18,
+        99,
+        118
+      ],
+      "source_x_anchor": 660,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.285
+    },
+    {
+      "cell": 2,
+      "pose": "walk0",
+      "frame": "02-walk0.webp",
+      "frame_sha256": "221f8702acf9477ddcf89f561c40bf155d072419f3ffa6bad4025cc0604d90c4",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        20,
+        18,
+        98,
+        118
+      ],
+      "source_x_anchor": 1107,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.285
+    },
+    {
+      "cell": 3,
+      "pose": "walk1",
+      "frame": "03-walk1.webp",
+      "frame_sha256": "433a87d98d0a1ac3543fc69cab767af394dea843cf427bc95e201ae6c418658e",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        20,
+        18,
+        98,
+        117
+      ],
+      "source_x_anchor": 1552,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.285
+    },
+    {
+      "cell": 4,
+      "pose": "anticipate",
+      "frame": "04-anticipate.webp",
+      "frame_sha256": "686e4e4aee2adef7ca91465cc8d1de80e511c2497f63f01f3e1428cb402d70bb",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        4,
+        29,
+        110,
+        118
+      ],
+      "source_x_anchor": 223,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.2778
+    },
+    {
+      "cell": 5,
+      "pose": "cast",
+      "frame": "05-cast.webp",
+      "frame_sha256": "13a0cd8ecb014a27d6dcf2e7aca6a92d7ab5ba1faef41c19d813df51b5e56927",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        25,
+        46,
+        124,
+        117
+      ],
+      "source_x_anchor": 702,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.2281
+    },
+    {
+      "cell": 6,
+      "pose": "hurt",
+      "frame": "06-hurt.webp",
+      "frame_sha256": "a0212c32846d5a1af6628722f036bacc70b0fc8abc76ae2dc07af29579d1bb33",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        14,
+        27,
+        110,
+        118
+      ],
+      "source_x_anchor": 1110,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.285
+    },
+    {
+      "cell": 7,
+      "pose": "defeat",
+      "frame": "07-defeat.webp",
+      "frame_sha256": "c0f5338a9e0cf55d28f645b5783c494f83338e9f6caf672f578dc3c8cefdf901",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        7,
+        62,
+        121,
+        118
+      ],
+      "source_x_anchor": 1539,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "scale": 0.285
+    }
+  ]
+}

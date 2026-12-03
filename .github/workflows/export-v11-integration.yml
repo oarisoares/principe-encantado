@@ -19,6 +19,8 @@ on:
       - 'hall-v110.css'
       - 'realm-scene-v110.js'
       - 'enemy-scene-v110.js'
+      - 'enemy-atlas-rollout-v110.js'
+      - 'tools/test-enemy-atlas-rollout-v110.cjs'
       - 'reward-effect-v110.js'
       - 'lucky-heart-v110.js'
       - 'tools/test-lucky-heart-v110.cjs'
@@ -53,6 +55,7 @@ jobs:
           node tools/test-economy-rules-v110.cjs /tmp/prince-runtime
           node tools/test-chronicle-voice-contract.cjs /tmp/prince-runtime
           node tools/test-lucky-heart-v110.cjs /tmp/prince-runtime
+          node tools/test-enemy-atlas-rollout-v110.cjs /tmp/prince-runtime
       - uses: actions/upload-artifact@v4
         with:
           name: prince-v11-integration-runtime
