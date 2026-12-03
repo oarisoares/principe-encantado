@@ -7,19 +7,30 @@ function unmount(){cleanup();cleanup=()=>{};}
 function mount(root,opts,act){
  unmount();if(!root)return;
  const A=window.PrinceArt,C=window.PRINCE,doc=document;const base=names.filter(r=>r[0]!=='play'&&r[0]!=='map');const rooms=base.map((r,i)=>({action:r[0],title:r[1],verb:r[2],icon:r[3],x:200+i*300}));const first=rooms.length*300+200;C.worlds.forEach((w,i)=>rooms.push({action:'realmPortal:'+i,title:w.name,verb:i===opts.currentWorld?'Continuar':'Explorar reino',x:first+i*300,realm:i,locked:!opts.openWorlds[i]}));const length=first+C.worlds.length*300;
- const wrap=doc.createElement('div');wrap.style.cssText='position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;background:#23192d';wrap.tabIndex=0;wrap.setAttribute('aria-label','Castelo lateral explorável. Setas ou WASD para andar, espaço para pular, Enter para entrar.');
+ const wrap=doc.createElement('div');wrap.style.cssText='position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;background:#23192d';wrap.tabIndex=0;wrap.setAttribute('aria-label','Castelo lateral explorável. Setas ou A/D para andar. Seta para cima: entrar diante de uma porta aberta ou pular. Espaço sempre pula; Enter interage.');
  const cv=doc.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block';wrap.append(cv);
  const controls=doc.createElement('div');controls.style.cssText='position:absolute;left:12px;right:12px;bottom:max(24px,env(safe-area-inset-bottom));min-height:54px;display:flex;gap:7px;align-items:center;justify-content:center;z-index:2;pointer-events:none';
  const enter=doc.createElement('button');enter.className='royal-play';enter.style.cssText='min-height:49px;max-width:380px;flex:1;justify-content:center;text-align:center;pointer-events:auto';enter.hidden=true;enter.style.display='none';
  const hint=doc.createElement('small');hint.textContent='Arraste para caminhar · toque no herói para reagir';hint.style.cssText='flex:1;text-align:center;color:#e0ceb4';
- controls.append(hint,enter);root.append(wrap,controls);
+ const jumpBtn=doc.createElement('button');jumpBtn.type='button';jumpBtn.className='hall-v11-key';jumpBtn.style.cssText='pointer-events:auto;flex:0 0 49px;min-height:49px';jumpBtn.textContent='↑';jumpBtn.setAttribute('aria-label','Pular');
+ controls.append(jumpBtn,hint,enter);root.append(wrap,controls);
  const c=cv.getContext('2d'),keys=new Set(),ground=300;
  let x=last??(first+opts.currentWorld*300),y=ground,vx=0,vy=0,cam=0,t=0,prev=0,raf=0,face=1,near=null,stopped=false,drag=null,react=0,kind=0,used=false,scale=1,view=384,offset=0,initialized=false;
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
- function activate(){if(near&&!near.locked){last=x;act(near.action);}}
+ function roomAtPlayer(){return y>ground-50?rooms.find(r=>Math.abs(r.x-x)<65)||null:null;}
+ function activate(){if(stopped||!root.isConnected)return false;const r=roomAtPlayer();if(!r||r.locked)return false;last=x;act(r.action);return true;}
  enter.addEventListener('click',activate);
  function jump(){const a=C.animals[opts.animal]||C.animals.sapo;if(y>=ground-.5){vy=-Math.min(470,(a.jump||800)*.55);used=false;}else if(a.doubleJump&&!used){vy=-340;used=true;}}
- function down(e){if(['ArrowLeft','ArrowRight','KeyA','KeyD','Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();keys.add(e.code);if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code))jump();}if(e.code==='Enter'&&!e.repeat){e.preventDefault();activate();}}
+ function contextualUp(){if(!stopped&&root.isConnected&&!activate())jump();}
+ jumpBtn.addEventListener('click',contextualUp);
+ function down(e){
+  const ui=e.target?.closest?.('button,summary,a[href],input,textarea,select,[contenteditable]:not([contenteditable="false"])');
+  if(stopped||!root.isConnected||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||(ui&&!(e.code==='ArrowUp'&&controls.contains(ui)))||doc.querySelector('.install-layer:not([hidden])'))return;
+  if(e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)contextualUp();return}
+  const movement=['ArrowLeft','ArrowRight','KeyA','KeyD','Space','KeyW'];
+  if(movement.includes(e.code)){e.preventDefault();keys.add(e.code);if(!e.repeat&&['Space','KeyW'].includes(e.code))jump()}
+  if(e.code==='Enter'&&!e.repeat){e.preventDefault();activate()}
+ }
  function up(e){keys.delete(e.code);}
  function blur(){keys.clear();drag=null;}
  window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);
@@ -60,7 +71,7 @@ function mount(root,opts,act){
  let d=(keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0);if(drag)d=clamp((drag.target-x)/35,-1,1);
  vx=mix(vx,d*200,1-Math.exp(-dt*13));if(Math.abs(vx)>7)face=vx>0?1:-1;x=clamp(x+vx*dt,50,length-50);vy+=920*dt;y+=vy*dt;if(y>=ground){y=ground;vy=0;used=false;}
  last=x;let target=clamp(x-view*.5,0,Math.max(0,length-view));if(!initialized){cam=target;initialized=true;}else cam=mix(cam,target,1-Math.exp(-dt*7));
- const n=rooms.find(q=>Math.abs(q.x-x)<65&&y>ground-50)||null;if(n!==near){near=n;enter.hidden=!n||n.locked;enter.style.display=n&&!n.locked?'flex':'none';hint.style.display=n&&!n.locked?'none':'block';hint.textContent=n?.locked?'Reino bloqueado · conclua o reino anterior':'Arraste para caminhar · toque no herói para reagir';if(n&&!n.locked)enter.textContent=n.verb;}
+ const n=roomAtPlayer();if(n!==near){near=n;enter.hidden=!n||n.locked;enter.style.display=n&&!n.locked?'flex':'none';hint.style.display=n&&!n.locked?'none':'block';hint.textContent=n?.locked?'Reino bloqueado · conclua o reino anterior':'Arraste para caminhar · toque no herói para reagir';if(n&&!n.locked)enter.textContent=n.verb;jumpBtn.setAttribute('aria-label',n&&!n.locked?n.verb:'Pular');}
  c.setTransform(ratio*scale,0,0,ratio*scale,0,0);paint();raf=requestAnimationFrame(tick);}
  cleanup=()=>{stopped=true;cancelAnimationFrame(raf);window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur);};raf=requestAnimationFrame(tick);
 }
