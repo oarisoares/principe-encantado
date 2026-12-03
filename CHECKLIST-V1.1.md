@@ -1,24 +1,29 @@
 # O Príncipe Encantado — A Jornada das Torres
-## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
+## Checklist master V1.1 · atualizado em 03/12/2026 — escopo de lançamento
 
-Versão publicada: V1.1 (runtime 1bd4925, commit Pages fbef8c2, 03/12/2026 UTC). Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 12 em andamento (11 lotes locais e 04.1 integrada/testada localmente), 9 pendentes de implementação.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.1 no [GitHub Pages](https://oarisoares.github.io/principe-encantado/). Publicação inicial: runtime 1bd4925, commit fbef8c2. Main conferida em f7235ea001ae7ede9dcfe0ddf65e03a71d0b3d61 (Salão R5); [deploy 47100073583](https://github.com/oarisoares/principe-encantado/actions/runs/47100073583) concluído com sucesso às 11:52:55 UTC (08:52 Bahia), 03/12/2026. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas encerradas no escopo de arte-base/preparação, 21 parcialmente concluídas, 0 não iniciadas.** Este indicador (38,2% de fechamento formal) não representa percentual de código, arte ou prontidão: os 21 itens parciais incluem funcionalidades integradas e já publicadas. Não encerrar macroentregas sem cumprir seu escopo completo. As subtarefas da fase 05 não ampliam o denominador.
 
-Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
+Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial. As anotações históricas abaixo são preservadas; este resumo e as marcações principais prevalecem sobre elas.
 
-## Estado atual na branch DEV (02/12/2026)
+## Estado atual verificado — 03/12/2026
 
-O resumo abaixo prevalece sobre os checkpoints históricos de 30/11, preservados como registro. As contagens antigas descrevem a preparação, não o estado atual do jogo.
-
-| Bloco | Estado nesta branch |
+| Bloco | Estado atual e pendência |
 | --- | --- |
-| Salão, interiores e NPCs (03.1–03.3, 04.1, 05.1–05.3) | Salão R4, nove interiores e dois NPCs integrados; Galeria dos Reinos preservada; 14 entradas, hall amplo no desktop e vertical no mobile. |
-| Torres, pisos, inimigos e chefões (03.6–03.8, 04.4, 05.4–05.7) | 15 torres, cinco pisos, 30 aberturas/saltos e 75 combinações de rotas. Castelo, Areias e Floresta atualizados; Celestial e Sombras conservados. Magia dos magos comuns ativa; ataques e HP de arqueiros/chefes preservados. Subida contínua concluída em 15/15 por teclado no Edge, sem reposicionar; ainda sem homologação humana integral em aparelhos. |
-| UI, telas, itens e recompensas (03.4/03.5/03.9, 04.3, 05.8/05.9) | Dois novos ícones e efeito opcional de coleta verificados; não foram promovidas as 20 telas de protótipo ou efeitos apenas recoloridos. Revisão ampla parcial. |
-| Humanos, filmes e locução (03.10/03.11, 04.7, 05.10/05.11) | Príncipe e princesa animados e faixa canônica original de Afonso incluída no build e pausa de cinematográficas sincronizada. O jogo retoma com filme da fase certa. Sem eSpeak nem narrativa inventada nas crônicas. Novas atuações e vozes naturais alternativas pendentes. |
-| Torre Infinita (04.6, 05.12) | Controle, retorno, ranking e recorde persistido conferidos; 10 mil plataformas analisadas em cinco formas/biomas. Subida manual longa ainda não executada. |
-| Fechamento (04.8–04.10, 05.13) | QA automatizado Edge desktop, Chromium móvel e WebKit com perfil iPhone emulado; sem homologação em aparelho iPhone/Android físico. V1.1 publicada por autorização explícita; rollback de código guardado. Nenhuma promoção automática posterior. |
+| Salão, interiores e NPCs (03.1–03.3, 04.1, 05.1–05.3) | Salão R5 publicado, nove interiores integrados, Galeria dos Reinos preservada, dois NPCs, 14 entradas, hall amplo no desktop e vertical no mobile. QA humano de R5 e nitidez/planos internos pendentes. |
+| Personagens (02.5, 04.2) | 20/20 atlas de lançamento, 320 slots lapidados, 100 estados controlados no Canvas; cinco formas, guarda-roupa individual, História e Modo Livre. Todas as poses e habilidades em hardware ainda precisam de revisão. |
+| Torres, pisos, inimigos e chefões (03.6–03.8, 04.4, 05.4–05.7) | 15 torres, 45 fundos, cinco pisos; 75 combinações de rotas. Ascensão contínua 15/15 em Edge pós-magos: 41 tentativas, 23 pisões e 384 pousos nas vitórias. Main agora inclui refresh de Celestial/Sombras, atlas de ambos os biomas e respectivos chefes. Revalidar essa revisão e jogar em aparelhos físicos. |
+| Combate, itens, recompensas e UI (03.4/03.5/03.9, 04.3/04.5, 05.8/05.9) | Magos comuns, guardas em plataformas frágeis, Coração da Sorte, coleta/impacto/retorno e dois ícones promovidos. Economia testada, taxas experimentais. UI e efeitos adicionais ainda parciais; 20 protótipos não substituem as telas reais. |
+| Humanos, filmes e locução (03.10/03.11, 04.7, 05.10/05.11) | Humanos animados, voz canônica Afonso local até forestEnd, pausa e retomada sincronizadas. Main inclui oito placas canônicas Celestial/Sombras; não equivalem a oito filmes novos ou vozes novas. 20 crônicas alternativas e piloto O mapa perdido ainda dependem de validação editorial, animação e locução natural. |
+| Torre Infinita (04.6, 05.12) | Controle, retorno, ranking e recorde persistido conferidos; 10.000 plataformas analisadas em cinco formas/biomas. Arte exclusiva de percurso e partida longa manual pendentes. |
+| Saves, dispositivos e fechamento (04.8–04.10, 05.13) | Migrações e transferências testadas em perfis descartáveis. Edge desktop, Chromium móvel e WebKit perfil iPhone emulado. V1.1 publicada; oito commits posteriores à publicação inicial até f7235ea. QA humano físico, campanha por toque e regressão completa pós-hotfixes ainda pendentes. |
 
-Retomada prioritária: corrigir defeitos reproduzíveis; criar as crônicas/locuções alternativas a partir de roteiro aprovado; rodar campanha de ponta a ponta e teste em aparelhos físicos antes de pedir publicação.
+## Retomada prioritária
+
+1. Homologar o Salão R5 e a versão publicada em iPhone, Android e PC, com saves protegidos e relatório de defeitos reproduzíveis.
+2. Revisar as 15 torres, inimigos, chefões e novas placas de Celestial/Sombras no enquadramento real; confirmar os hotfixes de carregamento, magos, guardas e Coração da Sorte.
+3. Finalizar UI e efeitos restantes, além da validação das 20 skins em movimento e da Torre Infinita em partidas prolongadas.
+4. Produzir as crônicas/locuções alternativas a partir de roteiro aprovado, começando pelo piloto O mapa perdido; manter narrativa canônica separada.
+5. Fechar regressão integrada, registrar aprovação e somente promover novos builds mediante autorização.
 
 ## 01 — Assets gráficos existentes (7/7 arte-base)
 - [x] Conceito do Salão Real.
@@ -38,29 +43,29 @@ Retomada prioritária: corrigir defeitos reproduzíveis; criar as crônicas/locu
 - [x] Otimizar PNG/WebP do lote R2: 257 WebP lossless, 22.507.954 bytes; carregamento final na etapa 04.
 
 ## 03 — Produção de artes e conteúdo narrativo (0/11)
-- [~] **03.1 — Salão Real:** lote R2 local com 72 WebP, 5 camadas e 14 entradas, composição e continuidade revisadas. Importador testado e versionado; falta transferir binários à branch. Integração no motor em 04.1.
-- [~] **03.2 — Dez ambientes internos:** lote R1 local com 10 composições e 30 camadas WebP. IDs existentes conferidos e portais dinâmicos; revisar acabamento e importar os binários. Não é integração.
-- [~] **03.3 — NPCs:** Comerciante Real e Guarda Real produzidos, dois atlas 4×2, 16 poses, dois retratos e fontes limpas; pacote local validado, importação na branch e teste no motor pendentes.
-- [~] **03.4 — UI Kit definitivo:** kit R1 produzido e validado localmente, 32 SVG, 12 molduras, 8 famílias de botão em 4 estados, HUD/indicadores e catálogo responsivo. Importação das fontes na branch e integração pendentes.
-- [~] **03.5 — Telas individuais:** 20 telas navegáveis produzidas e validadas localmente, 80 verificações de layout e 12 grupos de testes funcionais; HTML autônomo e fontes modulares. Importação e integração real pendentes.
-- [~] **03.6 — Tilesets e cenários:** 5 tilesets e 15 torres com 45 planos, capas e rotas originais; candidatos locais validados, importação e revisão em movimento pendentes.
-- [~] **03.7 — Inimigos dos cinco reinos:** 15 atlas de 8 quadros, adaptações dos sprites originais com acessórios e paletas por reino; importação e validação no motor pendentes.
-- [~] **03.8 — Cinco chefões da campanha principal:** 5 atlas de 8 quadros, preservando tipos e HP de referência; importação/revisão pendentes. Urso é estudo narrativo, não novo boss jogável.
-- [~] **03.9 — Itens e recompensas:** 12 ícones, 5 fragmentos, 4 capas e 40 quadros de efeitos; importação e integração pendentes.
-- [~] **03.10 — Roteiros, cinematográficas e áudio:** 21 histórias, 361 eventos, 21 faixas-guia MP3/VTT e animatic navegável local; revisão editorial, atuação, voz definitiva, importação e motor pendentes.
-- [~] **03.11 — Príncipe e princesa humanos:** 2 designs oficiais preservados e 32 quadros de rig; pacote local validado, revisão de atuação/importação/motor pendentes.
+- [~] **03.1 — Salão Real R5 em produção:** arte contínua, 14 entradas e portais dinâmicos; corrimão removido, largura lógica 3929. Aprovação visual em aparelho e nitidez final pendentes.
+- [~] **03.2 — Dez ambientes internos:** nove interiores integrados, Galeria dos Reinos preservada. Planos R3 alinhados, sem parallax independente; validação artística e física pendentes.
+- [~] **03.3 — NPCs:** Comerciante Real e Guarda Real integrados, dois atlas 4×2, 16 poses. Exibição em movimento confirmada em teste; revisão estética em dispositivo físico pendente.
+- [~] **03.4 — UI Kit definitivo:** kit R1 e fontes produzidos; dois ícones, alvos de 44 px e ajustes de foco promovidos. Revisão e integração ampla ainda parciais.
+- [~] **03.5 — Telas individuais:** 20 protótipos produzidos; fluxo real de menus integrado, mas os 20 protótipos com dados fictícios não foram promovidos integralmente. Revisar telas reais.
+- [~] **03.6 — Tilesets e cenários:** 15 torres, 45 planos e cinco atlas integrados; nova arte Celestial/Sombras no main. Revisão visual e campanha por toque em aparelho pendentes.
+- [~] **03.7 — Inimigos dos cinco reinos:** 15 atlas preparados e rollout gráfico dos cinco biomas no main, com correções de poses e Floresta. Revisão visual/combate em aparelhos pendente.
+- [~] **03.8 — Cinco chefões:** atlas em produção, HP 3/4/5/5/6 preservados nos testes anteriores. Revisão visual e jogada humana pendentes; Urso pertence à expansão.
+- [~] **03.9 — Itens e recompensas:** coleção, impactos, retorno de checkpoint e Coração da Sorte por tentativa promovidos; restante do pacote de itens/efeitos ainda em revisão.
+- [~] **03.10 — Roteiros, cinematográficas e áudio:** história canônica com faixa Afonso local até forestEnd, oito fundos novos para Celestial/Sombras no main; 20 crônicas candidatas e piloto O mapa perdido ainda sem filmes/vozes naturais finais.
+- [~] **03.11 — Príncipe e princesa humanos:** rigs oficiais animados na cinematográfica canônica, testados em Edge; atuação/expressões adicionais e validação visual humana pendentes.
 
-## 04 — Implementação, progressão e validação (0/10 encerradas; 04.1 parcial)
-- [~] **04.1 — Integrar Salão Real:** código na branch, build local com novos assets e motor real; 18/18 verificações passaram. Transferência de assets e QA HTTP/dispositivos pendentes; fallback legado preservado.
-- [~] **04.2 — Integrar personagens e skins:** cinco formas, 20 conjuntos selecionados; primeira campanha fixa Sapo/Coelho/Raposa/Coruja/Bruxa por reino; liberar forma ao chegar ao reino; Modo Livre somente após concluir as 15 torres. Tatu indisponível. Catálogo inicial reduzido e propriedade individual por personagem; primeira skin do Sapo ao zerar, demais primeiras skins ao concluir todas as torres com a respectiva forma. Dourado por desafios e Lunar por domínio + 1.000 gemas por personagem (critérios de domínio propostos a confirmar). Preservar IDs e compras legadas.
-- [~] **04.3 — Reformular interfaces:** guarda-roupa com requisitos/preço/progresso por forma, seleção de forma e traje, conquistas, prévias, avisos e cerimônias de desbloqueio, Cinema Real e perfis.
-- [~] **04.4 — Atualizar as 15 torres:** gráficos, colisões, rotas, inimigos, chefes e caminhos para os cinco personagens no replay, inclusive Reino Celestial.
-- [~] **04.5 — Refinar habilidades, combate e economia:** salto/asa/levitação, balanceamento por personagem, skins sem vantagem de física, domínio e recordes; fontes recorrentes de gemas alcançáveis (preço Lunar confirmado; taxas ainda a definir); desafios diários/semanais, recompensas por conquistas e proteção contra duplicação/exploits.
-- [~] **04.6 — Atualizar Torre Infinita:** gráficos, dificuldade, recordes por forma e recompensas balanceadas; evitar coleta repetida indevida.
-- [~] **04.7 — Atualizar sistema de cinematográficas:** resolver modo + forma + skin + torre + evento; manter continuidade de traje e narrativa, estado pós-final e revelação, crônicas e Cinema Real com cenas desbloqueadas; retomar filme/fase correta, voz/legenda, pular/rever sem duplicar recompensa, sem usar fallback canônico incompatível.
-- [~] **04.8 — Testar saves e progressão:** migração sem perda de moedas, gemas, recordes, conquistas e trajes; validar gates, primeira conclusão, contagem por forma, aquisição Lunar e persistência narrativa; saves anteriores devem manter progresso.
-- [~] **04.9 — Testar iOS, Android e PC:** tela cheia, instalação/atalho PWA, toque/teclado, áudio, cache, desempenho, todos os 20 conjuntos em movimento e todas as formas nas torres em Modo Livre.
-- [~] **04.10 — Publicar e validar V1.1:** QA de regressão, backup, versão/cache, testes na branch, revisão de todos os bloqueios e publicação somente com autorização.
+## 04 — Implementação, progressão e validação (10/10 iniciadas; homologação parcial; publicação realizada)
+- [~] **04.1 — Integrar Salão Real:** R5 publicado; 14 entradas, retorno, controles, NPCs, abertura/fechamento e hall amplo desktop/vertical mobile. Testes anteriores aprovados em browser emulado; homologar R5 em aparelho.
+- [~] **04.2 — Personagens, skins e progressão:** cinco formas, 20 trajes individuais, campanha canônica, Modo Livre e replay História implementados. 20 atlas/100 estados controlados testados; ampliar QA real de todas as poses e formas.
+- [~] **04.3 — Interfaces:** menus, guarda-roupa, conquistas, Cinema Real, perfil, seletores e navegação acessível implementados; acabamento integral, cerimônias e revisão visual pendentes.
+- [~] **04.4 — Atualizar as 15 torres:** cenários/pisos integrados, 75 rotas analisadas; 15/15 concluídas continuamente em Edge por controlador de teclado (41 tentativas pós-magos). Sem homologação humana ou campanha integral por toque em hardware; regressão dos hotfixes pendente.
+- [~] **04.5 — Habilidades, combate e economia:** magos comuns ativos, arqueiros/chefes preservados, guardas caem com plataformas frágeis e Coração da Sorte raro por tentativa. Dourado grátis, Lunar 1.000 gemas, desafios e duplicação testados; taxas/requisitos experimentais e balanceamento humano pendentes.
+- [~] **04.6 — Torre Infinita:** seleção de formas desbloqueadas, ranking local, recordes, marcos e recompensa única verificados, 10.000 plataformas analisadas. Arte exclusiva de percurso, partidas longas e hardware pendentes.
+- [~] **04.7 — Cinematográficas:** roteamento por modo/forma/traje/torre/evento, replay e finais canônicos, pausa/voz/legendas sincronizadas. Oito novas placas Celestial/Sombras em main; crônicas, atuações e locuções naturais alternativas pendentes.
+- [~] **04.8 — Saves e progressão:** migrações v12/v15 para v16 e exportação/importação validadas em perfis descartáveis, backup byte a byte, replay, loja, ranking e recompensas sem duplicação nos testes. Regressão da versão mais recente e saves em hardware pendentes.
+- [~] **04.9 — Compatibilidade iOS/Android/PC:** Edge desktop, Chromium móvel e WebKit perfil iPhone emulado; rotação, controles, fullscreen desktop, áudio, SW e transferência verificados. Safari/iPhone e Chrome/Android físicos e instalação real pendentes.
+- [~] **04.10 — Publicar e validar V1.1:** publicação autorizada e deploy Pages confirmado; main em f7235ea (R5), execução 47100073583. Publicação concluída, homologação e regressão pós-hotfixes pendentes; backup/rollback preservado, nenhuma promoção automática adicional autorizada.
 
 ### Entrega 02.5 — 20 conjuntos de lançamento corrigidos e auditados (30/11/2026)
 
@@ -771,3 +776,21 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - Mesma origem e chave do save. Antes de publicar, dois perfis descartáveis migraram de código exatamente `ad444478` (v15) para a candidata v16 na mesma origem: campanha parcial e concluída, saldo, recordes, trajes, missões, bônus, histórico, ranking e backup anterior sem diferença de bytes. Nenhum save pessoal utilizado.
 - Online, dois contextos descartáveis em Edge e WebKit perfil iPhone confirmaram marcador do SHA original, 15 torres, 14 entradas no salão, entrada na 1-1, áudio Afonso de mesma origem (143,808 s) e salto por teclado/toque, sem erros ou recursos ausentes. A verificação de instalação em aparelhos físicos e as novas crônicas/locuções continuam pendentes.
 - Rollback de código preparado: tag remota `pages-before-v1.1-20261203` → `ad444478dc3707d67d998202e2256079c5452b50`. Se autorizado e necessário, reverter o commit de publicação sem force push e verificar no Pages. Nunca apagar nem substituir saves automaticamente. Esta publicação não autoriza próximas promoções automáticas.
+
+
+### Atualização geral — 03/12/2026: produção posterior à publicação inicial
+
+Verificação documental do GitHub nesta rodada (nenhum teste de jogo novo executado). Main em `f7235ea`, deploy Pages `47100073583` confirmado. Oito commits desde `fbef8c2`:
+
+| Commit main | Alteração registrada |
+| --- | --- |
+| a7fca71 | Hotfix visual inimigos/plataformas (40 poses e 25 casos conforme mensagem). |
+| 5541298 | Carregamento de torre sem flash de arte legada, fallback limitado. |
+| 3dd5163 | Seta contextual do Salão e melhorias de lançamento de magia comum. |
+| 6c8da04 | Limpeza de quatro atlas da Floresta. |
+| eec2783 | Guardas caem quando plataformas frágeis cedem. |
+| a86efdd | Coração da Sorte raro e restrito à tentativa, sem mudar save. |
+| ece826d | Refresh visual: atlas Celestial/Sombras (seis inimigos e dois chefes), 18 fundos das seis torres, oito placas de cinematográficas, splash retrato/desktop. |
+| f7235ea | Salão R5 contínuo nas 14 entradas; layout main status R5_hall_14_entries, largura 3929 e ground 300. |
+
+Confirmação por leitura de layout e módulos atuais em main; os relatórios anteriores continuam sendo a evidência de testes, não uma nova homologação do commit f7235ea. A arte canônica de capítulos IV/V é fundo de cena, não nova locução. A fase 05 permanece uma lista de revisão/fechamento: 05.1 encerrada; 05.2–05.12 iniciadas com integração total ou parcial conforme bloco; 05.13 QA parcial. Não regenerar nem reimportar 753 arquivos históricos indiscriminadamente: o exportador seleciona arte em uso e candidatos rejeitados não devem sobrescrever produção. Nenhuma alteração no jogo ou publicação feita nesta atualização documental.
