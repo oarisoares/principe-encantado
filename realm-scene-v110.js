@@ -52,7 +52,8 @@ function scene(tower){
   entry={state:'loading',reason:null,draws:{background:0,platform:0},images:Object.create(null)};
   cache.set(id,entry);
   if(cache.size>limit)cache.delete(cache.keys().next().value);
-  const jobs=layerSpecs.map(([key])=>load(key,spec.path+key+'.webp',768,1364).then(im=>{entry.images[key]=im;}));
+  const wideArtReview=['celestial','shadow'].includes(spec.biome)?'?v=late-planes-1':'';
+  const jobs=layerSpecs.map(([key])=>load(key,spec.path+key+'.webp'+wideArtReview,768,1364).then(im=>{entry.images[key]=im;}));
   jobs.push(atlas(spec).then(im=>{entry.images.tiles=im;}));
   Promise.all(jobs).then(()=>{entry.state='ready';},error=>{entry.state='fallback';entry.reason=error.message;});
  }else if(current!==id){

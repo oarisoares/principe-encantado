@@ -42,6 +42,9 @@ Paths relative to `assets/v1.1`. All four variants in each realm currently route
 
 All six have distinct files but current compositions repeat framing motifs. Each realm shares one platform atlas. Keep registration and stage routes; improve contrasts and art, not rescue jump geometry. Do not use disproportionate horizontal stretches or reintroduce 1px collision edges. Check at 390×844, landscape desktop, top/middle/base and fast ascent. The playable Coruja and Bruxa already use 16-pose release sheets for Real, Aventureiro, Dourado and Lunar.
 
+- Review build: six distinct approved-for-review concepts replace the repeating gameplay frames. Each poster is normalized with uniform cover to 768 × 1364. The middle planes keep only the smaller original particles; the decorative foreground is transparent rather than obscuring the climb. Existing platform atlas, level covers, dimensions and parallax rates are unchanged.
+- Test: `tools/test-late-realm-planes-v110.cjs` opens all six stages through the Royal Hall in Edge and iPhone-profile WebKit, covers base/middle/top, and compares deterministic geometry hashes against the previous assets. The stage catalogue was separately smoke-tested through all 15 selection routes and real jumps. No deployment is made from this branch.
+
 ## P2: Films, covers, rooms, and mix
 
 - Chapter IV: `celestial` (2 scenes) + `bridge9`, `bridge10` (1 each); use the approved words while refreshing flight, staging and the guard confrontation.
