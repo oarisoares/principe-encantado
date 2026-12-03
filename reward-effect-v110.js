@@ -6,8 +6,8 @@
  const cueTimes=Object.freeze({collect:DURATION,impact:.38,return:.48});
  const motion=typeof window.matchMedia==='function'?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
  let atlas=null, state='idle';
- function prime(){
-  if(motion?.matches||state!=='idle'||typeof window.Image!=='function')return false;
+ function prime(retry=false){
+  if(motion?.matches||(state!=='idle'&&!(retry&&state==='unavailable'))||typeof window.Image!=='function')return false;
   state='loading';
   const img=new window.Image();
   img.onload=()=>{if(img.naturalWidth!==512||img.naturalHeight!==256){state='unavailable';return;} atlas=img;state='ready';};
@@ -19,7 +19,11 @@
  // p is visual state only: x and y are already in screen space; at and now use the same game clock.
  // Missing art, changed system motion preference or expired pulse leaves the caller's legacy visual intact.
  function pulseDuration(kind){return Object.hasOwn(cueTimes,kind)?cueTimes[kind]:0;}
- function supports(kind){return !!pulseDuration(kind)&&!motion?.matches&&(kind!=='collect'||ready());}
+ function supports(kind){
+  if(!pulseDuration(kind)||motion?.matches)return false;
+  if(kind==='collect'&&state==='idle')prime();
+  return kind!=='collect'||ready();
+ }
  function simpleCue(ctx,p,u){
   ctx.save();
   try{
