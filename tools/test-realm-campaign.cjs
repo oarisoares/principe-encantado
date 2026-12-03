@@ -43,7 +43,9 @@ const server=http.createServer((req,res)=>{
     const film=p.locator('[data-action=filmSkip]');
     await Promise.race([film.waitFor({state:'visible',timeout:6000}),p.waitForFunction(()=>PrinceGame.mode==='playing',{},{timeout:6000})]);
     if(await film.isVisible()) {
-     assert.equal(await p.evaluate(j=>PrinceRealmScene.inspect(j).state,id),'idle');
+     const staged=await p.evaluate(j=>PrinceRealmScene.inspect(j),id);
+     assert(['loading','ready'].includes(staged.state),'the upcoming tower is preloaded during its film');
+     assert.deepEqual(staged.draws,{background:0,platform:0},'only the film is visible before entering the tower');
      await film.click();
     }
     await p.waitForFunction(j=>PrinceGame.mode==='playing'&&PrinceGame.tower.id===j&&PrinceRealmScene.inspect(j).draws.platform>0,id,{timeout:12000});
