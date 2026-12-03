@@ -41,7 +41,7 @@ const chapterCases=[
     };
    },spec.index);
    try{
-    await p.goto(baseline||'http://127.0.0.1:'+server.address().port+'/');
+    await p.goto(baseline||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
     await wait(p,()=>!PrinceSplash.active&&PrinceHall.inspect()?.status==='modular');
     if(!baseline&&!late)await wait(p,()=>Object.values(PrinceCelestialFilmScenery.inspect()).filter(x=>x==='ready').length===4);
     await p.locator('.hall-v11-enter').click();

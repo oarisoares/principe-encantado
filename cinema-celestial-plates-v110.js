@@ -45,7 +45,11 @@ function prepare(key){
  };
 }
 function prefetch(){for(const id of Object.keys(plates))load(id);}
-if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(prefetch,{timeout:1800});
-else setTimeout(prefetch,80);
+function afterPageLoad(){
+ if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(prefetch,{timeout:1800});
+ else setTimeout(prefetch,80);
+}
+if(document.readyState==='complete')afterPageLoad();
+else window.addEventListener('load',afterPageLoad,{once:true});
 window.PrinceCelestialFilmScenery=Object.freeze({prepare,hasFilm:key=>films.has(key),inspect:()=>Object.fromEntries([...entries].map(([id,v])=>[id,v.state]))});
 })();
