@@ -264,6 +264,13 @@ function tickLuckyHeart(){
 }
 function safePlatform(q){return !!q&&(q.broken||0)<=0&&q.type!=='wood'&&!enemies.some(e=>!e.dead&&e.plat===q);}
 function rememberCheckpoint(q){if(safePlatform(q))checkpoint={q,offset:clamp(p.x-q.x,18,q.w-18)};}
+// A guard can fall onto a saved platform after it was recorded. Prefer the closest safe lower platform, not an unconditional return to base.
+function recoveryPlatform(){
+ const saved=checkpoint?.q;
+ if(platforms.includes(saved)&&safePlatform(saved))return saved;
+ const reference=saved?.y??p.y;
+ return platforms.filter(q=>q.y>=reference&&safePlatform(q)).sort((a,b)=>a.y-b.y)[0]||platforms[0];
+}
 function die(reason,kind='enemy'){
  if(mode!=='playing'||(p.invul>0&&kind!=='fall'))return false;
  hearts=Math.max(0,hearts-1);heartsLost++;emitMission("heartLost");p.dead=true;p.vx=0;p.vy=0;
@@ -278,9 +285,9 @@ function stepDeath(dt){
  if(deathAnim.elapsed<deathAnim.duration)return;
  let d=deathAnim;deathAnim=null;
  if(!d.extra){setMode('lost');hooks.lose?.(d.reason,stats());return;}
- let q=checkpoint?.q;if(!safePlatform(q))q=platforms[0];let x=q.x+(q===checkpoint?.q?checkpoint.offset:q.w/2);
+ let q=recoveryPlatform();let x=q.x+(q===checkpoint?.q?checkpoint.offset:q.w/2);
  Object.assign(p,{x:clamp(x,q.x+18,q.x+q.w-18),y:q.y,vx:0,vy:0,ground:q,dead:false,invul:1.8,stun:0,stunTotal:0,land:0,launch:0,coyote:.09,airJumpUsed:false,wingFlap:0,idle:0,trailClock:0});
- cam=clamp(p.y-H*.59,0,currentTower.height-H);arrows=[];spells=[];
+ rememberCheckpoint(q);cam=clamp(p.y-H*.59,0,currentTower.height-H);arrows=[];spells=[];
  for(const e of enemies)if(!e.boss&&e.kind==='mago'&&e.magicCharge>0){e.magicCharge=0;e.magicCooldown=Math.max(1.15,e.magicCooldown||0);}
  setMode('playing');updateHUD();hooks.tracker?.();burst(p.x,p.y-18,'#ffe0a0',16);queueRewardCue('return',p.x,p.y-16);toast('Coração extra usado! Você voltou à plataforma segura.');
 }
