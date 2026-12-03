@@ -9,22 +9,22 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 | 03.1 | Salão R5 publicado, 14 entradas e panorama contínuo. | Confirmar nitidez, legibilidade e junções no telefone; registrar aceite visual. |
 | 03.2 | Nove ambientes novos mais a Galeria original, sem deslocar menus. | Conferir cada interior aberto, título, interação e arte no telefone. |
 | 03.3 | Dois NPCs com 16 poses publicadas. | Aprovação de silhueta e movimento em tela pequena; não trocar design aprovado. |
-| 03.4 | Fontes R1 recuperadas; iconografia agora ligada às telas reais na candidata, com fallback. | Aceitar estilo, validar os componentes restantes (molduras e estados), aprovar integração final. |
-| 03.5 | Telas e fluxo reais são a referência, não os 20 protótipos com dados fictícios. | Revisar visualmente todos os menus reais e respectivos estados vazios, bloqueados e ativos. |
+| 03.4 | Iconografia e acabamento do UI Kit no candidato: molduras e estados reais ativo, bloqueado e vazio. | Aceitar estilo, validar os componentes restantes (molduras e estados), aprovar integração final. |
+| 03.5 | Cinco perfis de navegador validaram o fluxo real do Salão até guarda-roupa, coleção e loja; botões e foco foram ajustados. | Revisar visualmente todos os menus reais e respectivos estados vazios, bloqueados e ativos. |
 | 03.6 | 15 torres/45 planos/5 tilesets no público; Reinos IV/V com fundos únicos. | Conferir leitura e continuidade durante campanha real por toque. |
 | 03.7 | 15 atlas implementados, famílias distintas e leitura de disparo preservada. | Validar legibilidade/antecipação e colisão por toque em aparelho. |
 | 03.8 | Cinco chefes publicados, HP preservados e testados 3/4/5/5/6. | Validar as cinco lutas em campanha real; Urso está excluído desta versão. |
-| 03.9 | Coleção, efeitos de coleta, impacto e checkpoint, Coração da Sorte já funcionam. | Fechar a lista aprovada de itens/efeitos restantes; checar legibilidade e níveis sonoros. |
-| 03.10 | Campanha canônica publicada, oito placas IV/V, locução canônica existente até ForestEnd. | Produzir/revisar roteiro, elenco/voz com uso autorizado, encenação e faixa final das 20 crônicas. IV/V ainda são legendados se não houver faixa aprovada. |
+| 03.9 | Coleta, impacto e checkpoint usam atlases originais na candidata, com fallback; Coração da Sorte preservado. | Fechar a lista aprovada de itens/efeitos restantes; checar legibilidade e níveis sonoros. |
+| 03.10 | Campanha canônica publicada, oito placas IV/V, locução canônica existente até ForestEnd. | Pré-produção R2 privada pronta (20 roteiros, 320 eventos e dois animáticos mudos); faltam elenco/voz, animação e faixa final. IV/V ainda são legendados se não houver faixa aprovada. |
 | 03.11 | Príncipe e princesa humanos já têm rigs animados na campanha base. | Revisão de atuação, expressões, continuidade e arte no dispositivo; não gerar novos personagens sem direção. |
 | 04.1 | Salão R5 no público: 14 entradas, teclado, toque emulado, posição de retorno. | Repetir no iPhone e Android físicos e verificar área segura e rotação. |
 | 04.2 | Cinco formas, 20 trajes, 320 poses-fonte e QA de atlas existente. | Verificar em movimento as habilidades das cinco formas e o fluxo de troca/persistência dos trajes. |
-| 04.3 | Menus/inventário/loja/recompensas/seletores usam dados reais; há uma candidata do UI Kit. | Revisar acabamento/cerimônias, todos os estados e navegação tocável em aparelho real. |
+| 04.3 | Menus/inventário/loja validaram débito Lunar de 1.000 gemas sem repetição, foco, contraste e estados, na candidata. | Revisar acabamento/cerimônias, todos os estados e navegação tocável em aparelho real. |
 | 04.4 | 15/15 torres automatizadas, cinco chefes e 75 combinações de rota auditadas. | Campanha manual contínua por toque; anotar torre, forma e circunstância em qualquer impedimento. |
 | 04.5 | Magos, arqueiros, guardas frágeis, Coração da Sorte e economia testados. | Aprovar equilíbrio de combate e requisitos de domínio sem fingir que cenário modelado é teste com jogadores. |
-| 04.6 | Infinita, recordes, cinco zonas e recompensas reais, primeira prova curta/10 mil plataformas. | Arte própria do percurso e teste manual prolongado em aparelho; ver teste técnico separado. |
+| 04.6 | Arte exclusiva das cinco zonas integrada na candidata, com transições e fallback; recordes e câmera testados separadamente. | Teste manual prolongado em iPhone e Android, com leitura de plataformas e transições. |
 | 04.7 | Canon, render 4:3 com fallback, pausa/replay/legendas e seleção de áudio preservados. | Encaixar e reproduzir as crônicas finais sem compartilhar narração errada ou liberar trajetória fora das regras. |
-| 04.8 | Migração v12/v15, cópia exata de teste e fluxo de exportar/importar existentes; save de atualização visual e rollback conferidos. | Teste físico em perfis descartáveis/dispositivos diferentes, sem usar save real como fixture. |
+| 04.8 | Teste de exportar/restaurar isolado cobre cancelamento, backups inválidos, carteira, trajes e recordes sem duplicação; saves reais não usados. | Teste físico em perfis descartáveis/dispositivos diferentes, sem usar save real como fixture. |
 | 04.9 | Edge, Chromium móvel e WebKit perfil iPhone já testados. | Safari/iPhone e Chrome/Android físicos, instalar no início, abrir instalado, áudio após gesto, rotação, retorno e reabrir. |
 | 04.10 | Publicação R5 confirmada; pós-hotfix visual já teve campanha automatizada passando. | Encerrar aceite de release só depois da homologação que restar acima, sem ocultar bloqueios nem mudar o histórico. |
 
@@ -32,6 +32,13 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 
 - Interface: dez telas reais em 320, 390, 768 e 1280 px no Edge e uma bateria no WebKit perfil iPhone, sem transbordamento ou recursos ausentes. 20 ícones distintos conferidos em uso; carteira tem fallback antigo se a arte oficial falha. Teclado e rótulos mantidos. Compras, desafios e guarda-roupa também passaram no teste de economia.
 - Infinita: a câmera antiga parava em torno de Y=0 (reproduzido: jogador 1514 px acima do visor aos 100.151 m). A correção libera coordenadas negativas exclusivamente nesse modo. O teste acelerado usa as plataformas produzidas pelo motor, exige câmera e entidades limitadas até 120.000 m, salto real no final, 7 marcos/110 gemas sem duplicar e save da história intacto. O reposicionamento entre plataformas é uma fixture explícita para o estresse, não uma partida humana. Trilha visual exclusiva e teste físico longo ainda não encerrados.
+
+### Lote seguinte integrado na candidata
+
+- Interface e inventário: [teste do lote em cinco perfis](https://github.com/oarisoares/principe-encantado/actions/runs/47111900266).
+- Infinita: [teste do lote no Chromium e WebKit](https://github.com/oarisoares/principe-encantado/actions/runs/47112231789), fluxo real pelo Salão, salto/pausa/saída, inclusive recurso bloqueado ou atrasado. Emulação não equivale a telefone físico.
+- Casos locais repetíveis no candidato: `node tools/test-campaign-forms-v110.cjs`, `node tools/test-progress-transfer-v110.cjs` e `node tools/test-reward-cues-v110.cjs`. Testam módulos reais com perfis descartáveis e Canvas/DOM simulados, não uma partida humana.
+- Crônicas: mapa editorial privado com 300 entradas e 20 desfechos, dois animáticos sem voz. Os rascunhos narrativos não foram incluídos na branch pública. Próximo passo: provar a renderização do personagem e traje exatos numa crônica piloto.
 
 ## Roteiro de aceite
 
