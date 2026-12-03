@@ -16,6 +16,59 @@ films.forestEnd={title:'A promessa dos dois',scenes:[['foxrescue','Um novo reenc
 const portraits={};for(const [k,v] of Object.entries(window.PRINCE_CINEMA_ART||{})){if(k.startsWith('cover/'))continue;const i=new Image();i.src=v;portraits[k]=i;}
 const voiceAsset='assets/v1.1/cinema/narration-pt-br.mp3';
 const narration={source:window.document?new URL(voiceAsset,window.document.baseURI).href:voiceAsset,voice:"Afonso · português brasileiro",clips:{"prologue":[[0.152,5.41],[5.554,12.727],[12.709,17.497],[17.52,22.579],[22.689,29.475]],"bridge0":[[29.588,36.589],[36.677,40.604]],"bridge1":[[40.626,47.077]],"desert":[[47.157,52.203],[52.195,58.362],[58.416,64.007],[64.363,70.09]],"bridge3":[[70.266,74.979],[75.032,78.323]],"bridge4":[[78.346,85.131]],"forest":[[85.335,89.852],[89.784,96.129],[96.044,101.317],[101.309,107.8],[107.943,112.581]],"bridge6":[[112.755,119.209]],"bridge7":[[119.383,125.912]],"forestEnd":[[125.965,132.425],[132.417,138.023],[137.955,143.74]]}};
+// Explicit alternate films use only the exact release atlas declared by form and skin.
+const CHRONICLE_KEY=/^chronicle:(sapo|coelho|raposa|coruja|bruxa):(real|aventureiro|dourado|lunar):([0-9]|1[0-4]):(enter|win|ending)$/;
+const CHRONICLE_ATLAS_TIMEOUT=4200,chronicleAtlases=new Map();
+let chronicleIndex=null;
+function chronicleActor(key,data){
+ const id=CHRONICLE_KEY.exec(key),a=data.chronicle;
+ if(!id||!a||a.form!==id[1]||a.skin!==id[2]||!Array.isArray(data.scenes)||!data.scenes.length||
+    data.scenes.some(s=>!Array.isArray(s)||typeof s[0]!=='string'||typeof s[1]!=='string'||typeof s[2]!=='string'||!Number.isFinite(s[3])||s[3]<=0))return null;
+ return {form:id[1],skin:id[2],atlas:null};
+}
+function boundedChronicleLoad(p){
+ let timer;
+ const deadline=new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(Error('Chronicle media timed out')),CHRONICLE_ATLAS_TIMEOUT);});
+ return Promise.race([p,deadline]).finally(()=>window.clearTimeout(timer));
+}
+function chronicleAtlas(a){
+ const atlasKey=a.form+':'+a.skin;
+ if(chronicleAtlases.has(atlasKey))return chronicleAtlases.get(atlasKey);
+ if(!chronicleIndex)chronicleIndex=boundedChronicleLoad(Promise.resolve().then(()=>window.fetch('assets/v1.1/release-sprites.json'))
+  .then(r=>{if(!r.ok)throw Error('Release index unavailable');return r.json();})
+  .then(data=>{if(data?.schema_version!==1||!Array.isArray(data.sets))throw Error('Release index invalid');return data.sets;})
+ ).catch(error=>{chronicleIndex=null;throw error;});
+ const pending=boundedChronicleLoad(chronicleIndex.then(sets=>{
+  const matches=sets.filter(x=>x?.character===a.form&&x.skin_id===a.skin);
+  const prefix='assets/v1.1/sprites/'+a.form+'/'+a.form+'-';
+  const path=matches.length===1&&matches[0].runtime;
+  if(typeof path!=='string'||!path.startsWith(prefix))throw Error('Exact chronicle atlas missing');
+  const folder=path.slice(prefix.length);
+  if(!/^[a-z0-9][a-z0-9.-]*$/.test(folder)||!folder.includes('-'+a.skin+'-')||folder.includes('..')||!folder.includes('-runtime-launch-'))throw Error('Chronicle atlas path invalid');
+  return new Promise((resolve,reject)=>{
+   const image=new Image();
+   image.onload=()=>{if(image.naturalWidth===512&&image.naturalHeight===512)resolve(image);else reject(Error('Chronicle atlas dimensions invalid'));};
+   image.onerror=()=>reject(Error('Chronicle atlas unavailable'));
+   image.src=path+'/atlas.webp';
+  });
+ })).catch(error=>{chronicleAtlases.delete(atlasKey);throw error;});
+ chronicleAtlases.set(atlasKey,pending);
+ return pending;
+}
+function paintChronicle(c,actor,kind,t,u){
+ // This neutral stage is a deliberate placeholder, not a canonical scene.
+ const moving=kind==='walk'||kind==='approach',hovering=kind==='hover'&&(actor.form==='bruxa'||actor.form==='coruja');
+ const n=hovering?8+Math.floor(t*8)%4:moving?4+Math.floor(t*8)%4:Math.floor(t*4)%4;
+ const size=188,x=W/2+(moving?42*(ease(u)-.5):0),ground=F-(hovering?12+Math.sin(t*4)*3:0);
+ c.save();c.setTransform?.(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+ const g=c.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#211a34');g.addColorStop(1,'#110d1e');
+ c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#09071090';c.beginPath();c.ellipse(x,F+2,42,7,0,0,Math.PI*2);c.fill();
+ c.imageSmoothingEnabled=true;
+ c.drawImage(actor.atlas,(n%4)*128,Math.floor(n/4)*128,128,128,x-size*.5,ground-size*116/128,size,size);
+ c.restore();
+}
 let run=null,serial=0,voiceAudio=null,voiceFailed=false,voiceState='off',loading=false,voiceAttempt=0,requestedScene=-1,clipTimer=null;
 function clearClipTimer(){if(clipTimer!==null){window.clearTimeout?.(clipTimer);clipTimer=null;}}
 function enforceClip(a){
@@ -31,7 +84,7 @@ function stopVoice(){clearClipTimer();voiceAttempt++;if(voiceAudio){try{voiceAud
 function voiceTrack(filmKey,data){
  const canonical=narration.clips[filmKey==='moon'?'forest':filmKey];
  if(canonical)return {source:narration.source,clips:canonical};
- const id=/^chronicle:(sapo|coelho|raposa|coruja|bruxa):(real|aventureiro|dourado|lunar):([0-9]|1[0-4]):(enter|win|ending)$/.exec(filmKey),v=data.voice;
+ const id=CHRONICLE_KEY.exec(filmKey),v=data.voice;
  if(!id||v?.approved!==true||!Array.isArray(v.clips)||v.clips.length!==data.scenes.length)return null;
  const base='assets/v1.1/chronicles/'+id[1]+'/'+id[2]+'/'+id[3]+'-'+id[4];
  if(!['.wav','.mp3','.ogg'].some(ext=>v.source===base+ext))return null;
@@ -42,7 +95,7 @@ function segment(){return run?.track?.clips[run.index]||null;}
 function reportFailure(a){if(a!==voiceAudio||!run||!run.voice)return;clearClipTimer();voiceAttempt++;voiceFailed=true;loading=false;voiceState='unavailable';try{a.pause();}catch(_){}emit();}
 function seek(a,clip){if(!run||!clip)return false;let target=clip[0]+Math.max(0,run.elapsed-.18);if(target>=clip[1]-.025)return false;try{if(Math.abs(a.currentTime-target)>.22)a.currentTime=target;return true;}catch(_){return false;}}
 function requestVoice(force=false){
- if(!run||!run.voice||run.paused||voiceFailed)return;
+ if(!run||run.waiting||!run.voice||run.paused||voiceFailed)return;
  const clip=segment();if(!clip||run.elapsed>clip[1]-clip[0]+.18){if(voiceAudio)voiceAudio.pause();clearClipTimer();voiceState=restingVoice();return;}
  try{
   if(!voiceAudio){const AudioClass=window.Audio;if(!AudioClass){voiceState='unavailable';voiceFailed=true;return;}const a=new AudioClass();voiceAudio=a;a.preload='metadata';a.volume=.94;a.src=run.track.source;
@@ -66,15 +119,24 @@ function syncVoice(){
  if(a.readyState>=1&&!a.paused&&!loading)seek(a,clip);
 }
 function stop(){serial++;releaseAudio();run=null;}
-function finish(){if(!run)return;let cb=run.done;stop();cb();}
+function finish(result){if(!run)return;let cb=run.done;stop();if(result)cb(result);else cb();}
 function setPaused(value){if(!run)return false;if(run.paused===value)return value;run.paused=value;run.last=null;if(value)stopVoice();else requestVoice(true);emit();return value;}
 function pause(){return setPaused(!run?.paused);}
 function voice(v){if(!run)return;run.voice=!!v;if(!v)stopVoice();else{if(voiceFailed)releaseAudio();voiceFailed=false;voiceState=restingVoice();requestVoice(true);}emit();}
 window.document?.addEventListener('visibilitychange',()=>{if(window.document.hidden&&run)setPaused(true);});
 function voices(){return [];}
-function play(key,canvas,update,done,narrationEnabled=true){stop();const data=films[key];if(!data){done();return;}run={id:++serial,key,data,track:voiceTrack(key,data),newScenery:window.PrinceLateFilmScenery?.prepare(key),ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:window.document?.hidden===true,voice:!!narrationEnabled,update,done};if(run.voice){voiceState=restingVoice();requestVoice(true);}emit();let id=run.id;requestAnimationFrame(t=>tick(t,id));}
+function play(key,canvas,update,done,narrationEnabled=true){
+ stop();const data=films[key];if(!data){done();return;}
+ const alternate=typeof key==='string'&&key.startsWith('chronicle:'),actor=alternate?chronicleActor(key,data):null;
+ if(alternate&&!actor){done({status:'unavailable'});return;}
+ const id=++serial;
+ run={id,key,data,actor,waiting:!!actor,track:voiceTrack(key,data),newScenery:actor?null:window.PrinceLateFilmScenery?.prepare(key),ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:window.document?.hidden===true,voice:!!narrationEnabled,update,done};
+ function start(){if(run?.id!==id)return;run.waiting=false;if(run.voice){voiceState=restingVoice();requestVoice(true);}emit();requestAnimationFrame(t=>tick(t,id));}
+ if(!actor){start();return;}
+ chronicleAtlas(actor).then(image=>{if(run?.id!==id)return;actor.atlas=image;start();},()=>{if(run?.id===id)finish({status:'unavailable'});});
+}
 function emit(){let f=run;if(!f)return;let d=f.data.scenes,sc=d[f.index],total=d.reduce((a,b)=>a+b[3],0),spent=d.slice(0,f.index).reduce((a,b)=>a+b[3],0)+f.elapsed;f.update({title:sc[1],line:sc[2],index:f.index+1,count:d.length,percent:cl(100*spent/total,0,100),paused:f.paused,voiceEnabled:f.voice,voiceState});}
-function tick(now,id){if(!run||run.id!==id)return;let f=run,dt=f.last==null?0:cl((now-f.last)/1000,0,.12);f.last=now;if(!f.paused)f.elapsed+=dt;let sc=f.data.scenes[f.index];if(f.elapsed>=sc[3]){f.elapsed-=sc[3];f.index++;if(f.index>=f.data.scenes.length){finish();return;}sc=f.data.scenes[f.index];requestVoice(true);f.lastPaint=-Infinity;}syncVoice();if(!f.paused&&now-f.lastPaint>=32){f.lastPaint=now;emit();paint(f.ctx,sc[0],f.elapsed,cl(f.elapsed/sc[3],0,1));}requestAnimationFrame(t=>tick(t,id));}
+function tick(now,id){if(!run||run.id!==id)return;let f=run,dt=f.last==null?0:cl((now-f.last)/1000,0,.12);f.last=now;if(!f.paused)f.elapsed+=dt;let sc=f.data.scenes[f.index];if(f.elapsed>=sc[3]){f.elapsed-=sc[3];f.index++;if(f.index>=f.data.scenes.length){finish();return;}sc=f.data.scenes[f.index];requestVoice(true);f.lastPaint=-Infinity;}syncVoice();if(!f.paused&&now-f.lastPaint>=32){f.lastPaint=now;emit();const progress=cl(f.elapsed/sc[3],0,1);if(f.actor)paintChronicle(f.ctx,f.actor,sc[0],f.elapsed,progress);else paint(f.ctx,sc[0],f.elapsed,progress);}requestAnimationFrame(t=>tick(t,id));}
 function paint(c,kind,t,u){
 const q=ease(u),desert=/rabbit|desert|moon/.test(kind),dark=/witch|curse|abduct|omen|moon/.test(kind),outside=/journey|abduct|omen/i.test(kind),ground=F;
 c.save();c.setTransform?.(2,0,0,2,0,0);c.imageSmoothingEnabled=true;c.clearRect(0,0,W,H);
