@@ -20,11 +20,33 @@ const narration={source:window.document?new URL(voiceAsset,window.document.baseU
 const CHRONICLE_KEY=/^chronicle:(sapo|coelho|raposa|coruja|bruxa):(real|aventureiro|dourado|lunar):([0-9]|1[0-4]):(enter|win|ending)$/;
 const CHRONICLE_ATLAS_TIMEOUT=4200,chronicleAtlases=new Map();
 let chronicleIndex=null;
+const chronicleStages=new Map();
+const stageLibrary=Object.freeze({
+ reflection:Object.freeze({
+  plate:'assets/v1.1/realms/castle/towers/1-1/cover.webp',
+  cuts:Object.freeze(['reflection-wide','reflection-detail'])
+ })
+});
 function chronicleActor(key,data){
  const id=CHRONICLE_KEY.exec(key),a=data.chronicle;
  if(!id||!a||a.form!==id[1]||a.skin!==id[2]||!Array.isArray(data.scenes)||!data.scenes.length||
     data.scenes.some(s=>!Array.isArray(s)||typeof s[0]!=='string'||typeof s[1]!=='string'||typeof s[2]!=='string'||!Number.isFinite(s[3])||s[3]<=0))return null;
- return {form:id[1],skin:id[2],atlas:null};
+ const stageKey=a.stage,stage=stageKey===undefined?null:Object.hasOwn(stageLibrary,stageKey)?stageLibrary[stageKey]:null;
+ if(stageKey!==undefined&&(!stage||stage.cuts.length!==data.scenes.length||
+    data.scenes.some((s,i)=>s[0]!==stage.cuts[i]||s[3]>30)))return null;
+ return {form:id[1],skin:id[2],atlas:null,stage,plate:null};
+}
+function chronicleStage(stage){
+ if(!stage)return Promise.resolve(null);
+ if(chronicleStages.has(stage.plate))return chronicleStages.get(stage.plate);
+ const pending=boundedChronicleLoad(new Promise((resolve,reject)=>{
+  const image=new Image();
+  image.onload=()=>{if(image.naturalWidth>=480&&image.naturalHeight>=360)resolve(image);else reject(Error('Chronicle stage dimensions invalid'));};
+  image.onerror=()=>reject(Error('Chronicle stage unavailable'));
+  image.src=stage.plate;
+ })).catch(error=>{chronicleStages.delete(stage.plate);throw error;});
+ chronicleStages.set(stage.plate,pending);
+ return pending;
 }
 function boundedChronicleLoad(p){
  let timer;
@@ -55,7 +77,58 @@ function chronicleAtlas(a){
  chronicleAtlases.set(atlasKey,pending);
  return pending;
 }
+function paintReflection(c,actor,kind,t,u){
+ const detail=kind==='reflection-detail',tau=Math.PI*2;
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
+ const step=detail||reduced?1:ease(cl((t-.57)/3.36,0,1));
+ const x=108+98*step,y=251+13*step;
+ const moving=!detail&&!reduced&&t>.60&&t<3.86;
+ const n=moving?4+Math.floor(t*8)%4:reduced?0:detail&&t>1.78&&t<1.96?2:Math.floor(t*2.1)%2;
+ const q=reduced?0:ease(u),zoom=detail?1.22+.06*q:1+.06*q,dw=W/zoom,dh=H/zoom;
+ const cx=cl(detail?247+4*q:240-6*q,dw/2,W-dw/2);
+ const cy=cl(detail?204+5*q:180+10*q,dh/2,H-dh/2);
+ c.save();c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,H);
+ c.scale(zoom,zoom);c.translate(dw/2-cx,dh/2-cy);
+ const image=actor.plate, sw=Math.min(image.naturalWidth,image.naturalHeight*W/H),sh=sw*H/W;
+ c.imageSmoothingEnabled=true;
+ c.drawImage(image,(image.naturalWidth-sw)/2,(image.naturalHeight-sh)/2,sw,sh,0,0,W,H);
+ let g=c.createLinearGradient(0,147,0,H);
+ g.addColorStop(0,'#0e092800');g.addColorStop(1,'#0e09288d');c.fillStyle=g;c.fillRect(0,147,W,H-147);
+ const px=274,py=268,b=reduced?.78:detail?.78+.10*Math.cos(t):ease(cl((t-.12)/1.45,0,1))*(.81+.08*Math.sin(t));
+ c.save();c.translate(px,py);c.scale(1.4,.58);
+ g=c.createRadialGradient(0,0,0,0,0,75);
+ g.addColorStop(0,'rgba(193,160,249,'+(.32*b)+')');g.addColorStop(1,'#c1a0f900');
+ c.fillStyle=g;c.fillRect(-75,-75,150,150);c.restore();
+ const petal=(a,r)=>[px+Math.cos(a)*r*1.26+Math.sin(a)*r*.26,py+Math.sin(a)*r*.39];
+ for(const r of [51,43,23,8]){
+  c.beginPath();c.ellipse(px,py,r*1.26,r*.39,0,0,tau);
+  c.strokeStyle='rgba(245,201,134,'+(.42*b)+')';c.stroke();
+ }
+ const colors=['194,146,251','247,202,144','161,178,255','214,137,220'];
+ for(let j=0;j<12;j++){
+  const a=j*tau/12,pts=[petal(a,10.5),petal(a-.21,26.5),petal(a,41),petal(a+.21,26.5)];
+  c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();
+  c.fillStyle='rgba('+colors[j%4]+','+(.20*b)+')';c.fill();c.strokeStyle='rgba('+colors[j%4]+','+(.56*b)+')';c.stroke();
+ }
+ if(!reduced){
+  const et=detail?t+5.28:t;
+  for(let j=0;j<2;j++){
+   const a=(et-4.14-j*.67)/2.30;if(a<=0||a>=1)continue;
+   const r=13+50*a;c.beginPath();c.ellipse(px,py,r*1.26,r*.31,0,0,tau);
+   c.strokeStyle='rgba(193,160,249,'+(.34*(1-a)**2)+')';c.stroke();
+  }
+  for(let j=0;j<18;j++){
+   c.fillStyle='rgba(233,208,250,'+(.06+.13*(.5+.5*Math.sin(et*1.6+j)))+')';
+   c.fillRect((58+35*j+et*(1+j%3))%W,((27+41*j-1.5*et)%230+230)%230,j%7===0?1.5:1,1);
+  }
+ }
+ c.beginPath();c.ellipse(x+2,y,26,5.5,0,0,tau);c.fillStyle='#0a041a82';c.fill();
+ const size=103;
+ c.drawImage(actor.atlas,(n%4)*128,Math.floor(n/4)*128,128,128,x-size*.5,y-size*115/128,size,size);
+ c.restore();
+}
 function paintChronicle(c,actor,kind,t,u){
+ if(actor.stage)return paintReflection(c,actor,kind,t,u);
  // This neutral stage is a deliberate placeholder, not a canonical scene.
  const moving=kind==='walk'||kind==='approach',hovering=kind==='hover'&&(actor.form==='bruxa'||actor.form==='coruja');
  const n=hovering?8+Math.floor(t*8)%4:moving?4+Math.floor(t*8)%4:Math.floor(t*4)%4;
@@ -133,7 +206,9 @@ function play(key,canvas,update,done,narrationEnabled=true){
  run={id,key,data,actor,waiting:!!actor,track:voiceTrack(key,data),newScenery:actor?null:window.PrinceLateFilmScenery?.prepare(key),ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:window.document?.hidden===true,voice:!!narrationEnabled,update,done};
  function start(){if(run?.id!==id)return;run.waiting=false;if(run.voice){voiceState=restingVoice();requestVoice(true);}emit();requestAnimationFrame(t=>tick(t,id));}
  if(!actor){start();return;}
- chronicleAtlas(actor).then(image=>{if(run?.id!==id)return;actor.atlas=image;start();},()=>{if(run?.id===id)finish({status:'unavailable'});});
+ Promise.all([chronicleAtlas(actor),chronicleStage(actor.stage)]).then(([image,plate])=>{
+  if(run?.id!==id)return;actor.atlas=image;actor.plate=plate;start();
+ },()=>{if(run?.id===id)finish({status:'unavailable'});});
 }
 function emit(){let f=run;if(!f)return;let d=f.data.scenes,sc=d[f.index],total=d.reduce((a,b)=>a+b[3],0),spent=d.slice(0,f.index).reduce((a,b)=>a+b[3],0)+f.elapsed;f.update({title:sc[1],line:sc[2],index:f.index+1,count:d.length,percent:cl(100*spent/total,0,100),paused:f.paused,voiceEnabled:f.voice,voiceState});}
 function tick(now,id){if(!run||run.id!==id)return;let f=run,dt=f.last==null?0:cl((now-f.last)/1000,0,.12);f.last=now;if(!f.paused)f.elapsed+=dt;let sc=f.data.scenes[f.index];if(f.elapsed>=sc[3]){f.elapsed-=sc[3];f.index++;if(f.index>=f.data.scenes.length){finish();return;}sc=f.data.scenes[f.index];requestVoice(true);f.lastPaint=-Infinity;}syncVoice();if(!f.paused&&now-f.lastPaint>=32){f.lastPaint=now;emit();const progress=cl(f.elapsed/sc[3],0,1);if(f.actor)paintChronicle(f.ctx,f.actor,sc[0],f.elapsed,progress);else paint(f.ctx,sc[0],f.elapsed,progress);}requestAnimationFrame(t=>tick(t,id));}
@@ -301,5 +376,6 @@ if(kind==='wedding'){
 c.restore();for(let j=0;j<7;j++){c.globalAlpha=.12+.2*Math.abs(Math.sin(j+t));ellipse((j*137+t*9)%W,((j*79-t*7)%H+H)%H,j%7===0?1.8:.8,j%7===0?1.8:.8,'#ffefcf');}c.globalAlpha=1;
 rect(0,0,W,H,rad(W/2,H*.46,330,'#00000000','#1a102b55'));rect(0,0,W,9,'#130e20');rect(0,H-9,W,9,'#130e20');let fade=cl(Math.max(1-u*10,1-(1-u)*10),0,1);if(fade>0){c.globalAlpha=fade;rect(0,0,W,H,'#130e20');c.globalAlpha=1;}c.restore();
 }
-window.PrinceCinema={films,play,pause,voice,voices,stop,finish,get active(){return !!run;},get voiceState(){return voiceState;},get narrationSource(){return narration.source;}};
+function skip(){finish(run?.actor?{status:'skipped'}:undefined);}
+window.PrinceCinema={films,play,pause,voice,voices,stop,finish:skip,get active(){return !!run;},get voiceState(){return voiceState;},get narrationSource(){return narration.source;}};
 })();

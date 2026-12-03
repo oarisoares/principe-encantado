@@ -1,0 +1,26 @@
+name: QA isolated chronicle staging
+on:
+  push:
+    branches: [codex/qa-v1.1-chronicle-staging]
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/test-chronicle-cast-v110.cjs && node tools/test-chronicle-availability-v110.cjs
+      - run: npm --prefix /tmp/prince-qa install playwright-core@1.57.0
+      - run: /tmp/prince-qa/node_modules/.bin/playwright-core install --with-deps chromium webkit
+      - run: node tools/test-chronicle-stage-browser-v110.cjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/prince-qa/node_modules/playwright-core
+          STAGE_QA_DIR: /tmp/prince-qa/staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neutral-staging-qa
+          path: /tmp/prince-qa/staging
