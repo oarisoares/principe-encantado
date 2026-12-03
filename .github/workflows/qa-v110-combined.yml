@@ -1,0 +1,27 @@
+name: QA da candidata V1.1 combinada
+on:
+  push:
+    branches: [codex/qa-v1.1-combinada]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          node tools/test-progress-transfer-v110.cjs
+          node tools/test-campaign-forms-v110.cjs
+          node tools/test-reward-cues-v110.cjs
+          node tools/test-infinite-backdrop-v110.cjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - run: |
+          node tools/test-ui-polish-runtime-v110.cjs
+          QA_ENGINE=chromium node tools/test-infinite-backdrop-browser-v110.cjs
+          QA_ENGINE=webkit node tools/test-infinite-backdrop-browser-v110.cjs
