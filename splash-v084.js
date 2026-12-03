@@ -3,6 +3,26 @@
 'use strict';
 const DURATION=5000;
 let shown=false,active=false;
+function addScene(splash){
+ const picture=document.createElement('picture'), source=document.createElement('source'), img=document.createElement('img');
+ picture.className='splash-scene-picture';picture.setAttribute('aria-hidden','true');
+ source.media='(orientation: portrait)';source.srcset='assets/v1.1/splash/portrait.webp';
+ img.alt='';img.decoding='async';img.fetchPriority='high';
+ picture.append(source,img);
+ splash.insertBefore(picture,splash.querySelector('.splash-vignette'));
+ let choice=false, timer=0;
+ function reveal(painted){
+  if(choice)return;
+  choice=true;clearTimeout(timer);
+  splash.classList.remove('scene-selecting');
+  if(painted)splash.classList.add('scene-painted');
+  else picture.remove();
+ }
+ splash.classList.add('scene-selecting');
+ timer=setTimeout(()=>reveal(false),420);
+ img.src='assets/v1.1/splash/desktop.webp';
+ img.decode().then(()=>reveal(!!img.naturalWidth),()=>reveal(false));
+}
 function play(){
  if(shown)return false;
  shown=true;
@@ -16,6 +36,7 @@ function play(){
  shell.inert=true;shell.setAttribute('aria-hidden','true');
  function block(e){e.preventDefault();e.stopImmediatePropagation();}
  window.addEventListener('keydown',block,true);window.addEventListener('keyup',block,true);
+ addScene(splash);
  document.body.appendChild(splash);active=true;
  setTimeout(()=>{
   if(!active)return;active=false;

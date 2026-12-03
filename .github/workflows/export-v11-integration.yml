@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/export-v11-integration.yml'
       - 'index.html'
+      - 'game-ui-v081.css'
+      - 'splash-v084.js'
+      - 'assets/v1.1/splash/**'
       - 'install-v071.js'
       - 'economy-v110.js'
       - 'wardrobe-v110.js'

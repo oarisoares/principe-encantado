@@ -17,6 +17,7 @@ for(const f of fs.readdirSync(root))if(/\.(?:js|html|css|json|webmanifest)$/.tes
 copy('icons');
 for(const f of fs.readdirSync(path.join(root,'assets')))if(f!=='v1.1')copy('assets/'+f);
 const base='assets/v1.1/';
+for(const opening of ['desktop','portrait'])copy(base+'splash/'+opening+'.webp');
 const hall=read(base+'hall/manifest.json');
 copy(base+'hall/layout.json'); copy(base+'hall/manifest.json');
 assert.equal(hall.assets.length,72);
