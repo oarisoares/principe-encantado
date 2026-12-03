@@ -20,6 +20,8 @@ on:
       - 'realm-scene-v110.js'
       - 'enemy-scene-v110.js'
       - 'reward-effect-v110.js'
+      - 'lucky-heart-v110.js'
+      - 'tools/test-lucky-heart-v110.cjs'
       - 'room-art-v110.js'
       - 'assets/v1.1/ui/icons/back.svg'
       - 'assets/v1.1/ui/icons/settings.svg'
@@ -50,6 +52,7 @@ jobs:
           node --check hall-v110.js
           node tools/test-economy-rules-v110.cjs /tmp/prince-runtime
           node tools/test-chronicle-voice-contract.cjs /tmp/prince-runtime
+          node tools/test-lucky-heart-v110.cjs /tmp/prince-runtime
       - uses: actions/upload-artifact@v4
         with:
           name: prince-v11-integration-runtime
