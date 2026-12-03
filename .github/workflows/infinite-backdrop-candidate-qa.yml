@@ -1,0 +1,30 @@
+name: Infinite backdrop candidate QA
+on:
+  push:
+    branches: ['codex/v1.1-infinita-arte-qa']
+permissions:
+  contents: read
+jobs:
+  real-entry:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/test-infinite-backdrop-v110.cjs
+      - run: npm install --no-save --no-audit --no-fund playwright@1.57.0
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          mkdir -p "$RUNNER_TEMP/infinite-proofs"
+          PLAYWRIGHT_MODULE=playwright QA_ENGINE=${{ matrix.engine }} QA_SCREENSHOTS="$RUNNER_TEMP/infinite-proofs" node tools/test-infinite-backdrop-browser-v110.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infinite-proof-${{ matrix.engine }}
+          path: ${{ runner.temp }}/infinite-proofs/
+          retention-days: 7
