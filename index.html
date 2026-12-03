@@ -300,19 +300,20 @@ function bossMagic(e,dt){
  }
  return false;
 }
-const ORDINARY_MAGIC={windup:.72,radius:8,offset:22,maxRange:185,minRange:48,vertical:34};
+// 60 world units is the ordinary enemy sprite width before viewport scaling.
+const ORDINARY_ENEMY_SIZE=60;
+const ORDINARY_MAGIC={windup:.72,radius:8,offset:22,maxRange:185,minRange:48,vertical:34,travel:2*ORDINARY_ENEMY_SIZE};
 function ordinaryMagic(e,dt){
  const m=ORDINARY_MAGIC;
  const stagger=Math.abs(e.id||0)%3;
  e.magicCooldown=Math.max(0,(e.magicCooldown??(1.35+stagger*.25))-dt);
  const y=e.feet-m.offset, dx=p.x-e.x, dy=Math.abs(p.y-e.feet), visible=y>=cam+50&&y<=cam+H-10;
  if(e.magicCharge>0){
-  // Lock direction when warning starts; a large dodge or respawn cancels the charge.
-  if(p.invul>0||!visible||dy>90||Math.abs(dx)>230||e.hitTimer>0){e.magicCharge=0;e.magicCooldown=1.15;return false;}
+  // A committed cast keeps its initial direction, even if the target leaves sight.
   e.magicCharge=Math.max(0,e.magicCharge-dt);
   if(e.magicCharge===0){
-   const d=e.magicDir, speed=105+3*(currentTower.worldIndex||0);
-   spells.push({x:e.x+d*19,y,vx:d*speed,life:1.65,r:m.radius,ordinary:true});
+   const d=e.magicDir, speed=105+3*(currentTower.worldIndex||0), x=e.x+d*19;
+   spells.push({x,y,vx:d*speed,life:m.travel/speed,r:m.radius,ordinary:true,endX:x+d*m.travel});
    e.magicCooldown=3.8+stagger*.22;e.shotAnim=.27;burst(e.x+d*19,y,'#d3afff',5);beep('magic');
   }
   return true;
@@ -345,7 +346,25 @@ function step(dt){if(mode!=='playing')return;time+=dt;elapsed+=dt;if(currentTowe
   if(p.invul<=0&&a.life>0&&Math.abs(a.x-p.x)<C.player.w*.5+5&&a.y>p.y-C.player.h-3&&a.y<p.y+3){a.life=0;burst(a.x,a.y,'#e5bc8d',8);die('Uma flecha atingiu você. Observe a mira do arqueiro e salte para desviar.','arrow');break;}}
  arrows=arrows.filter(a=>a.life>0&&a.x>-45&&a.x<W+45&&a.y>-60&&a.y<currentTower.height+60);
  if(mode!=='playing')return;
- for(const m of spells){m.x+=m.vx*dt;m.life-=dt;if(p.invul<=0&&m.life>0&&Math.abs(m.x-p.x)<C.player.w*.5+m.r&&m.y+m.r>p.y-C.player.h&&m.y-m.r<p.y){m.life=0;burst(m.x,m.y,'#c9a5ff',15);die(m.ordinary?'A esfera de um mago atingiu você. Salte ao ver o brilho e o aviso.':'A magia do guardião atingiu você. Salte quando ele começar a carregar.','magic');break;}}
+ for(const m of spells){
+  let inReach;
+  if(m.ordinary){
+   // Sweep the bolt only as far as two sprite widths from its firing point.
+   const from=m.x, d=Math.sign(m.vx), speed=Math.abs(m.vx);
+   const remaining=Math.max(0,(m.endX-from)*d), travel=Math.min(remaining,speed*dt);
+   m.x=travel===remaining?m.endX:from+d*travel;
+   m.life=(remaining-travel)/speed;
+   const left=d>0?from-m.r:Math.max(m.endX,m.x-m.r);
+   const right=d>0?Math.min(m.endX,m.x+m.r):from+m.r;
+   inReach=travel>0&&p.x+C.player.w*.5>left&&p.x-C.player.w*.5<right;
+  }else{
+   m.x+=m.vx*dt;m.life-=dt;
+   inReach=m.life>0&&Math.abs(m.x-p.x)<C.player.w*.5+m.r;
+  }
+  if(p.invul<=0&&inReach&&m.y+m.r>p.y-C.player.h&&m.y-m.r<p.y){
+   m.life=0;burst(m.x,m.y,'#c9a5ff',15);die(m.ordinary?'A esfera de um mago atingiu você. Salte ao ver o brilho e o aviso.':'A magia do guardião atingiu você. Salte quando ele começar a carregar.','magic');break;
+  }
+ }
  spells=spells.filter(m=>m.life>0&&m.x>-60&&m.x<W+60);
  if(mode!=='playing')return;
  if(p.invul<=0)for(const e of enemies){if(e.dead||e.plat.broken>0)continue;let top=e.feet-(e.boss?57:43);if(e.hitTimer>0)continue;if(p.y>top+3&&p.y-C.player.h<e.feet-2&&Math.abs(p.x-e.x)<C.player.w/2+10){die('Você encostou em um inimigo. Acerte-o por cima para derrotá-lo.','enemy');return;}}
@@ -584,8 +603,8 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 <script src="room-art-v110.js?v=110r2"></script>
 <script src="economy-v110.js?v=110l1"></script>
 <script src="narrative-v110.js?v=110n2"></script>
-<script src="hall-v091.js?v=101"></script>
-<script src="hall-v110.js?v=110a3"></script>
+<script src="hall-v091.js?v=101up1"></script>
+<script src="hall-v110.js?v=110up1"></script>
 <script src="infinite-v095.js?v=110m1"></script>
 <script src="streaks-v084.js?v=084"></script>
 <script src="splash-v084.js?v=084"></script>
