@@ -462,7 +462,7 @@ function drawMagicOrb(x,y,r,t,dir=1,charge=false){
 }
 function drawEnemyDeath(e,c){let d=e.death;if(!d)return;let q=clamp((time-d.at)/.60,0,1);if(q>=1)return;let sz=e.boss?80:60;ctx.save();ctx.translate(d.x,d.y-c-Math.sin(q*Math.PI)*17+q*14);ctx.rotate(d.dir*q*.72);ctx.globalAlpha=1-q;ctx.scale(1-.5*q,1-.6*q);if((customTower||mode==='menu'||mode==='cinema'||!window.PrinceEnemyScene?.draw(ctx,currentTower,e,time,-sz/2,-sz*.94,sz,sz))&&!Art?.enemy(ctx,e,time,-sz/2,-sz*.94,sz,sz))draw('inimigos/'+(e.kind||'guarda')+'_01.png',-sz/2,-sz*.94,sz,sz,d.dir<0);ctx.restore();}
 function drawPlayerDeath(c){let d=deathAnim;if(!d)return;let u=clamp(d.elapsed/d.duration,0,1),sz=C.player.visual;
- ctx.save();ctx.translate(d.x,d.y-c+(d.kind==='fall'?Math.min(1,u*4)*4:-Math.sin(u*Math.PI)*26)+u*12);ctx.globalAlpha=1-Math.max(0,(u-.3)/.7);ctx.rotate(d.kind==='fall'?0:-d.dir*u*1.4);let w=sz*(d.kind==='fall'?1+.25*Math.sin(u*Math.PI):1-.25*u),h=sz*(d.kind==='fall'?1-.5*Math.sin(Math.min(1,u*2)*Math.PI/2):1-.2*u);if(!Art?.frame(ctx,animal,15,-w/2,-h*.94,w,h,d.dir<0,skin))drawHero('pouso',3,-w/2,-h*.94,w,h,d.dir<0);ctx.restore();
+ ctx.save();ctx.translate(d.x,d.y-c+(d.kind==='fall'?Math.min(1,u*4)*4:-Math.sin(u*Math.PI)*26)+u*12);ctx.globalAlpha=1-Math.max(0,(u-.3)/.7);ctx.rotate(d.kind==='fall'?0:-d.dir*u*1.4);let w=sz*(d.kind==='fall'?1+.25*Math.sin(u*Math.PI):1-.25*u),h=sz*(d.kind==='fall'?1-.5*Math.sin(Math.min(1,u*2)*Math.PI/2):1-.2*u);if(!window.PrinceReleaseArt?.frameAtSupport(ctx,animal,skin,15,0,0,w,h,d.dir<0)&&!Art?.frame(ctx,animal,15,-w/2,-h*.94,w,h,d.dir<0,skin))drawHero('pouso',3,-w/2,-h*.94,w,h,d.dir<0);ctx.restore();
 }
 function render(realmState){let c=mode==='menu'?currentTower.height-H-120+Math.sin(performance.now()/3300)*15:cam; let t=performance.now()/1000; ctx.imageSmoothingEnabled=false; ctx.save();if(realmState==='loading'){paintRealmCurtain(true);ctx.restore();return;}background(c,t,realmState); if(screenShake>0)ctx.translate(Math.round((Math.random()-.5)*5),Math.round((Math.random()-.5)*4));
  for(const q of platforms){let y=q.y-c;if(y<-110||y>H+50)continue;platform(q,y); if(q===goal&&!currentTower.infinite){goalLight(q,y,t); if(!Art?.draw(ctx,biome()+'/portal',q.x+q.w/2-38,y-98,76,98))draw('cenario/porta.png',q.x+q.w/2-30,y-92,60,92); ctx.fillStyle='#f1d389'; ctx.font='bold 10px monospace'; ctx.textAlign='center'; const guarded=enemies.some(e=>e.boss&&!e.dead&&e.plat===q);ctx.fillText(currentTower.goalLabel||'TOPO DA TORRE',q.x+q.w/2,y-(guarded?126:102));}}
@@ -632,7 +632,7 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 <script src="celestial-art-v085.js?v=085"></script>
 <script src="celestial-enemies-v085.js?v=085"></script>
 <script src="shadow-art-v090.js?v=090"></script>
-<script src="release-art-v110.js?v=110p1"></script>
+<script src="release-art-v110.js?v=110pose2"></script>
 <script src="wardrobe-v110.js?v=110c1"></script>
 <script src="progress-v110.js?v=110d1"></script>
 <script src="freeplay-v110.js?v=110e1"></script>
