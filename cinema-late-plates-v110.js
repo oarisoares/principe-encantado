@@ -1,12 +1,16 @@
-/* Review-only chapter IV scenery. Story, clips, simulation and actor posing stay in Cinema V0.7. */
+/* Review-only chapter IV/V scenery. Story, clips, simulation and actor posing stay in Cinema V0.7. */
 (()=>{
 'use strict';
-const base=new URL('assets/v1.1/cinema/celestial/',document.currentScript?.src||document.baseURI);
+const base=new URL('assets/v1.1/cinema/',document.currentScript?.src||document.baseURI);
 const plates=Object.freeze({
- 'celestial:owlcurse':'transformation.webp',
- 'celestial:owlflight':'first-flight.webp',
- 'bridge9:owlflight':'suspended-towers.webp',
- 'bridge10:owlguardian':'last-portal.webp',
+ 'celestial:owlcurse':'celestial/transformation.webp',
+ 'celestial:owlflight':'celestial/first-flight.webp',
+ 'bridge9:owlflight':'celestial/suspended-towers.webp',
+ 'bridge10:owlguardian':'celestial/last-portal.webp',
+ 'shadow:witch':'shadow/hidden-past.webp',
+ 'bridge12:witch':'shadow/hall-of-mirrors.webp',
+ 'bridge13:witch':'shadow/last-choice.webp',
+ 'shadowEnd:promise':'shadow/new-beginning.webp',
 });
 const films=new Set(Object.keys(plates).map(id=>id.split(':')[0]));
 const entries=new Map();
@@ -27,6 +31,9 @@ function load(id){
  return entry;
 }
 function prepare(key){
+ // Warm the next realm during the preceding bridge, without changing sound/timing.
+ if(key==='forestEnd')prefetch('celestial');
+ if(key==='bridge10')prefetch('shadow');
  if(!films.has(key))return null;
  const frames=new Map();
  for(const id of Object.keys(plates))if(id.startsWith(key+':'))load(id);
@@ -44,12 +51,16 @@ function prepare(key){
   return true;
  };
 }
-function prefetch(){for(const id of Object.keys(plates))load(id);}
+function prefetch(realm){for(const [id,path] of Object.entries(plates))if(path.startsWith(realm+'/'))load(id);}
 function afterPageLoad(){
- if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(prefetch,{timeout:1800});
- else setTimeout(prefetch,80);
+ let tower;
+ try{tower=JSON.parse(localStorage.getItem('principe-encantado-v1'))?.lastTower;}catch(_){}
+ if(!(tower>=9))return;
+ const warm=()=>prefetch(tower>=12?'shadow':'celestial');
+ if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(warm,{timeout:1800});
+ else setTimeout(warm,80);
 }
 if(document.readyState==='complete')afterPageLoad();
 else window.addEventListener('load',afterPageLoad,{once:true});
-window.PrinceCelestialFilmScenery=Object.freeze({prepare,hasFilm:key=>films.has(key),inspect:()=>Object.fromEntries([...entries].map(([id,v])=>[id,v.state]))});
+window.PrinceLateFilmScenery=Object.freeze({prepare,hasFilm:key=>films.has(key),inspect:()=>Object.fromEntries([...entries].map(([id,v])=>[id,v.state]))});
 })();

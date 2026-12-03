@@ -14,7 +14,7 @@ on:
       - 'sw.js'
       - 'hall-v110.js'
       - 'cinema-v07.js'
-      - 'cinema-celestial-plates-v110.js'
+      - 'cinema-late-plates-v110.js'
       - 'assets/v1.1/cinema/**'
       - 'tools/test-chronicle-voice-contract.cjs'
       - 'hall-v110.css'
