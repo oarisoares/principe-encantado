@@ -42,6 +42,8 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 - Casos locais repetíveis no candidato: `node tools/test-campaign-forms-v110.cjs`, `node tools/test-progress-transfer-v110.cjs` e `node tools/test-reward-cues-v110.cjs`. Testam módulos reais com perfis descartáveis e Canvas/DOM simulados, não uma partida humana.
 - Crônicas: mapa editorial privado com 300 entradas e 20 desfechos, dois animáticos sem voz. Os rascunhos narrativos não foram incluídos na branch pública. Adaptador do personagem/traje exatos integrado e testado com 20 combinações neutras em VM, sem registrar cenas nem vozes provisórias. [Piloto neutro no Cinema Real](https://github.com/oarisoares/principe-encantado/actions/runs/47121511712) exibiu Raposa/Lunar e registrou o fim em Chromium e WebKit; na falha simulada, retornou sem marcar. Próximo passo: cena editorial com encenação e voz aprovadas. Uma falha de mídia não marca a cena como assistida e não interrompe o jogo, verificado no teste de estado.
 
+- **Primeiro piloto editorial:** render separado de 11,2 s em 4:3, com atlas do traje exato, dois enquadramentos, movimento próprio e legendas. Validado por decodificação e revisão de quadros. Sem faixa de voz aprovada e sem registro no jogo. O material de revisão não está no repositório e a régua oficial não muda.
+
 ## Roteiro de aceite
 
 1. Em cada telefone, anotar aparelho, versão de SO/navegador e commit informado. Usar um perfil/teste independente, instalar pela opção nativa e reabrir pelo ícone. Não redefinir nem importar sobre um save que tenha valor.
