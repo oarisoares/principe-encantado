@@ -1,7 +1,7 @@
 # O Príncipe Encantado — A Jornada das Torres
 ## Checklist master V1.1 · 30/11/2026 — escopo de lançamento
 
-Versão publicada: V1.0.1 Beta. Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 12 em andamento (11 lotes locais e 04.1 integrada/testada localmente), 9 pendentes de implementação.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
+Versão publicada: V1.1 (runtime 1bd4925, commit Pages fbef8c2, 03/12/2026 UTC). Desenvolvimento: `codex/v1.1-raposa-gelado`. Este checklist é a fonte única da ordem de execução. **13/34 macroentregas concluídas no escopo de arte-base/preparação, 12 em andamento (11 lotes locais e 04.1 integrada/testada localmente), 9 pendentes de implementação.** Não confundir esse indicador com percentual de código integrado ou testes executados. As subtarefas abaixo detalham as mesmas 34 macroentregas, sem criar uma contagem paralela.
 
 Legenda: [x] concluído no escopo indicado; [~] parcial; [ ] pendente. Conteúdo de expansão não bloqueia a publicação inicial.
 
@@ -16,7 +16,7 @@ O resumo abaixo prevalece sobre os checkpoints históricos de 30/11, preservados
 | UI, telas, itens e recompensas (03.4/03.5/03.9, 04.3, 05.8/05.9) | Dois novos ícones e efeito opcional de coleta verificados; não foram promovidas as 20 telas de protótipo ou efeitos apenas recoloridos. Revisão ampla parcial. |
 | Humanos, filmes e locução (03.10/03.11, 04.7, 05.10/05.11) | Príncipe e princesa animados e faixa canônica original de Afonso incluída no build e pausa de cinematográficas sincronizada. O jogo retoma com filme da fase certa. Sem eSpeak nem narrativa inventada nas crônicas. Novas atuações e vozes naturais alternativas pendentes. |
 | Torre Infinita (04.6, 05.12) | Controle, retorno, ranking e recorde persistido conferidos; 10 mil plataformas analisadas em cinco formas/biomas. Subida manual longa ainda não executada. |
-| Fechamento (04.8–04.10, 05.13) | QA automatizado Edge desktop, Chromium móvel e WebKit com perfil iPhone emulado; sem homologação em aparelho iPhone/Android físico. Versão pública e branch `main` intactas. |
+| Fechamento (04.8–04.10, 05.13) | QA automatizado Edge desktop, Chromium móvel e WebKit com perfil iPhone emulado; sem homologação em aparelho iPhone/Android físico. V1.1 publicada por autorização explícita; rollback de código guardado. Nenhuma promoção automática posterior. |
 
 Retomada prioritária: corrigir defeitos reproduzíveis; criar as crônicas/locuções alternativas a partir de roteiro aprovado; rodar campanha de ponta a ponta e teste em aparelhos físicos antes de pedir publicação.
 
@@ -764,3 +764,10 @@ A exportação via GitHub Actions foi confirmada no commit 9078418: duas novas p
 - WebKit 27.2 no Windows, perfil iPhone 15 com toque emulado. Ao trocar de 393×659 para 659×393, o primeiro layout podia manter a torre de 657 px e esconder Pular abaixo da tela. A altura agora respeita o viewport corrente, mesmo se o viewport visual entregar a medida anterior durante a rotação, preservando recuos do aparelho.
 - Confirmados eventos com `pointerType=touch`: toque curto pula; a área vazia não pula no modo Botões; Pular funciona. Em seis mudanças de orientação no runtime exportado, a torre ficou vertical e o botão visível (391 px de altura e Pular no pixel 380 em viewport de 659×393; 657 e 646 em 393×659). Guia iOS abre sem forçar fullscreen, service worker controla origem loopback e manifesto é standalone; nenhuma instalação física foi presumida.
 - WebKit executou narração local de 1-2 com HTTP 206 e tempo correto de 29,8 s; ocultar pausou a faixa e não retomou sem Continuar. Exportação/importação em dois perfis descartáveis preservou backup byte a byte, moedas, perfil e ranking após reload. `tools/test-mobile-webkit-v110.cjs`, roteiro de validação real em `tools/QA-MOBILE-V1.1.md`. Safari/iPhone físico e Chrome/Android físico continuam pendentes.
+
+### 06: publicação autorizada V1.1 no endereço oficial (03/12/2026 UTC)
+
+- GitHub Pages publica a branch `main`. Release de runtime `1bd492557811bbda7d325bd5434f08243f593a43`, publicado como commit único `fbef8c222b4db847ff4c64c1fbfd8d68107d54f4`, sem juntar a branch de produção de artes/rascunhos. [Deploy confirmado](https://github.com/oarisoares/principe-encantado/actions/runs/47008773557) · [Jogo](https://oarisoares.github.io/principe-encantado/).
+- Mesma origem e chave do save. Antes de publicar, dois perfis descartáveis migraram de código exatamente `ad444478` (v15) para a candidata v16 na mesma origem: campanha parcial e concluída, saldo, recordes, trajes, missões, bônus, histórico, ranking e backup anterior sem diferença de bytes. Nenhum save pessoal utilizado.
+- Online, dois contextos descartáveis em Edge e WebKit perfil iPhone confirmaram marcador do SHA original, 15 torres, 14 entradas no salão, entrada na 1-1, áudio Afonso de mesma origem (143,808 s) e salto por teclado/toque, sem erros ou recursos ausentes. A verificação de instalação em aparelhos físicos e as novas crônicas/locuções continuam pendentes.
+- Rollback de código preparado: tag remota `pages-before-v1.1-20261203` → `ad444478dc3707d67d998202e2256079c5452b50`. Se autorizado e necessário, reverter o commit de publicação sem force push e verificar no Pages. Nunca apagar nem substituir saves automaticamente. Esta publicação não autoriza próximas promoções automáticas.
