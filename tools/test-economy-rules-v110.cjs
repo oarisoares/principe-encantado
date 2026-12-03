@@ -79,5 +79,6 @@ const finish=(save,i,d,id,heartsLost)=>{const w=run(i,id,heartsLost);D.finish(sa
  A.deepEqual(Array.from(save.challengeEconomy.weeklyTowers),["raposa:1"],"only real form/tower pairs count toward the weekly reward");
  A.deepEqual(Array.from(save.challengeEconomy.mastery),["coruja:14"]);
  A.equal(X.claim(save,"weekly",monday),0);
+ A.equal(Q.clear(save,run(0,"raposa")).accepted,false);
 }
 console.log('Economy PASS: separate weekly combinations, duplicate rejection, calendar rollover, per-form milestones and ownership, persistence.');

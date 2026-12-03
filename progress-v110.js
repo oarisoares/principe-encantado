@@ -8,7 +8,7 @@ function cursor(s){const i=C.towers.findIndex((_,j)=>s.bestTime?.[j]==null);retu
 function normalize(s){s.lastTower=cursor(s);return s.lastTower;}
 function open(s,i){return valid(i)&&i<=Math.max(cursor(s),Math.min(C.towers.length-1,Number(s.unlockedTower)||0))&&(C.towers[i].worldIndex===0||s.completedWorlds.includes(C.worlds[C.towers[i].worldIndex-1].id));}
 function clear(s,run){
- const i=run.tower;if(!open(s,i)||run.animal!==C.worlds[C.towers[i].worldIndex].animal&&!done(s))return {accepted:false};
+ const i=run.tower;if(!open(s,i)||run.animal!==C.worlds[C.towers[i].worldIndex].animal)return {accepted:false};
  const first=s.bestTime[i]==null,wasDone=done(s),w=C.worlds[C.towers[i].worldIndex];
  s.bestTime[i]=first?run.seconds:Math.min(s.bestTime[i],run.seconds);
  s.bestGems[i]=Math.max(s.bestGems[i]||0,run.gems);
