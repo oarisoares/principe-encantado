@@ -74,10 +74,11 @@ function start(s,data,hero){
  let npcDrawn=0,heroSource=hero?'release':'legacy',listeners=[];
  const on=(el,event,fn,opt)=>{el.addEventListener(event,fn,opt);listeners.push(()=>el.removeEventListener(event,fn,opt))};
  const active=()=>session===s&&!s.stopped&&root.isConnected;
- function jump(){if(!active()||transition)return;const a=C.animals[opts.animal]||C.animals.sapo;if(y>=ground-.5){vy=-Math.min(470,(a.jump||800)*.55);used=false;launch=.12}else if(a.doubleJump&&!used){vy=-340;used=true;launch=.12}}
+ const blocked=()=>!!document.querySelector('.install-layer:not([hidden])');
+ function jump(){if(!active()||transition||blocked())return;const a=C.animals[opts.animal]||C.animals.sapo;if(y>=ground-.5){vy=-Math.min(470,(a.jump||800)*.55);used=false;launch=.12}else if(a.doubleJump&&!used){vy=-340;used=true;launch=.12}}
  function roomAtPlayer(){return y>ground-50?rooms.find(r=>Math.abs(r.x-x)<r.interaction_radius)||null:null}
  function activate(){
-  if(!active()||transition)return false;
+  if(!active()||transition||blocked())return false;
   const r=roomAtPlayer();if(!r||r.locked)return false;
   last=x;keys.clear();held.clear();drag=null;vx=0;
   if(r.kind==='realm'){transition={room:r,elapsed:0};enter.disabled=true;hint.hidden=false;hint.textContent='Atravessando o portal…'}
@@ -88,7 +89,7 @@ function start(s,data,hero){
  on(enter,'click',activate);
  function down(e){
   const ui=e.target?.closest?.('button,summary,a[href],input,textarea,select,[contenteditable]:not([contenteditable="false"])');
-  if(!active()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||(ui&&!(e.code==='ArrowUp'&&controls.contains(ui)))||document.querySelector('.install-layer:not([hidden])'))return;
+  if(!active()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||(ui&&!(e.code==='ArrowUp'&&controls.contains(ui)))||blocked())return;
   if(e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)contextualUp();return}
   const movement=['ArrowLeft','ArrowRight','KeyA','KeyD','Space','KeyW'];
   if(movement.includes(e.code)){e.preventDefault();keys.add(e.code);if(!e.repeat&&['Space','KeyW'].includes(e.code))jump()}
@@ -96,19 +97,19 @@ function start(s,data,hero){
  }
  function clear(){keys.clear();held.clear();drag=null;}
  on(window,'keydown',down);on(window,'keyup',e=>keys.delete(e.code));on(window,'blur',clear);on(document,'visibilitychange',()=>{if(document.hidden)clear()});
- function hold(b,dir){on(b,'pointerdown',e=>{e.preventDefault();if(transition)return;held.set(e.pointerId,dir);try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ function hold(b,dir){on(b,'pointerdown',e=>{e.preventDefault();if(transition||blocked())return;held.set(e.pointerId,dir);try{b.setPointerCapture(e.pointerId)}catch(_){}});
  for(const name of ['pointerup','pointercancel','lostpointercapture'])on(b,name,e=>held.delete(e.pointerId));
- on(b,'keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();held.set('key-'+dir,dir)}});
+ on(b,'keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!transition&&!blocked())held.set('key-'+dir,dir)}});
  on(b,'keyup',e=>{if(e.code==='Space'||e.code==='Enter')held.delete('key-'+dir)});
  on(b,'blur',()=>held.delete('key-'+dir));}
  hold(left,-1);hold(right,1);on(jumpBtn,'click',contextualUp);
  function point(e){const r=wrap.getBoundingClientRect();return {x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}}
  on(wrap,'pointerdown',e=>{
-  if(!active()||transition||!e.isPrimary)return;e.preventDefault();const p=point(e),wx=p.x+cam;
+  if(!active()||transition||blocked()||!e.isPrimary)return;e.preventDefault();const p=point(e),wx=p.x+cam;
   if(Math.abs(wx-x)<33&&p.y>y-65&&p.y<y+12){react=.85;kind=(kind+1)%3;if(kind===1)jump();return}
   drag={id:e.pointerId,sx:p.x,sy:p.y,dx:0,jumped:false};try{wrap.setPointerCapture(e.pointerId)}catch(_){}wrap.focus({preventScroll:true});
  });
- on(wrap,'pointermove',e=>{if(drag?.id!==e.pointerId)return;const p=point(e);drag.dx=p.x-drag.sx;if(!drag.jumped&&p.y<drag.sy-36){drag.jumped=true;jump()}});
+ on(wrap,'pointermove',e=>{if(drag?.id!==e.pointerId||blocked())return;const p=point(e);drag.dx=p.x-drag.sx;if(!drag.jumped&&p.y<drag.sy-36){drag.jumped=true;jump()}});
  for(const name of ['pointerup','pointercancel','lostpointercapture'])on(wrap,name,e=>{if(drag?.id===e.pointerId)drag=null});
  function drawLayer(l){
   const im=map.get(l.asset),scroll=cam*l.parallax,offset=l.x_offset||0;
@@ -155,8 +156,11 @@ function start(s,data,hero){
   const r=wrap.getBoundingClientRect();if(r.width<1||r.height<1){raf=requestAnimationFrame(tick);return}
   ratio=Math.min(2,window.devicePixelRatio||1);scale=r.height/H;view=r.width/scale;
   const w=Math.round(r.width*ratio),h=Math.round(r.height*ratio);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  // The installation/transfer modal must own input and prevent a queued portal action.
+  const modalOpen=blocked();
+  if(modalOpen){clear();vx=0;if(transition){transition=null;enter.disabled=false;near=null;}dt=0;}
   let d=(keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0);
-  for(const val of held.values())d+=val;if(drag)d=clamp(drag.dx/38,-1,1);d=transition?0:clamp(d,-1,1);
+  for(const val of held.values())d+=val;if(drag)d=clamp(drag.dx/38,-1,1);d=transition||modalOpen?0:clamp(d,-1,1);
   vx+=(d*240-vx)*(1-Math.exp(-dt*14));if(Math.abs(vx)>7)face=vx>0?1:-1;x=clamp(x+vx*dt,50,length-50);
   if(y<ground||vy<0){vy+=920*dt;y+=vy*dt;if(y>=ground){y=ground;vy=0;used=false;land=.16}}
   last=x;const target=clamp(x-view*.5,0,Math.max(0,length-view));
