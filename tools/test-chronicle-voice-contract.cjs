@@ -39,7 +39,7 @@ K.films[key]={...film,voice:{approved:true,source:audioSrc,clips:[[.1,1.7]]}};
 play(key);assert.equal(audio.at(-1).src,audioSrc);assert.equal(last.voiceState,'loading');
 assert(K.pause());assert(audio.at(-1).paused);K.finish();assert.equal(done,1);
 const loadCount=audio.length;play(key,false);assert.equal(audio.length,loadCount);assert.equal(last.voiceState,'off');
-play('prologue');assert.equal(audio.at(-1).src,K.narrationSource);assert(/^https:/i.test(K.narrationSource));
+play('prologue');assert.equal(audio.at(-1).src,K.narrationSource);assert.equal(K.narrationSource,'assets/v1.1/cinema/narration-pt-br.mp3');assert(fs.statSync(path.join(root,K.narrationSource)).size>500000);
 const locked={animal:'sapo',skin:'real',bestTime:Array(15).fill(null),completedWorlds:[]};P.normalize(locked);N.normalize(locked);
 assert(!Q.done(locked));assert(!F.valid(locked,'sapo','aventureiro'));assert(!N.library(locked,'sapo','aventureiro').open);assert.equal(N.library(locked,'sapo','aventureiro').films.length,0);
 const finish={animal:'sapo',skin:'real',bestTime:Array(15).fill(60),completedWorlds:worlds.map(x=>x.id)};P.normalize(finish);N.normalize(finish);

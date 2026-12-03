@@ -83,10 +83,10 @@ function start(s,data,hero){
  }
  on(enter,'click',activate);
  function down(e){
-  if(!active()||e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||document.querySelector('.install-layer:not([hidden])'))return;
+  if(!active()||e.altKey||e.ctrlKey||e.metaKey||e.target?.closest?.('button,summary,a[href],input,textarea,select,[contenteditable]:not([contenteditable="false"])')||document.querySelector('.install-layer:not([hidden])'))return;
   const movement=['ArrowLeft','ArrowRight','KeyA','KeyD','Space','ArrowUp','KeyW'];
-  if(movement.includes(e.code)&&!(e.code==='Space'&&e.target?.tagName==='BUTTON')){e.preventDefault();keys.add(e.code);if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code))jump()}
-  if(e.code==='Enter'&&!e.repeat&&e.target?.tagName!=='BUTTON'){e.preventDefault();activate()}
+  if(movement.includes(e.code)){e.preventDefault();keys.add(e.code);if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code))jump()}
+  if(e.code==='Enter'&&!e.repeat){e.preventDefault();activate()}
  }
  function clear(){keys.clear();held.clear();drag=null;}
  on(window,'keydown',down);on(window,'keyup',e=>keys.delete(e.code));on(window,'blur',clear);on(document,'visibilitychange',()=>{if(document.hidden)clear()});
