@@ -27,7 +27,8 @@ const sky={id:'4-2',biome:'celestial'};
 const skyBoss={id:'4-3',biome:'celestial',boss:{kind:'mago',name:'GUARDIÃO CELESTIAL'}};
 const shade={id:'5-3',biome:'shadow',boss:{kind:'mago',name:'Guardião do Abismo'}};
 const normal={kind:'mago',id:3,speed:38,dir:1};
-const fake={save(){},restore(){},translate(){},scale(){},drawImage(){}};
+let drawRect,translated;
+const fake={save(){},restore(){},translate(x){translated=x;},scale(){},drawImage(...args){drawRect=args.slice(-4);}};
 const draw=(suite,tower,actor)=>suite.scene.draw(fake,tower,actor,1,0,0,60,60);
 
 const packagingConfig=require(path.join(root,'enemy-atlas-rollout-v110.js'));
@@ -51,6 +52,12 @@ A.equal(draw(pilot,skyBoss,{...normal,boss:true,name:'Guardião Celestial'}),fal
 A.equal(draw(pilot,sky,{...normal,magicCharge:.2}),true);
 A.match(pilot.observed[0],/enemies\/celestial\/mago\/atlas\.webp\?v=pilot-a$/);
 A.equal(pilot.observed.length,1);
+const [left,top,width,height]=drawRect;
+A.ok(Math.abs(width-70.8)<1e-9&&Math.abs(height-70.8)<1e-9);
+A.ok(Math.abs(left+width/2-30)<1e-9);
+A.ok(Math.abs(top+height*116/128-60*.94)<1e-9,'opt-in artwork retains exact feet');
+A.equal(draw(pilot,sky,{...normal,dir:-1,magicCharge:.2}),true);
+A.ok(Math.abs(translated-drawRect[2]/2-30)<1e-9,'mirror retains starting center');
 const opted=make({celestial:family('approved-a')});
 A.equal(draw(opted,{...sky,training:true},normal),false);
 A.equal(draw(opted,{...sky,infinite:true},normal),false);

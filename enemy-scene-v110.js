@@ -71,12 +71,15 @@ function draw(ctx,tower,e,t,x,y,w,h){
   const frame=pose(key,e,t);
   // Match existing x/y/w/h integration and register pixel [64,116] at the same feet,
   // including in the rotated/faded defeat drawing path.
-  const floor=y+h*.94, top=floor-h*(116/128), flip=e.dir<0;
+  // Enlarge the opt-in art only. The origin, collision footprint and projectiles stay in engine units.
+  const fitted=rollout[key.split(':')[0]]?1.18:1;
+  const width=w*fitted,height=h*fitted,center=x+w/2;
+  const floor=y+h*.94,top=floor-height*(116/128),flip=e.dir<0;
   ctx.save();
   try{
     ctx.imageSmoothingEnabled=true;
-    if(flip){ctx.translate(x+w,0);ctx.scale(-1,1);}
-    ctx.drawImage(entry.image,(frame%4)*128,Math.floor(frame/4)*128,128,128,flip?0:x,top,w,h);
+    if(flip){ctx.translate(center+width/2,0);ctx.scale(-1,1);}
+    ctx.drawImage(entry.image,(frame%4)*128,Math.floor(frame/4)*128,128,128,flip?0:center-width/2,top,width,height);
   } finally {ctx.restore();}
   const before=painted[key]||{count:0};
   painted[key]={count:before.count+1,frame,flip};
