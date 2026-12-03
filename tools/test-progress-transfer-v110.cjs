@@ -28,8 +28,8 @@ const records={height:1234,coins:34,legacy:{height:98,coins:7,runs:0},byForm:{
 }};
 const oldRecords={height:31,coins:6,legacy:{height:31,coins:6,runs:0},byForm:{}};
 
-function harness(save, rec, accept=true){
- const map=new Map(),fields=new Map(); const st={
+function harness(save, rec, accept=true, userAgent=''){
+ const map=new Map(),fields=new Map(),events=new Map(); const st={
   getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),
   removeItem:k=>map.delete(k)
  };
@@ -39,13 +39,13 @@ function harness(save, rec, accept=true){
  const el=(id)=>{if(!fields.has(id))fields.set(id,{id,textContent:'',hidden:false,value:'',style:{},focus(){},select(){},addEventListener(e,f){this[e]=f;}});return fields.get(id);};
  const loc={href:'https://example.test/',origin:'https://example.test',pathname:'/',search:'',reload(){state.reloads++;}};
  const document={getElementById:el,querySelectorAll:()=>[],addEventListener(){},documentElement:{style:{setProperty(){}}},execCommand:()=>false};
- const window={URL,innerWidth:390,innerHeight:844,location:loc,document,navigator:{userAgent:'',clipboard:{writeText:async s=>{state.copy=s;}}},localStorage:st,addEventListener(){},matchMedia:()=>({matches:false}),innerWidth:390,innerHeight:844,confirm(){state.confirms++;return accept;}};
+ const window={URL,innerWidth:390,innerHeight:844,location:loc,document,navigator:{userAgent,clipboard:{writeText:async s=>{state.copy=s;}}},localStorage:st,addEventListener:(k,v)=>events.set(k,v),matchMedia:()=>({matches:false}),innerWidth:390,innerHeight:844,confirm(){state.confirms++;return accept;}};
  window.window=window;
  const ctx=vm.createContext({window,document,location:loc,navigator:window.navigator,localStorage:st,matchMedia:window.matchMedia,innerWidth:390,innerHeight:844,setTimeout,clearTimeout});
  vm.runInContext(read('infinite-v095.js'),ctx);
  vm.runInContext(read('install-v071.js'),ctx);
  window.PrinceInstall.init({getSave:()=>save});
- return {st,el,state,window};
+ return {st,el,state,window,events};
 }
 (async()=>{
  const origin=harness(source,records);
@@ -98,5 +98,27 @@ function harness(save, rec, accept=true){
   assert.equal(n.st.getItem(infinite),JSON.stringify(oldRecords));
   assert.match(n.el('installStatus').textContent,/Não foi possível restaurar/);
  }
+
+ const android=harness(old,oldRecords,true,'Mozilla/5.0 (Linux; Android 13) Chrome/130');
+ android.window.PrinceInstall.open();
+ assert.equal(android.el('installNative').hidden,true);
+ assert.match(android.el('installInstructions').innerHTML,/três pontos/);
+ let prevented=0, prompts=0;
+ android.events.get('beforeinstallprompt')({
+   preventDefault(){prevented++;},
+   async prompt(){prompts++;},
+   userChoice:Promise.resolve({outcome:'accepted'}),
+ });
+ assert.equal(prevented,1);
+ assert.equal(android.el('installNative').hidden,false,'late install prompt must show without reopening');
+ await android.el('installNative').click();
+ assert.equal(prompts,1);
+ assert.match(android.el('installStatus').textContent,/Solicitação aceita/);
+ assert.equal(android.el('installNative').hidden,true,'used prompt must be cleared');
+ const ios=harness(old,oldRecords,true,'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Safari/605');
+ ios.window.PrinceInstall.open();
+ assert.match(ios.el('installInstructions').innerHTML,/Adicionar à Tela de Início/);
+ assert.equal(ios.el('installNative').hidden,true);
+ console.log('Instalação: evento Android atrasado, um uso do prompt e instruções iOS OK.');
  console.log('Transferência V1.1: exportação, campos preservados, backup anterior, recordes idempotentes, cancelamento e 4 entradas inválidas OK.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
