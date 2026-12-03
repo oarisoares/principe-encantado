@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel de testes | Príncipe Encantado</title><style>
+:root{color-scheme:dark;font:16px/1.55 system-ui;color:#fff3d6;background:#181225}body{margin:0}main{max-width:1040px;margin:auto;padding:30px 18px 60px}h1,h2{color:#ffd580;line-height:1.1}input{display:block;max-width:100%;margin:16px 0}p{max-width:76ch}.summary,li{background:#282037;padding:12px 18px;border-radius:10px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{border-bottom:1px solid #665373;padding:9px;text-align:left}li{margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#d4c8dd}label{font-weight:800}</style>
+<main><h1>Painel da rodada de testes</h1><p>Importe os arquivos JSON enviados por quem testou. O painel cruza tentativas e relatos sem fazer upload. Se tiver relatórios com dados sobrepostos, pode importar todos juntos.</p>
+<label for="files">Selecionar relatórios</label><input id="files" type="file" accept=".json,application/json" multiple><p id="status" class="summary" role="status">Nenhum relatório importado.</p>
+<h2>Tentativas por fase</h2><div class="scroll"><table><thead><tr><th>Versão / modo / fase</th><th>Inícios</th><th>Vitórias</th><th>Derrotas</th><th>Recomeços</th><th>Saídas</th><th>Sem desfecho</th><th>Tempo mediano</th></tr></thead><tbody id="attempts"></tbody></table></div>
+<p><small>“Sem desfecho” significa que o arquivo não contém um final. Pode ser aba fechada, interrupção ou relatório enviado antes do fim. Não conta como abandono confirmado. O tempo usa os registros mais recentes disponíveis de tentativas iniciadas.</small></p>
+<h2>Relatos da galera</h2><ul id="reports"></ul><h2>Sinais técnicos</h2><ul id="errors"></ul></main>
+<script>
+const id=x=>document.getElementById(x);
+const append=(parent,tag,value)=>{const e=document.createElement(tag);e.textContent=String(value);parent.append(e);return e;};
+const modes={infinite:'Torre Infinita',training:'Treino',custom:'Oficina',free:'Modo Livre',story:'História'};
+const locationFor=e=>((modes[e.mode]||'Menu')+(['story','free'].includes(e.mode)?(' · Reino '+(Number(e.world)+1)+' / Fase '+(Number(e.stage)+1)):''));
+const median=v=>{v.sort((a,b)=>a-b);if(!v.length)return '—';let x=Math.round((v[(v.length-1)>>1]+v[v.length>>1])/2);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
+let revision=0;
+id('files').addEventListener('change',async e=>{
+ const rev=++revision, files=[...e.target.files], testers=new Set(), sessions=new Map(), events=new Map();let valid=0,invalid=0;
+ for(const f of files){
+  try{if(f.size>3e6)throw Error();const d=JSON.parse(await f.text());if(d.schema!=='principe-playtest/1'||typeof d.tester!=='string'||d.tester.length>96||!Array.isArray(d.events)||d.events.length>1500)throw Error();
+   testers.add(d.tester);valid++;for(const x of d.events){if(x&&Number.isFinite(x.at)&&typeof x.session==='string'&&x.session.length<96&&['session','start','checkpoint','end','report','error'].includes(x.type))events.set(JSON.stringify([d.tester,x.session,x.at,x.type,x.attempt,x.message,x.kind]),{...x,tester:d.tester});}
+  }catch(_){invalid++;}
+ }
+ if(rev!==revision)return;
+ const attempts=new Map(), groups=new Map(), reports=[], errors=new Map();
+ for(const x of [...events.values()].sort((a,b)=>a.at-b.at)){
+  sessions.set(x.tester+'|'+x.session,x.layout||sessions.get(x.tester+'|'+x.session)||'other');
+  if(['start','checkpoint','end'].includes(x.type)&&typeof x.attempt==='string'){
+   const key=x.tester+'|'+x.attempt,a=attempts.get(key)||{begun:false};
+   if(x.type==='start')a.begun=true;
+   if(!a.last||a.last.type!=='end')a.last=x;
+   attempts.set(key,a);
+  }
+  if(x.type==='report'&&typeof x.message==='string')reports.push(x);
+  if(x.type==='error'){const k=String(x.kind).slice(0,60)+' · '+locationFor(x);errors.set(k,(errors.get(k)||0)+1);}
+ }
+ const closed=['win','lose','restart','left'];
+ for(const a of attempts.values()){
+  if(!a.begun)continue;
+  const x=a.last,k=String(x.build).slice(0,40)+' · '+locationFor(x);
+  const g=groups.get(k)||{starts:0,win:0,lose:0,restart:0,left:0,open:0,time:[]};
+  g.starts++;g[x.type==='end'&&closed.includes(x.result)?x.result:'open']++;
+  if(Number.isFinite(x.seconds)&&x.seconds>=0)g.time.push(x.seconds);
+  groups.set(k,g);
+ }
+ for(const k of ['attempts','reports','errors'])id(k).replaceChildren();
+ id('status').textContent=valid+' arquivo(s) válido(s), '+testers.size+' perfil(is) anônimo(s), '+sessions.size+' sessão(ões), '+invalid+' arquivo(s) ignorado(s).';
+ for(const [k,g] of [...groups].sort((a,b)=>b[1].starts-a[1].starts)){
+  const row=append(id('attempts'),'tr','');for(const v of [k,g.starts,g.win,g.lose,g.restart,g.left,g.open,median(g.time)])append(row,'td',v);
+ }
+ for(const x of reports.reverse())append(id('reports'),'li',locationFor(x)+' · '+new Date(x.at).toLocaleString('pt-BR')+'\n'+x.message.slice(0,500));
+ for(const [k,v] of [...errors].sort((a,b)=>b[1]-a[1]))append(id('errors'),'li',v+' × '+k);
+ if(!reports.length)append(id('reports'),'li','Ainda não há relatos nos arquivos.');
+ if(!errors.size)append(id('errors'),'li','Não há sinais técnicos nos arquivos.');
+});
+</script></html>
