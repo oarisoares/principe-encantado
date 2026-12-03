@@ -3,7 +3,7 @@
   "kind": "mago",
   "source": "original-enemy.png",
   "attack_support": "contact_only",
-  "design_status": "adapted_candidate",
+  "design_status": "corrected_no_detached_rear_plaque",
   "spawn_rule": "castle spawns guards only; unused castle archer/mage retained as assets, not spawned automatically",
   "cell_size": [
     128,
@@ -21,24 +21,24 @@
       "state": "idle0",
       "file": "frames/00-idle0.webp",
       "bbox": [
-        19,
+        27,
         6,
         109,
         117
       ],
-      "sha256": "3403619b83e8af3240aac89aec08a503b3b454e45995e7a45f2062f3ed23ca09"
+      "sha256": "676ef78c0859ffd40c59c67443ca86d04d8459db4afaf38ca7dee71e031adcaa"
     },
     {
       "index": 1,
       "state": "idle1",
       "file": "frames/01-idle1.webp",
       "bbox": [
-        16,
+        18,
         8,
         111,
         117
       ],
-      "sha256": "15f881f7faab70472bd141e0f5739f3bf28d7356a7709588bedf09f03e811879"
+      "sha256": "066e996e6bd8ef440d83aa44e76d828c8b9770d7118a01aa2ec9c620dcf01ce1"
     },
     {
       "index": 2,
@@ -50,55 +50,55 @@
         113,
         117
       ],
-      "sha256": "5358a9463fe1b29d98eb437344ec9dc6cc70d23902d7e2bd2b4d83701cddefd9"
+      "sha256": "64fe065e7dcd30ce63d9027d1ac96a306f9caf042f7c3403b8f54c8c5e27c894"
     },
     {
       "index": 3,
       "state": "walk1",
       "file": "frames/03-walk1.webp",
       "bbox": [
-        17,
+        21,
         4,
         110,
         117
       ],
-      "sha256": "1226e5211c269933d5f1f37c382ee7c39975f9a81a5010902e819db92aada0ae"
+      "sha256": "801a32ea265e24b2ed36364d92bedf746bfbb5ca88227febc9716b27ef231fbe"
     },
     {
       "index": 4,
       "state": "walk2",
       "file": "frames/04-walk2.webp",
       "bbox": [
-        19,
+        27,
         5,
         109,
         117
       ],
-      "sha256": "a4bc23403defcc4af7b017c64368e214e5b7ac861b79d61973f31b57d7eea4e2"
+      "sha256": "82d84f608068e0c7634f68f07ba49a9365fa675b7d9544e2b50d0f4ab185d58e"
     },
     {
       "index": 5,
       "state": "walk3",
       "file": "frames/05-walk3.webp",
       "bbox": [
-        17,
+        19,
         6,
         111,
         117
       ],
-      "sha256": "492148bd312c7d15a285a02449958352f758c90620df6333004d6ee57ce434b6"
+      "sha256": "c2d47232482bc990fae05275b32271c74cc1be305f5f28847cb33f5fb01b5a3f"
     },
     {
       "index": 6,
       "state": "hurt",
       "file": "frames/06-hurt.webp",
       "bbox": [
-        13,
+        16,
         4,
         114,
         117
       ],
-      "sha256": "45845b83528705f0044a3e4687c45c640dfd73e6aeebb67ea6d307493bb20a15"
+      "sha256": "254cb06ed197f3e89f5d2064361cbd2cdee5798724e0968d9cf8f1ce4ae22f00"
     },
     {
       "index": 7,
@@ -110,10 +110,11 @@
         123,
         117
       ],
-      "sha256": "254d19a0d32c035ab251370cc759451f692dd755bb3854b2f4bf21f16e5178bb"
+      "sha256": "c3e85d1e4353c4f6014959d75c639ba9f7a664643510ac249157f5f858c5037c"
     }
   ],
   "atlas": "atlas.webp",
   "portrait": "portrait.webp",
-  "engine_tested": false
+  "engine_tested": false,
+  "art_revision": "r2_remove_background_plaque_preserve_original_actor_details"
 }

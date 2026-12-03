@@ -4,7 +4,7 @@
   "kind": "mago",
   "hp_reference": 4,
   "attack_support": "charge and horizontal spell; projectile separate",
-  "design_status": "adapted_candidate",
+  "design_status": "corrected_no_detached_rear_plaque",
   "physical_values_unchanged": true,
   "cell_size": [
     128,
@@ -22,24 +22,24 @@
       "state": "idle0",
       "file": "frames/00-idle0.webp",
       "bbox": [
-        14,
+        22,
         6,
         114,
         117
       ],
-      "sha256": "7a464be502168d1950911eda9f248ef3bdeb1cd300f22738a413175ae9d23842"
+      "sha256": "2080d21152105280f98a49cd655271987d1b263124a601fadb3f55779ff91b16"
     },
     {
       "index": 1,
       "state": "idle1",
       "file": "frames/01-idle1.webp",
       "bbox": [
-        11,
+        13,
         8,
         116,
         117
       ],
-      "sha256": "5c0d6b3a9f1751963951a133f987a5cb2cf7265a94233166c1e12e05c748a0f4"
+      "sha256": "5e5098363c4130aa2270c631b010cee54f5513d7a47d6dd4b50c2fae32692a60"
     },
     {
       "index": 2,
@@ -51,31 +51,31 @@
         117,
         117
       ],
-      "sha256": "9d7d1412023105b9fad1211f9269d1af82bd2a69f714b570b5e7ec68c1178dbc"
+      "sha256": "3ada86e711655cbd0155ed5552114651c2f11a564117c1910f652bfee0863af4"
     },
     {
       "index": 3,
       "state": "walk1",
       "file": "frames/03-walk1.webp",
       "bbox": [
-        11,
+        15,
         4,
         117,
         117
       ],
-      "sha256": "9011064f0a39751d8f65dc44b1e738a1c6d6d397e0eddc5d944295983409c9fd"
+      "sha256": "38560c841eced0f644006ef80a8452f8f8d4cc71967fc009acd9c64c1a5faf2b"
     },
     {
       "index": 4,
       "state": "anticipate",
       "file": "frames/04-anticipate.webp",
       "bbox": [
-        11,
+        12,
         10,
         116,
         117
       ],
-      "sha256": "101f7c17852d9af58d812755b4d8964cb93fa32b70230f96e13091d7dfbf8b6b"
+      "sha256": "800ce5abbbf55b5fc7bb41153b62a35222d9359578ad53191d4c0fe229d24769"
     },
     {
       "index": 5,
@@ -87,19 +87,19 @@
         118,
         117
       ],
-      "sha256": "7cd2ce45010429384510bbe0a6dca426172c42b94c715cfa0291e234f8e036d5"
+      "sha256": "1dda9518cd860a991243acbcf9e7bcf93f0a022294263b9d8c58f587dc957f33"
     },
     {
       "index": 6,
       "state": "hurt",
       "file": "frames/06-hurt.webp",
       "bbox": [
-        9,
+        17,
         4,
         119,
         117
       ],
-      "sha256": "28d6671759b86742f7f0d82c6ec5924394c5e8391427cb4c233c216ed1595750"
+      "sha256": "243a08ba97886ac01a5575e7cefa0ab530161a395c628eafc50d0bf637e7d24a"
     },
     {
       "index": 7,
@@ -111,10 +111,11 @@
         113,
         117
       ],
-      "sha256": "4a4aeeacd4b972e9d0f09d8ab4716b3f3c5a5b2571922bc1ad1b0ffd02835ebd"
+      "sha256": "f8c45140fc88dc4bab8e03a3acb489f4d2a1fb52d1325d7843b2b4b4056b1a64"
     }
   ],
   "atlas": "atlas.webp",
   "portrait": "portrait.webp",
-  "engine_tested": false
+  "engine_tested": false,
+  "art_revision": "r2_remove_background_plaque_preserve_original_actor_details"
 }

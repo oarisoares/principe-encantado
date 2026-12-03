@@ -4,7 +4,7 @@
   "kind": "guarda",
   "hp_reference": 3,
   "attack_support": "physical patrol; contact and stomp",
-  "design_status": "adapted_candidate",
+  "design_status": "corrected_no_detached_rear_plaque",
   "physical_values_unchanged": true,
   "cell_size": [
     128,
@@ -22,84 +22,84 @@
       "state": "idle0",
       "file": "frames/00-idle0.webp",
       "bbox": [
-        13,
+        23,
         6,
-        114,
+        102,
         117
       ],
-      "sha256": "3807343553f8ad47943272a970e9e41d4fdf0af2362b90251d3d7a379899c93e"
+      "sha256": "88013baacc933274e39f602b64880dbc285647c0f1c091d23a12fabecf9c94ae"
     },
     {
       "index": 1,
       "state": "idle1",
       "file": "frames/01-idle1.webp",
       "bbox": [
-        13,
+        23,
         8,
-        114,
+        103,
         117
       ],
-      "sha256": "540171a0d673448ea5b02a576504191a083a08889d79ea7569cb6926b703697e"
+      "sha256": "02b4bfeb8d655da8c93d58bcc91b187efdc28c651c2d1af397869dfe98e52011"
     },
     {
       "index": 2,
       "state": "walk0",
       "file": "frames/02-walk0.webp",
       "bbox": [
-        13,
+        23,
         4,
-        114,
+        100,
         117
       ],
-      "sha256": "d88acc297ab3dec2c50583bbe6095f2cecc33c1453cc7909bb468f028505f46c"
+      "sha256": "32aada257a4b472511486e2df845cb082df4a066ad813925a81931c7553934bc"
     },
     {
       "index": 3,
       "state": "walk1",
       "file": "frames/03-walk1.webp",
       "bbox": [
-        13,
+        23,
         4,
-        114,
+        101,
         117
       ],
-      "sha256": "b8eb1cc5fd9c10df4cd2284d800a9768245ed9a86fe4f4f15911baf9e92bcf12"
+      "sha256": "cf0f034c6049ad6daa805f0d67e0ee226824f24dd046330c49f1a21b5d0b31d6"
     },
     {
       "index": 4,
       "state": "anticipate",
       "file": "frames/04-anticipate.webp",
       "bbox": [
-        13,
+        23,
         10,
-        114,
+        103,
         117
       ],
-      "sha256": "28a8981a6d42ff35a4ee381e0e6316622b20472bbdd1266a961c5ee7ea2fe114"
+      "sha256": "da783214a942c2a6cf05ec11f0bfb3763112863214a99ee8646a5cec48dab18f"
     },
     {
       "index": 5,
       "state": "attack",
       "file": "frames/05-attack.webp",
       "bbox": [
-        13,
+        23,
         5,
-        114,
+        100,
         117
       ],
-      "sha256": "4ef360ab1a596da6da417b8d8438e19adec508d838d054de8c4d8bb67a5b25cb"
+      "sha256": "1c4b6921780f188f4effe31b15f39b5af6ac58b9e5480cff53974cb413a65e4c"
     },
     {
       "index": 6,
       "state": "hurt",
       "file": "frames/06-hurt.webp",
       "bbox": [
-        9,
+        24,
         4,
-        118,
+        106,
         117
       ],
-      "sha256": "8730f4877c9191a3404988642fad8772c57cb50a9e4df4539dcaecb997ff5bda"
+      "sha256": "2b5f765d3d800c156d11706728fda86006532080377ecb0a434f394753b618fd"
     },
     {
       "index": 7,
@@ -107,14 +107,15 @@
       "file": "frames/07-defeat.webp",
       "bbox": [
         11,
-        4,
-        116,
-        117
+        11,
+        111,
+        116
       ],
-      "sha256": "fe0485a70dc19e0b2969f55a0d53058cc6bb435b80833f0b5639ac99c7f0e4b1"
+      "sha256": "67b340329d48514992cf88ff3375b87bf2cffd28dcd60b91d6511e8544715194"
     }
   ],
   "atlas": "atlas.webp",
   "portrait": "portrait.webp",
-  "engine_tested": false
+  "engine_tested": false,
+  "art_revision": "r2_remove_background_plaque_preserve_original_actor_details"
 }
