@@ -36,3 +36,69 @@
 .v11-quick .v11-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px}
 .v11-quick .v11-quick-icon:not(.ready){display:none}
 .v11-quick summary:focus-visible{outline:3px solid #fff0b7;outline-offset:2px}
+
+/* R1 finishing: beveled registry plates in the existing ink/brass palette. */
+.overlay:not(.home-view) .game-page{
+ --royal-line:#89694b;--royal-paper:#f6deb1;--royal-recess:#241b31;--royal-edge:#4e3651;
+}
+.game-page .page-header{
+ padding-block:8px 11px;margin-block:0 14px;
+ border-bottom:1px solid #b0895b75;
+ background:linear-gradient(90deg,transparent,#e9c77c44,transparent) bottom / 100% 2px no-repeat;
+}
+.game-page .page-header .kicker{font-size:10px;color:#e8c884}
+.game-page .page-back{width:44px;height:44px}
+.v11-section{
+ position:relative;padding:clamp(10px,3.3vw,16px);
+ border-color:var(--royal-line,#89694b);
+ background:radial-gradient(ellipse at 78% 0,#6d487a30,transparent 66%),linear-gradient(145deg,#392a43,#211a31);
+ box-shadow:inset 0 0 0 2px #22172e,inset 0 0 0 3px #d2b17c27,0 3px 10px #130e1b55;
+}
+.v11-section .v11-section-title{border-bottom:1px solid #e4b96c42;padding-bottom:8px;margin-bottom:8px}
+.v11-section .v11-section-title::before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 3px 2px;transform:rotate(45deg);background:#f0ce87;box-shadow:0 0 0 2px #825d4760}
+.game-page .v11-card{
+ --card-edge:#8f746a;--card-surface:#30263f;
+ border-color:var(--card-edge);background:linear-gradient(155deg,#513856,var(--card-surface) 72%);box-shadow:inset 0 0 0 2px #231b31,0 3px 7px #1b122942;
+ padding:8px 7px 10px!important;line-height:1.25;
+}
+.game-page .v11-card[data-state="active"]{--card-edge:#e7c373;--card-surface:#4a3646;outline:0;box-shadow:inset 0 0 0 2px #624854,inset 0 0 0 3px #e7c37388}
+.game-page .v11-card[data-state="locked"]{--card-edge:#957589;--card-surface:#302536;filter:none}
+.game-page .v11-card:disabled{opacity:1;cursor:default}
+.game-page .v11-card:focus-visible{outline:3px solid #fff0b7;outline-offset:2px}
+.game-page .v11-card b{font-size:13px;color:#f8e7c8}
+.game-page .v11-card small{font-size:11px;color:#e0cddb}
+.v11-portrait-frame{
+ width:100%;height:91px;display:grid;place-items:center;overflow:hidden;border-radius:18px 18px 8px 8px;border:1px solid var(--card-edge,#8f746a);
+ background:radial-gradient(ellipse at 50% 40%,#634966,#2a2239 72%);box-shadow:inset 0 0 0 2px #221a2c;
+}
+.game-page .v11-card .v11-portrait-frame .ward-portrait{height:100%;width:100%;max-width:100%;margin:0;object-fit:contain}
+.game-page .v11-card[data-state="locked"] .v11-portrait-frame{background:radial-gradient(ellipse at 50% 45%,#554050,#2b2331 72%)}
+.v11-chip{margin-top:auto;gap:4px;min-height:24px;padding:3px 6px;text-align:center}
+.v11-chip.active{color:#fff1c9;border-color:#d9ad5a;background:#49373c}
+.v11-chip.open{color:#d0e7bd;border-color:#8fa788;background:#293a36}
+.v11-chip.locked{color:#eed6e4;border-color:#a27f91;background:#3a2939}
+.v11-notice{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;margin:8px 0 11px;padding:10px;
+ min-width:0;border:1px solid #947655;border-radius:10px;color:#f9e5bd;background:#302638;box-shadow:inset 0 0 0 2px #21192a;
+}
+.v11-notice b{display:block;font:700 14px Georgia,serif}
+.v11-notice p{margin:3px 0 0;font-size:12px;line-height:1.4;color:#e3d5dd}
+.v11-notice.active{border-color:#d9ad5a}.v11-notice.open{border-color:#8fa788}.v11-notice.locked{border-color:#a27f91}.v11-notice.empty{border-style:dashed}
+.v11-state-icon{display:inline-block;flex:none}
+.v11-state-icon:not(.ready){display:none}
+.game-page .royal-tabs button,
+.game-page .reward-cta,
+.game-page .heart-shop [data-action],
+.game-page .skin-form-picker,
+.skin-preview-page .actions button,
+.game-page .setting-block [data-action]{min-height:44px}
+.game-page .royal-tabs button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #ae7958,inset 0 0 0 3px #efd999}
+.game-page .skin-form-strip{justify-content:flex-start;gap:6px;overscroll-behavior-inline:contain}
+.skin-preview-page .skin-form-picker{min-width:49px;flex:1 0 49px}
+.skin-preview-page .skin-price{font-size:12px}
+.royal-profile-room :is(input,select){min-height:44px;color:#f8e7c8;background:#2a2137;border:1px solid #a78765;border-radius:8px;font:inherit}
+@media(max-width:360px){
+ .v11-portrait-frame{height:75px}.v11-chip{font-size:10px}.v11-notice{padding:8px}.game-page .page-header .kicker{font-size:9px}
+}
+.v11-notice>div{grid-column:2;min-width:0}
+.v11-notice[role="status"]:focus{outline:2px solid #e8c477;outline-offset:2px}
