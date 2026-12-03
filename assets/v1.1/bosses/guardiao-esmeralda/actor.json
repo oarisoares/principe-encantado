@@ -4,7 +4,7 @@
   "kind": "mago",
   "hp_reference": 5,
   "attack_support": "charge and horizontal spell; projectile separate",
-  "design_status": "adapted_candidate",
+  "design_status": "corrected_no_detached_forest_shards",
   "physical_values_unchanged": true,
   "cell_size": [
     128,
@@ -22,84 +22,84 @@
       "state": "idle0",
       "file": "frames/00-idle0.webp",
       "bbox": [
-        13,
+        22,
         6,
         114,
         117
       ],
-      "sha256": "7f382e942265160ceacb1abe56ab20d5c051998e436fcee3ad932c94d3470433"
+      "sha256": "25d6dc367820c869a0b3f9fdd9be5e36e3f71ca13753eae56cf0121666147977"
     },
     {
       "index": 1,
       "state": "idle1",
       "file": "frames/01-idle1.webp",
       "bbox": [
-        11,
+        14,
         8,
         117,
         117
       ],
-      "sha256": "48cfdca84a1cf771190929ec893498eb4bdd3c0d3faaf2602ebd4a91f1611561"
+      "sha256": "d2f1f153cf13782f13417e7a6a69d4e30227d6da1be1389d142319049da03bcc"
     },
     {
       "index": 2,
       "state": "walk0",
       "file": "frames/02-walk0.webp",
       "bbox": [
-        10,
+        11,
         4,
         117,
         117
       ],
-      "sha256": "3252ebd8a4e14b7ce054a3ef20777a01b21acee7e4b712d4d3ffee5598598945"
+      "sha256": "b295722f739f481d4fedcb4cd852b4af7ea1ad41e0e9d9fa15cb0c7aa2816939"
     },
     {
       "index": 3,
       "state": "walk1",
       "file": "frames/03-walk1.webp",
       "bbox": [
-        10,
+        15,
         4,
         117,
         117
       ],
-      "sha256": "2220954732b17b099f39df22732386bc68d5d8e800d399175726efab7b55f5d8"
+      "sha256": "65e20f3c52e5e70d570a586298823b3f49a88dd78b5282a7de0842e923749f7c"
     },
     {
       "index": 4,
       "state": "anticipate",
       "file": "frames/04-anticipate.webp",
       "bbox": [
-        11,
+        13,
         10,
         117,
         117
       ],
-      "sha256": "6785baff77b9ddd52c23ebc7959fb7af3da726981fe14805ff117fdd874ad29c"
+      "sha256": "63121191a38d0e378d453cc4522a81f27b259733d9515271207d8b3ccebc6eec"
     },
     {
       "index": 5,
       "state": "attack",
       "file": "frames/05-attack.webp",
       "bbox": [
-        9,
+        10,
         5,
         119,
         117
       ],
-      "sha256": "e6fb1cf3a1381816daebb9c330ab984e025391fdc406eac7092a4f35ac1c1284"
+      "sha256": "896fb2a2e1bc8d8a37353f9bde962d77ba552c7092ceb2ab83673300682e5ecc"
     },
     {
       "index": 6,
       "state": "hurt",
       "file": "frames/06-hurt.webp",
       "bbox": [
-        11,
+        14,
         4,
         116,
         117
       ],
-      "sha256": "0b73d4373e237f91bb0e44a12c610a7492f09df461255385a9120023f31f6b0d"
+      "sha256": "494aacc92f6ab6f86d716dace857e0f9b1facf875a5c5f95c75edcac9d829025"
     },
     {
       "index": 7,
@@ -111,10 +111,11 @@
         113,
         117
       ],
-      "sha256": "a2ad4b3db0acc5380bb96cf9c00dc5c293023b6df1e74300da6e5e18fe838928"
+      "sha256": "bebfa2ba3191cb8811810b857319c3b3f8cfc7b9c2965be7c70c601e430746fc"
     }
   ],
   "atlas": "atlas.webp",
   "portrait": "portrait.webp",
-  "engine_tested": false
+  "engine_tested": false,
+  "art_revision": "r2_remove_detached_forest_shards_preserve_original_actor_details"
 }

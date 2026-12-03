@@ -3,7 +3,7 @@
   "kind": "arqueiro",
   "source": "original-enemy.png",
   "attack_support": "arrow",
-  "design_status": "adapted_candidate",
+  "design_status": "corrected_no_detached_forest_shards",
   "spawn_rule": "castle spawns guards only; unused castle archer/mage retained as assets, not spawned automatically",
   "cell_size": [
     128,
@@ -21,48 +21,48 @@
       "state": "idle0",
       "file": "frames/00-idle0.webp",
       "bbox": [
-        12,
+        16,
         6,
-        115,
+        110,
         117
       ],
-      "sha256": "b6375e261a1c513f8c5273dbc3e9eb8d59be65fd6fb5d4d1f838b46c33152811"
+      "sha256": "ec9b8176afc5974ba30e965fda4e5b673998660853c0fbad5ccfd412aed3bc32"
     },
     {
       "index": 1,
       "state": "idle1",
       "file": "frames/01-idle1.webp",
       "bbox": [
-        12,
+        15,
         8,
-        115,
+        111,
         117
       ],
-      "sha256": "e428e2c1b66f80792a7cf379cdba698e9052662d30cb6d5ecc40518bda0b4be4"
+      "sha256": "45b7184eb0ffdbb10113566cbb4aba3a811583c83fa387b89216b02c99756c7a"
     },
     {
       "index": 2,
       "state": "walk0",
       "file": "frames/02-walk0.webp",
       "bbox": [
-        12,
+        16,
         4,
-        115,
+        110,
         117
       ],
-      "sha256": "7ee07b731ab5846b675224f915476528e55f87737d4e3be638ec4271a2df628d"
+      "sha256": "7ce41a6358ba7e1d976a92badfa29c39f5e049f5f89dc0ee508a25bd10b8026f"
     },
     {
       "index": 3,
       "state": "walk1",
       "file": "frames/03-walk1.webp",
       "bbox": [
-        12,
+        15,
         4,
-        115,
+        111,
         117
       ],
-      "sha256": "d0ee519f51fc06a144f8bee0dec4b336e5de3723ca176da103e69fa0e0010cb1"
+      "sha256": "26726d27f6c103f4d8455564999b21d84cf39358435c6ca074b83e8f1718092a"
     },
     {
       "index": 4,
@@ -74,19 +74,19 @@
         117,
         117
       ],
-      "sha256": "610936496ac4883a64df89e340771391373091b9d46775c71ebac553488ee52b"
+      "sha256": "96c74b9fa63667219d4ff07b479cb537434ab63649478071087374c7191d22d2"
     },
     {
       "index": 5,
       "state": "release",
       "file": "frames/05-release.webp",
       "bbox": [
-        12,
+        14,
         4,
-        115,
+        113,
         117
       ],
-      "sha256": "2e6cd60b7b353090d928c04b86f865181ac0b90c291922ce2e97dd9600cce1d9"
+      "sha256": "07105bd08d13b63a081f621dbd4a814160e617e94e9500fd2c9a46e0e02a94ab"
     },
     {
       "index": 6,
@@ -98,7 +98,7 @@
         112,
         117
       ],
-      "sha256": "371afc45db6b72bf823a1ce15e4163d9c95101823a4131b94b26322018bc808b"
+      "sha256": "4b43c17ef1fda0046abdd8ba85831f0946617cf051c5052127c773ece58e5ad6"
     },
     {
       "index": 7,
@@ -110,10 +110,11 @@
         119,
         117
       ],
-      "sha256": "2426ab7f6739971c1c0a88e373f8782407523edf423903ef17fd315d225a1b84"
+      "sha256": "c44f1a525984dde78b24a9efcc54189337f097f709558b768a774419a189776b"
     }
   ],
   "atlas": "atlas.webp",
   "portrait": "portrait.webp",
-  "engine_tested": false
+  "engine_tested": false,
+  "art_revision": "r2_remove_detached_forest_shards_preserve_original_actor_details"
 }
