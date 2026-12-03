@@ -25,3 +25,5 @@ jobs:
           node tools/test-ui-polish-runtime-v110.cjs
           QA_ENGINE=chromium node tools/test-infinite-backdrop-browser-v110.cjs
           QA_ENGINE=webkit node tools/test-infinite-backdrop-browser-v110.cjs
+
+          node tools/test-progress-transfer-browser-v110.cjs
