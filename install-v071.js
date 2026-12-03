@@ -10,7 +10,16 @@ const nativeFull=()=>!ios&&(typeof document.documentElement.requestFullscreen===
 function label(){return mobile?(standalone()?'Atalho e progresso':'Criar atalho'):(nativeFull()?(fullElement()?'Sair da tela cheia':'Tela cheia'):'Criar atalho');}
 function shortcutLabel(){return standalone()?'Atalho e progresso':'Criar atalho';}
 function labels(){document.querySelectorAll('button[data-action="full"]').forEach(b=>b.textContent=label());document.querySelectorAll('button.shortcut-link[data-action="install"]').forEach(b=>b.textContent=shortcutLabel());}
-function fit(){let v=window.visualViewport,h=Math.floor(v?.height||window.innerHeight),w=Math.floor(v?.width||window.innerWidth);if(h>100&&w>100){document.documentElement.style.setProperty('--app-h',h+'px');document.documentElement.style.setProperty('--app-w',w+'px');}}
+function fit(){
+ const v=window.visualViewport,w=Math.floor(window.innerWidth),layoutH=Math.floor(window.innerHeight);
+ // On rotation WebKit can report the previous visual viewport for one resize callback.
+ // A valid same-width viewport may still be shorter when the browser UI or keyboard is visible.
+ const matches=v?.height>100&&Math.abs(v.width-w)<3&&Math.abs((v.scale||1)-1)<.03;
+ const h=Math.floor(matches?Math.min(layoutH,v.height):layoutH);
+ if(h>100&&w>100){document.documentElement.style.setProperty('--view-h',h+'px');document.documentElement.style.setProperty('--view-w',w+'px');}
+}
+let viewportFrame=0;
+function refit(){fit();if(!viewportFrame)viewportFrame=window.requestAnimationFrame(()=>{viewportFrame=0;fit();});}
 function status(t){$('installStatus').textContent=t;}
 function describe(){let installed=standalone(),msg=$('installInstructions');$('installNative').hidden=!promptEvent||installed;$('installNative').disabled=installing;$('installShare').hidden=!nav.share||installed;
  $('installTitle').textContent=installed?'Seu jogo instalado':'Crie um atalho para jogar';
@@ -60,6 +69,6 @@ function init(opts){options=opts;
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;labels();if(opened)describe();});
 window.addEventListener('appinstalled',()=>{promptEvent=null;labels();if(opened){describe();status('Atalho criado. Abra o jogo pelo novo ícone.');}});
-window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>{fit();labels();});document.addEventListener('webkitfullscreenchange',()=>{fit();labels();});
+window.addEventListener('resize',refit);window.visualViewport?.addEventListener('resize',refit);document.addEventListener('fullscreenchange',()=>{refit();labels();});document.addEventListener('webkitfullscreenchange',()=>{refit();labels();});
 window.PrinceInstall={init,open,close,full,label,shortcutLabel,standalone,validBackup,labels,get isOpen(){return opened;}};
 })();

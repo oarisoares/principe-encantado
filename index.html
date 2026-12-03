@@ -80,7 +80,8 @@ body{background:radial-gradient(ellipse at 50% 20%,#4a3257 0%,#191327 42%,#0e0b1
 @media(max-height:620px){.film-card{padding:8px}.film-card h2{font-size:20px}.film-card .film-subtitle{min-height:45px;font-size:12px}.film-voice-status{min-height:15px;font-size:9px}.film-card .actions{gap:4px}.chapter-head img{height:37px;width:45px}.chapter-group{padding:6px}}
 
 /* V0.7.1: viewport, safe areas and installation */
-:root{--app-h:100dvh;--app-w:100vw;--usable-h:calc(var(--app-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--usable-w:calc(var(--app-w) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+:root{--view-h:100vh;--view-w:100vw;--app-h:min(100vh,var(--view-h));--app-w:min(100vw,var(--view-w));--usable-h:calc(var(--app-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--usable-w:calc(var(--app-w) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+@supports(height:100dvh){:root{--app-h:min(100dvh,var(--view-h))}}
 .shell{height:var(--app-h);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #game{width:min(var(--usable-w),calc(var(--usable-h) * 384 / 682));height:min(var(--usable-h),calc(var(--usable-w) * 682 / 384));container-type:size;touch-action:auto;max-height:var(--usable-h)}
 #world,.touchpad,.pad-key{touch-action:none}
@@ -554,7 +555,7 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 
 
 </script>
-<script src="install-v071.js?v=110p1"></script>
+<script src="install-v071.js?v=110viewport1"></script>
 <script src="extras-v080.js?v=081"></script>
 <script src="missions-v081.js?v=110i1"></script>
 <script src="secrets-v083.js?v=083"></script>
