@@ -1,0 +1,57 @@
+{
+  "scene_dimensions": [
+    480,
+    360
+  ],
+  "asset_dimensions": [
+    960,
+    720
+  ],
+  "status": "review-pilot-no-voice-changes",
+  "plates": [
+    {
+      "key": "shadow:witch",
+      "file": "hidden-past.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "v-01-passado-oculto.png",
+      "source_sha256": "58a735d4f60b477da1b89540c599f545242dc616c49b6fc5c583139ca7af4467",
+      "sha256": "0b4cd260164389d8825d5002b814a1a77424b1b1b1d0f6d8048a5bc3d2fdd52d"
+    },
+    {
+      "key": "bridge12:witch",
+      "file": "hall-of-mirrors.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "v-02-memorias-de-espelhos.png",
+      "source_sha256": "b50ab6756fe59203024d467189ea7aea87446b8bc5ef73d81840105a6728b3ff",
+      "sha256": "bf2ee36b395425c2bb09262e90ab9ed92110466b91ede87081ca39df336670d3"
+    },
+    {
+      "key": "bridge13:witch",
+      "file": "last-choice.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "v-03-ultima-escolha.png",
+      "source_sha256": "9d072192bd358bd363369d7f33576976c240b648d090c302a37823fbdf97eb66",
+      "sha256": "230a3cd12f72749e28128289922a1ef6877959f8be4a0145f4e462fefacbb05a"
+    },
+    {
+      "key": "shadowEnd:promise",
+      "file": "new-beginning.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "v-04-novo-comeco.png",
+      "source_sha256": "c3f6bd35601b7f5c3bea6d1e5b28c36273d21c066fbc7a6924e7a9ece5be3f1a",
+      "sha256": "71ae84fe118ec5d4df054fdcc7285134c1d7977ca0d7de771da0d9f24418a445"
+    }
+  ]
+}
