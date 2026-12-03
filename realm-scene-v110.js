@@ -14,15 +14,25 @@ const catalog=new Map(groups.flatMap(([biome,ids])=>ids.map(id=>[id,{
  biome, path:biome+'/towers/'+id+'/', tiles:biome+'/tiles/atlas.webp'
 }])));
 const cache=new Map(), tiles=new Map(), limit=3;
+const timeoutMs=5500;
 let current='1-1';
 function load(key,path,width,height){
  return new Promise((resolve,reject)=>{
   const im=new Image();
-  im.onload=()=>{
-   if(im.naturalWidth!==width||im.naturalHeight!==height){reject(new Error('Unexpected geometry: '+key));return;}
-   resolve(im);
+  let settled=false;
+  const finish=(error)=>{
+   if(settled)return;
+   settled=true;clearTimeout(timer);
+   im.onload=im.onerror=null;
+   if(error)reject(error);else resolve(im);
   };
-  im.onerror=()=>reject(new Error('Missing image: '+key));
+  const timer=setTimeout(()=>finish(new Error('Image timeout: '+key)),timeoutMs);
+  im.onload=()=>{
+   if(im.naturalWidth!==width||im.naturalHeight!==height){finish(new Error('Unexpected geometry: '+key));return;}
+   if(typeof im.decode==='function')im.decode().then(()=>finish(),()=>finish(new Error('Could not decode: '+key)));
+   else finish();
+  };
+  im.onerror=()=>finish(new Error('Missing image: '+key));
   im.src=new URL(path,root).href;
  });
 }
@@ -49,12 +59,13 @@ function scene(tower){
   cache.delete(id);cache.set(id,entry);
  }
  current=id;
- return entry.state==='ready'?entry:null;
+ return entry;
 }
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const prepare=tower=>scene(tower)?.state??'unsupported';
 function background(ctx,tower,cam,width,height){
  if(!Number.isFinite(cam)||!(width>0&&height>0))return false;
- const entry=scene(tower);if(!entry)return false;
+ const entry=scene(tower);if(entry?.state!=='ready')return false;
  // All three painted planes remain behind the physical platforms and actors.
  ctx.save();
  ctx.imageSmoothingEnabled=true;
@@ -75,7 +86,7 @@ function background(ctx,tower,cam,width,height){
 }
 function platform(ctx,tower,q,y){
  if(!q||!tileIndex.has(q.type)||!Number.isFinite(y)||!(q.w>0))return false;
- const entry=scene(tower);if(!entry)return false;
+ const entry=scene(tower);if(entry?.state!=='ready')return false;
  if(q.broken>0)return true;
  // Register the atlas at the collider top without drawing over transparent decorative edges.
  const x=Math.round(q.x),py=Math.round(y);
@@ -104,5 +115,5 @@ function inspect(id=current){
   assets:Object.fromEntries(Object.entries(entry?.images??{}).map(([key,img])=>[key,[img.naturalWidth,img.naturalHeight]])),
   cached:[...cache.keys()]};
 }
-window.PrinceRealmScene={background,platform,inspect};
+window.PrinceRealmScene={background,platform,prepare,inspect};
 })();
