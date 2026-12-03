@@ -1,0 +1,434 @@
+{
+  "role": "mago",
+  "realm": "shadow",
+  "status": "pilot_pending_personal_review",
+  "source_file": "poses-mago-sombras.png",
+  "source_library_id": "libfile_df8a8e1da2f08191b4671acfcc46080b",
+  "source_sha256": "4e32949a8361c6dba20d4b53587ee33c13146b25bc0f98e0d0bf515846a29f6e",
+  "source_size": [
+    1774,
+    887
+  ],
+  "atlas_sha256": "7c104862e88d984c2c2f8e47e5a0566cb4029c3b378b90f5b036bab9f13e7cfb",
+  "atlas_bytes": 87634,
+  "canvas_size": [
+    512,
+    256
+  ],
+  "cell_size": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "source_facing": "left",
+  "atlas_facing": "right",
+  "draw_pivots_x": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    55,
+    64,
+    64
+  ],
+  "removed_only_source_alpha_lte_3": 62566,
+  "source_opaque_pixels_preserved_before_scaling": 533416,
+  "frames": [
+    {
+      "cell": 0,
+      "pose": "idle0",
+      "frame": "00-idle0.webp",
+      "frame_sha256": "cbfa728b97a6dedd1d35db2c125149d2349c6aa3a28772a9aab7039854502207",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        20,
+        18,
+        101,
+        116
+      ],
+      "source_bbox": [
+        82,
+        52,
+        372,
+        403
+      ],
+      "source_y_ground": 403,
+      "source_pixels": 68797,
+      "source_component_sizes": [
+        68706,
+        13,
+        10,
+        9,
+        8,
+        6
+      ],
+      "left_bound_range": [
+        0,
+        0
+      ],
+      "right_bound_range": [
+        443,
+        443
+      ],
+      "source_x_pelvis": 215,
+      "normalized_x_pelvis": 64,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 0,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    },
+    {
+      "cell": 1,
+      "pose": "idle1",
+      "frame": "01-idle1.webp",
+      "frame_sha256": "031cfdec2fe8051d55f8b4c58b228e14c08d1e2babdfabe65b68987ff917e5da",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        20,
+        18,
+        101,
+        116
+      ],
+      "source_bbox": [
+        526,
+        52,
+        817,
+        403
+      ],
+      "source_y_ground": 403,
+      "source_pixels": 68874,
+      "source_component_sizes": [
+        68791,
+        14,
+        12,
+        8,
+        7,
+        6
+      ],
+      "left_bound_range": [
+        443,
+        443
+      ],
+      "right_bound_range": [
+        887,
+        887
+      ],
+      "source_x_pelvis": 657,
+      "normalized_x_pelvis": 64,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 0,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    },
+    {
+      "cell": 2,
+      "pose": "walk0",
+      "frame": "02-walk0.webp",
+      "frame_sha256": "5290e821ce81aa75ad933a1a5b5e52c37243116e6b8d5a5eefc99f93398fd994",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        27,
+        21,
+        99,
+        116
+      ],
+      "source_bbox": [
+        987,
+        62,
+        1246,
+        403
+      ],
+      "source_y_ground": 402,
+      "source_pixels": 63479,
+      "source_component_sizes": [
+        63406,
+        10,
+        10,
+        9,
+        5,
+        5
+      ],
+      "left_bound_range": [
+        887,
+        887
+      ],
+      "right_bound_range": [
+        1330,
+        1330
+      ],
+      "source_x_pelvis": 1110,
+      "normalized_x_pelvis": 65,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 1,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    },
+    {
+      "cell": 3,
+      "pose": "walk1",
+      "frame": "03-walk1.webp",
+      "frame_sha256": "5d506efd4e8146fe0041adcd7a0bc96127aaab98ef4f1be86ee7e08078e88399",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        23,
+        19,
+        94,
+        116
+      ],
+      "source_bbox": [
+        1436,
+        56,
+        1691,
+        403
+      ],
+      "source_y_ground": 402,
+      "source_pixels": 61775,
+      "source_component_sizes": [
+        61644,
+        39,
+        9,
+        7,
+        7,
+        7
+      ],
+      "left_bound_range": [
+        1330,
+        1330
+      ],
+      "right_bound_range": [
+        1774,
+        1774
+      ],
+      "source_x_pelvis": 1546,
+      "normalized_x_pelvis": 63,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": -1,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    },
+    {
+      "cell": 4,
+      "pose": "anticipate",
+      "frame": "04-anticipate.webp",
+      "frame_sha256": "7d5241a9c684c7dbda4bd147aa8ff2d17013a617cc8e1b4caa2c8ee16cddd038",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        20,
+        25,
+        100,
+        117
+      ],
+      "source_bbox": [
+        85,
+        517,
+        370,
+        846
+      ],
+      "source_y_ground": 843,
+      "source_pixels": 65095,
+      "source_component_sizes": [
+        64904,
+        66,
+        62,
+        18,
+        10,
+        8
+      ],
+      "left_bound_range": [
+        0,
+        0
+      ],
+      "right_bound_range": [
+        427,
+        427
+      ],
+      "source_x_pelvis": 211,
+      "normalized_x_pelvis": 64,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 0,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    },
+    {
+      "cell": 5,
+      "pose": "cast",
+      "frame": "05-cast.webp",
+      "frame_sha256": "2843b30a6177ae8fe0a1ce9024dac597759541d8d4e9c9d855cb0bb0b863bd4f",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        6,
+        22,
+        126,
+        117
+      ],
+      "source_bbox": [
+        430,
+        505,
+        860,
+        846
+      ],
+      "source_y_ground": 843,
+      "source_pixels": 75188,
+      "source_component_sizes": [
+        75060,
+        62,
+        11,
+        9,
+        7,
+        4
+      ],
+      "left_bound_range": [
+        427,
+        427
+      ],
+      "right_bound_range": [
+        887,
+        887
+      ],
+      "source_x_pelvis": 682,
+      "normalized_x_pelvis": 55,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 0,
+      "normalized_horizontal_reframe_px": -9,
+      "draw_pivot_x": 55,
+      "scale": 0.2792
+    },
+    {
+      "cell": 6,
+      "pose": "hurt",
+      "frame": "06-hurt.webp",
+      "frame_sha256": "991be1970c7735bfd2ac1cdcfc14dfd366c591fc25c6bd8795995a99e5ca6fe5",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        8,
+        23,
+        112,
+        117
+      ],
+      "source_bbox": [
+        945,
+        510,
+        1319,
+        846
+      ],
+      "source_y_ground": 843,
+      "source_pixels": 76875,
+      "source_component_sizes": [
+        76732,
+        63,
+        9,
+        8,
+        7,
+        7
+      ],
+      "left_bound_range": [
+        887,
+        887
+      ],
+      "right_bound_range": [
+        1330,
+        1330
+      ],
+      "source_x_pelvis": 1117,
+      "normalized_x_pelvis": 64,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 0,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    },
+    {
+      "cell": 7,
+      "pose": "defeat",
+      "frame": "07-defeat.webp",
+      "frame_sha256": "f9effe771672e78829534f97454eab5797ee1d8165a0e06d5383e8f9aa502ff0",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        3,
+        57,
+        116,
+        116
+      ],
+      "source_bbox": [
+        1341,
+        643,
+        1746,
+        854
+      ],
+      "source_y_ground": 852,
+      "source_pixels": 53333,
+      "source_component_sizes": [
+        53191,
+        101,
+        13,
+        8,
+        3,
+        2
+      ],
+      "left_bound_range": [
+        1330,
+        1330
+      ],
+      "right_bound_range": [
+        1774,
+        1774
+      ],
+      "source_x_pelvis": 1527,
+      "normalized_x_pelvis": 64,
+      "normalized_x_anchor": 64,
+      "normalized_y_baseline": 116,
+      "decoded_support_baseline": 116,
+      "authored_walk_drift_px": 0,
+      "normalized_horizontal_reframe_px": 0,
+      "draw_pivot_x": 64,
+      "scale": 0.2792
+    }
+  ]
+}

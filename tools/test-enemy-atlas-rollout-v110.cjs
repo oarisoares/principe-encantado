@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),A=re
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 const rolloutCode=fs.readFileSync(path.join(root,'enemy-atlas-rollout-v110.js'),'utf8');
 const renderCode=fs.readFileSync(path.join(root,'enemy-scene-v110.js'),'utf8');
-function make(flags,mode='loaded'){
+function make(flags,mode='loaded',axes={}){
  const observed=[],windows={};
  class Image {
   set src(url){
@@ -17,7 +17,7 @@ function make(flags,mode='loaded'){
  const base='https://example.invalid/path/enemy-scene-v110.js';
  const context={URL,Image,window:windows,document:{currentScript:{src:base},baseURI:base}};
  vm.createContext(context);vm.runInContext(rolloutCode,context);
- if(flags)windows.PrinceEnemyAtlasRollout=flags;
+ if(flags){windows.PrinceEnemyAtlasRollout=flags;windows.PrinceEnemyAtlasPivots=axes;}
  vm.runInContext(renderCode,context);
  return {observed,scene:windows.PrinceEnemyScene,configuration:windows.PrinceEnemyAtlasRollout};
 }
@@ -80,6 +80,13 @@ A.match(opted.observed.at(-1),/bosses\/guardiao-celestial\/atlas\.webp\?v=approv
 const all=make({celestial:family('approved-sky'),shadow:family('approved-shade')});
 A.equal(draw(all,shade,{...normal,boss:true,name:'Guardião do Abismo'}),true);
 A.match(all.observed[0],/bosses\/guardiao-abismo\/atlas\.webp\?v=approved-shade$/);
+const wide=make({celestial:{guardian:'wide'}},'loaded',{'celestial:guardian':[64,64,64,64,64,43,64,64]});
+const guardian={...normal,boss:true,name:'Guardião Celestial',shotAnim:.24};
+A.equal(draw(wide,skyBoss,guardian),true);
+A.ok(Math.abs(drawRect[0]+drawRect[2]*43/128-30)<1e-9);
+A.ok(Math.abs(drawRect[1]+drawRect[3]*116/128-60*.94)<1e-9);
+A.equal(draw(wide,skyBoss,{...guardian,dir:-1}),true);
+A.ok(Math.abs(translated-drawRect[2]*43/128-30)<1e-9);
 for(const failure of ['bad-dimensions','missing']){
  const low=make({celestial:{mago:'broken-test'}},failure);
  A.equal(draw(low,sky,normal),false);

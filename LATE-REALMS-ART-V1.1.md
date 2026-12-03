@@ -27,7 +27,7 @@ Paths relative to `assets/v1.1`. All four variants in each realm currently route
 | 6,7 | hit/defeat | hit/defeat | hit/defeat |
 
 - Confirm the pose sheet at 60u common / 80u guardian. See both directions, silhouette under dark and bright backgrounds, real move/aim/cast/hit/fall and guardian only on its designated stage.
-- The opt-in is per actor in `enemy-atlas-rollout-v110.js`. The same flag selects renderer and export. An unset actor remains on its dedicated canvas renderer. On the review branch, only Celestial mage and archer are selected for a two-actor pilot; do not publish this as an approved set. Verify body/platform registration and all pose mappings; when a selected asset fails to load, the runtime still uses the dedicated renderer.
+- The opt-in is per actor in `enemy-atlas-rollout-v110.js`. The same flag selects renderer and export. An unset actor remains on its dedicated canvas renderer. The review branch now has all eight actors selected at +18% visible scale only. A few wide casts have declared per-frame horizontal pivots; this locks the body center while fitting the entire held weapon in its cell. Verify body/platform registration, both facings and all poses. If a selected atlas fails to load, the runtime still uses the dedicated renderer. Do not publish the review branch as an approved set.
 
 ## P1: Environment and readable gameplay
 

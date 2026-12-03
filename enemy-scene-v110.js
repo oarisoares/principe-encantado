@@ -3,6 +3,7 @@
 'use strict';
 const root=new URL('assets/v1.1/',document.currentScript?.src||document.baseURI);
 const rollout=window.PrinceEnemyAtlasRollout||{};
+const pivots=window.PrinceEnemyAtlasPivots||{};
 const realmSpecs=Object.freeze({
   castle:{prefix:1,bossFile:'guardiao-real',bossLabel:'guardiao real',bossKind:'guarda'},
   desert:{prefix:2,bossFile:'mago-da-lua',bossLabel:'mago da lua',bossKind:'mago'},
@@ -69,17 +70,18 @@ function draw(ctx,tower,e,t,x,y,w,h){
   const entry=load(key);
   if(entry.state!=='ready')return false;
   const frame=pose(key,e,t);
-  // Match existing x/y/w/h integration and register pixel [64,116] at the same feet,
-  // including in the rotated/faded defeat drawing path.
+  // Register each body at the same point, even when a wide weapon pose packs off-center.
+  // The vertical support is always cell pixel 116, including the defeat drawing path.
   // Enlarge the opt-in art only. The origin, collision footprint and projectiles stay in engine units.
   const fitted=rollout[key.split(':')[0]]?1.18:1;
   const width=w*fitted,height=h*fitted,center=x+w/2;
   const floor=y+h*.94,top=floor-height*(116/128),flip=e.dir<0;
+  const pivotX=(pivots[key]?.[frame]??64)*width/128;
   ctx.save();
   try{
     ctx.imageSmoothingEnabled=true;
-    if(flip){ctx.translate(center+width/2,0);ctx.scale(-1,1);}
-    ctx.drawImage(entry.image,(frame%4)*128,Math.floor(frame/4)*128,128,128,flip?0:center-width/2,top,width,height);
+    if(flip){ctx.translate(center+pivotX,0);ctx.scale(-1,1);}
+    ctx.drawImage(entry.image,(frame%4)*128,Math.floor(frame/4)*128,128,128,flip?0:center-pivotX,top,width,height);
   } finally {ctx.restore();}
   const before=painted[key]||{count:0};
   painted[key]={count:before.count+1,frame,flip};

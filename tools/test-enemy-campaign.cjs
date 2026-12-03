@@ -1,5 +1,5 @@
 'use strict';
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..')), mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg','.mp3':'audio/mpeg','.webmanifest':'application/manifest+json'};
 const configFile=path.join(root,'enemy-atlas-rollout-v110.js');
 const lateAtlas=fs.existsSync(configFile)?require(configFile):{};
@@ -33,10 +33,12 @@ const realms=[
 (async()=>{
  await new Promise(r=>fileServer.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+fileServer.address().port+'/index.html';
- const b=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||undefined,headless:true,args:['--no-sandbox']});
+ const safari=process.env.ENEMY_QA_ENGINE==='webkit';
+ const b=await (safari?webkit:chromium).launch({headless:true,...(safari?{}:{executablePath:process.env.BROWSER_EXECUTABLE||undefined,args:['--no-sandbox']})});
  try {
-  const mobile=process.env.ENEMY_QA_MOBILE==='1';
-  const p=await b.newPage(mobile?{viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,serviceWorkers:'block'}:{viewport:{width:1280,height:720},serviceWorkers:'block'}),errors=[],bad=[],requests=[];
+  const mobile=safari||process.env.ENEMY_QA_MOBILE==='1';
+  const {defaultBrowserType,...phone}=devices['iPhone 15'];
+  const p=await b.newPage(mobile?{...phone,serviceWorkers:'block'}:{viewport:{width:1280,height:720},serviceWorkers:'block'}),errors=[],bad=[],requests=[];
   await p.addInitScript(()=>{
    const fill=CanvasRenderingContext2D.prototype.fillText;window.enemyQaLabels=Object.create(null);
    CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){
@@ -76,6 +78,7 @@ const realms=[
       },{current,role,key,realm:spec.biome});
       if(included(spec,role))await p.waitForFunction(({key,n})=>PrinceEnemyScene.inspect()[key]?.count>n.draws,{key,n},{timeout:5000});
       else await p.waitForFunction(({realm,n})=>(window.enemyQaLegacy[realm]||0)>n.legacy,{realm:spec.biome,n},{timeout:5000});
+      if(output&&lateAtlas[spec.biome]?.[role])await p.screenshot({path:path.join(output,'enemy-actor-'+spec.biome+'-'+role+(mobile?'-mobile':'')+'.png')});
       if(role==='arqueiro'){
        await p.evaluate(()=>{window.enemyQaPlace('arqueiro'); PrinceGame.resume();});
        await p.waitForFunction(()=>window.enemyQaActor('arqueiro')?.aim>0,{},{timeout:6500});

@@ -1,0 +1,268 @@
+{
+  "role": "guardian",
+  "realm": "celestial",
+  "status": "technical_preview_not_published",
+  "atlas_sha256": "bd00c572338487ca31ded3342505dc6202b8cd51c397e2bdd53d9eca35c230d1",
+  "source_sha256": "9ce839964554e67ef0cedfd5e65d68d6f612f8ab25668d875d2acc259d4b5cea",
+  "source_library_id": "libfile_7dcdb2d109ac819195e8b4d1b8b8ac74",
+  "source_file": "poses-guardiao-celestial.png",
+  "alpha_cleanup": "discard only alpha 1–3; segmented with confirmed blank valleys",
+  "low_alpha_pixels_removed": 66229,
+  "cell_size": [
+    128,
+    128
+  ],
+  "canvas_size": [
+    512,
+    256
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "source_facing": "left",
+  "atlas_facing": "right",
+  "draw_offset_note": "In right-facing render, add draw_x_offset*width/128 before drawing. In mirrored render, offset has opposite sign. This aligns the intrinsic pelvis with world center without clipping gear attacks.",
+  "frames": [
+    {
+      "cell": 0,
+      "pose": "idle0",
+      "frame": "frames/00-idle0.webp",
+      "frame_sha256": "0b6f6a31e5d6076bc0785f044454874a537582d299e5b61935240773796b6704",
+      "alpha_bbox": [
+        26,
+        24,
+        107,
+        117
+      ],
+      "source_crop": [
+        77,
+        33,
+        395,
+        400
+      ],
+      "source_anchor": [
+        244,
+        394
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    },
+    {
+      "cell": 1,
+      "pose": "idle1",
+      "frame": "frames/01-idle1.webp",
+      "frame_sha256": "0323f64276c82dedbad66dd6fb2ab4cec803c99b6ca046228f4129fba9429fa9",
+      "alpha_bbox": [
+        28,
+        24,
+        109,
+        117
+      ],
+      "source_crop": [
+        515,
+        33,
+        831,
+        401
+      ],
+      "source_anchor": [
+        689,
+        394
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    },
+    {
+      "cell": 2,
+      "pose": "walk0",
+      "frame": "frames/02-walk0.webp",
+      "frame_sha256": "38004fab056f999b867d71ef58365b2ac3786e429317bb09369c07a5d0e8e21b",
+      "alpha_bbox": [
+        21,
+        24,
+        99,
+        117
+      ],
+      "source_crop": [
+        968,
+        33,
+        1275,
+        397
+      ],
+      "source_anchor": [
+        1105,
+        395
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    },
+    {
+      "cell": 3,
+      "pose": "walk1",
+      "frame": "frames/03-walk1.webp",
+      "frame_sha256": "b16fa807dde05a87183ca243a81869be44399d7e0aec5f75eefd678e9c307275",
+      "alpha_bbox": [
+        19,
+        24,
+        98,
+        116
+      ],
+      "source_crop": [
+        1397,
+        35,
+        1705,
+        395
+      ],
+      "source_anchor": [
+        1527,
+        394
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    },
+    {
+      "cell": 4,
+      "pose": "anticipate",
+      "frame": "frames/04-anticipate.webp",
+      "frame_sha256": "7374fdbb785291317857449d8c7851778dc77b368836975e56fca39b13cc44c6",
+      "alpha_bbox": [
+        23,
+        30,
+        113,
+        118
+      ],
+      "source_crop": [
+        38,
+        500,
+        390,
+        847
+      ],
+      "source_anchor": [
+        230,
+        837
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    },
+    {
+      "cell": 5,
+      "pose": "cast",
+      "frame": "frames/05-cast.webp",
+      "frame_sha256": "58a9a11b87e55b51766cdf0d2202bacd966704a33d2c08e16f98fb697362569e",
+      "alpha_bbox": [
+        2,
+        26,
+        126,
+        116
+      ],
+      "source_crop": [
+        401,
+        486,
+        888,
+        840
+      ],
+      "source_anchor": [
+        728,
+        838
+      ],
+      "intrinsic_atlas_anchor": [
+        43,
+        116
+      ],
+      "draw_pivot_x": 43,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 21,
+      "scale": 0.255
+    },
+    {
+      "cell": 6,
+      "pose": "hurt",
+      "frame": "frames/06-hurt.webp",
+      "frame_sha256": "1dba114712fa8fba1eedbff5ba8a372d41825ee50b19fb3c36bbf62c39b0a7a5",
+      "alpha_bbox": [
+        14,
+        26,
+        112,
+        116
+      ],
+      "source_crop": [
+        930,
+        487,
+        1313,
+        840
+      ],
+      "source_anchor": [
+        1115,
+        838
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    },
+    {
+      "cell": 7,
+      "pose": "defeat",
+      "frame": "frames/07-defeat.webp",
+      "frame_sha256": "a7891af3c4f895cb5e82e975a541a2a4727a1023eeb9ca749c8de563d2758c24",
+      "alpha_bbox": [
+        7,
+        64,
+        116,
+        119
+      ],
+      "source_crop": [
+        1331,
+        635,
+        1759,
+        851
+      ],
+      "source_anchor": [
+        1536,
+        838
+      ],
+      "intrinsic_atlas_anchor": [
+        64,
+        116
+      ],
+      "draw_pivot_x": 64,
+      "draw_pivot_y": 116,
+      "draw_x_offset": 0,
+      "scale": 0.255
+    }
+  ]
+}

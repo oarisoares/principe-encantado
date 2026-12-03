@@ -3,6 +3,7 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
+const opted=require(path.join(root,'enemy-atlas-rollout-v110.js')).celestial||{};
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.mp3':'audio/mpeg','.png':'image/png','.json':'application/json','.svg':'image/svg'};
 const anchor='window.PrinceGame={start,startCustom';
 const hook=String.raw`
@@ -69,17 +70,20 @@ const wait=(p,f,args)=>p.waitForFunction(f,args,{timeout:14500});
   const bow=await wait(p,()=>qaLate.state().arrow&&PrinceEnemyScene.inspect()['celestial:arqueiro'].frame===5&&qaLate.state()).then(v=>v.jsonValue());
   A.ok(Math.abs(Math.hypot(bow.arrow.vx,bow.arrow.vy)-217)<.001);
   await p.evaluate(()=>{PrinceGame.start(10);PrinceGame.setMode('paused');qaLate.focus('guarda');});
-  await wait(p,()=>qaFallbackSky.has('guarda'));
+  if(opted.guarda)await wait(p,()=>PrinceEnemyScene.inspect()['celestial:guarda']?.status==='ready'&&PrinceEnemyScene.inspect()['celestial:guarda'].count>0);
+  else await wait(p,()=>qaFallbackSky.has('guarda'));
   await p.evaluate(()=>{PrinceGame.start(11);PrinceGame.setMode('paused');qaLate.focus('guardian');});
-  await wait(p,()=>qaFallbackSky.has('guardian'));
+  if(opted.guardian)await wait(p,()=>PrinceEnemyScene.inspect()['celestial:guardian']?.status==='ready'&&PrinceEnemyScene.inspect()['celestial:guardian'].count>0);
+  else await wait(p,()=>qaFallbackSky.has('guardian'));
   const fetched=[...new Set(requests.map(u=>new URL(u).pathname))].sort();
-  A.deepEqual(fetched,['/assets/v1.1/enemies/celestial/arqueiro/atlas.webp','/assets/v1.1/enemies/celestial/mago/atlas.webp']);
+  const expected=Object.keys(opted).map(role=>role==='guardian'?'/assets/v1.1/bosses/guardiao-celestial/atlas.webp':'/assets/v1.1/enemies/celestial/'+role+'/atlas.webp').sort();
+  A.deepEqual(fetched,expected);
   A.deepEqual(errors,[]);
   const failure=await boot(true);
   await failure.p.evaluate(()=>{PrinceGame.setMode('paused');qaLate.focus('mago');});
   await wait(failure.p,()=>PrinceEnemyScene.inspect()['celestial:mago']?.status==='fallback'&&qaFallbackSky.has('mago'));
   A.deepEqual(failure.errors,[]);
   for(const c of contexts)await c.close();
-  console.log(JSON.stringify({engine:mobile?'webkit-ios-profile':'edge',numberedTower:'4-2',loaded:fetched,realCastAndAimFrames:[4,5],mageProjectileSpeed:114,arrowSpeed:217,proceduralFallback:['guarda','guardian','mago forced network failure']}));
+  console.log(JSON.stringify({engine:mobile?'webkit-ios-profile':'edge',numberedTower:'4-2',loaded:fetched,realCastAndAimFrames:[4,5],mageProjectileSpeed:114,arrowSpeed:217,proceduralFallback:[...['guarda','guardian'].filter(v=>!opted[v]),'mago forced network failure']}));
  }finally{await b.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

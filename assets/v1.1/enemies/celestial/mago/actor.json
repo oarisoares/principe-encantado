@@ -2,7 +2,7 @@
   "role": "mago",
   "realm": "celestial",
   "status": "pilot_pending_personal_review",
-  "atlas_sha256": "cafe9f5f0b43c454ec912e485e428e2b4a3d58243a91627a712ffcd2dc80da2b",
+  "atlas_sha256": "adea959e013224e3fb7aa4eb5a9e1240167e86093a9e4e34ca8f0c5a40a3de7f",
   "source_sha256": "852e54d0fb07eccda933fb4cff36f3dcb9d3ede893c018fb1155c4dc00a24ef8",
   "source_file": "poses-mago-celestial.png",
   "low_alpha_pixels_removed": 132320,
@@ -17,6 +17,16 @@
   "anchor": [
     64,
     116
+  ],
+  "draw_pivot_x": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    51,
+    64,
+    64
   ],
   "source_facing": "left",
   "atlas_facing": "right",
@@ -37,7 +47,7 @@
         118
       ],
       "source_x_anchor": 218,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
       "scale": 0.285
     },
@@ -57,7 +67,7 @@
         118
       ],
       "source_x_anchor": 660,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
       "scale": 0.285
     },
@@ -77,7 +87,7 @@
         118
       ],
       "source_x_anchor": 1107,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
       "scale": 0.285
     },
@@ -97,7 +107,7 @@
         117
       ],
       "source_x_anchor": 1552,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
       "scale": 0.285
     },
@@ -105,41 +115,41 @@
       "cell": 4,
       "pose": "anticipate",
       "frame": "04-anticipate.webp",
-      "frame_sha256": "686e4e4aee2adef7ca91465cc8d1de80e511c2497f63f01f3e1428cb402d70bb",
+      "frame_sha256": "3922393783784e35f7f75277a39a2d7b0a36ff780bb5ccf631a294913dc1aaca",
       "size": [
         128,
         128
       ],
       "alpha_bbox": [
-        4,
-        29,
+        2,
+        26,
         110,
         118
       ],
       "source_x_anchor": 223,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
-      "scale": 0.2778
+      "scale": 0.285
     },
     {
       "cell": 5,
       "pose": "cast",
       "frame": "05-cast.webp",
-      "frame_sha256": "13a0cd8ecb014a27d6dcf2e7aca6a92d7ab5ba1faef41c19d813df51b5e56927",
+      "frame_sha256": "5059f9cd1f73da53fba1b62aab1901769216a5decf7b8b6438e42fc905afd39d",
       "size": [
         128,
         128
       ],
       "alpha_bbox": [
-        25,
-        46,
-        124,
-        117
+        3,
+        29,
+        126,
+        118
       ],
       "source_x_anchor": 702,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 51,
       "normalized_y_baseline": 116,
-      "scale": 0.2281
+      "scale": 0.285
     },
     {
       "cell": 6,
@@ -157,7 +167,7 @@
         118
       ],
       "source_x_anchor": 1110,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
       "scale": 0.285
     },
@@ -177,7 +187,7 @@
         118
       ],
       "source_x_anchor": 1539,
-      "normalized_x_anchor": 64,
+      "draw_pivot_x": 64,
       "normalized_y_baseline": 116,
       "scale": 0.285
     }
