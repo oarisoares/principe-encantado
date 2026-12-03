@@ -28,6 +28,11 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 | 04.9 | Edge, Chromium móvel e WebKit perfil iPhone já testados. | Safari/iPhone e Chrome/Android físicos, instalar no início, abrir instalado, áudio após gesto, rotação, retorno e reabrir. |
 | 04.10 | Publicação R5 confirmada; pós-hotfix visual já teve campanha automatizada passando. | Encerrar aceite de release só depois da homologação que restar acima, sem ocultar bloqueios nem mudar o histórico. |
 
+## Evidências da candidata de fechamento
+
+- Interface: dez telas reais em 320, 390, 768 e 1280 px no Edge e uma bateria no WebKit perfil iPhone, sem transbordamento ou recursos ausentes. 20 ícones distintos conferidos em uso; carteira tem fallback antigo se a arte oficial falha. Teclado e rótulos mantidos. Compras, desafios e guarda-roupa também passaram no teste de economia.
+- Infinita: a câmera antiga parava em torno de Y=0 (reproduzido: jogador 1514 px acima do visor aos 100.151 m). A correção libera coordenadas negativas exclusivamente nesse modo. O teste acelerado usa as plataformas produzidas pelo motor, exige câmera e entidades limitadas até 120.000 m, salto real no final, 7 marcos/110 gemas sem duplicar e save da história intacto. O reposicionamento entre plataformas é uma fixture explícita para o estresse, não uma partida humana. Trilha visual exclusiva e teste físico longo ainda não encerrados.
+
 ## Roteiro de aceite
 
 1. Em cada telefone, anotar aparelho, versão de SO/navegador e commit informado. Usar um perfil/teste independente, instalar pela opção nativa e reabrir pelo ícone. Não redefinir nem importar sobre um save que tenha valor.

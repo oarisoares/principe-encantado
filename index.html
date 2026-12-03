@@ -412,7 +412,9 @@ function step(dt){if(mode!=='playing')return;time+=dt;elapsed+=dt;if(currentTowe
  tickLuckyHeart();
  if(p.y>currentTower.height+100){die('Você caiu além da base da torre.','fall');return;}
  high=Math.max(high,clamp((currentTower.base-p.y)/(currentTower.base-currentTower.goal),0,1)); if(!currentTower.infinite&&p.ground===goal&&Math.abs(p.x-(goal.x+goal.w/2))<33&&!enemies.some(e=>e.boss&&(!e.dead||e.death&&time-e.death.at<.6))){win();return;}
- let target=clamp(p.y-H*.59,0,currentTower.height-H); cam+=(target-cam)*(1-Math.exp(-6.5*dt)); cam=clamp(cam,0,currentTower.height-H);
+ // Infinite platforms can continue above world Y=0; numbered and custom stages keep their floor/ceiling.
+ let minCam=currentTower.infinite?-Infinity:0,maxCam=currentTower.height-H;
+ let target=clamp(p.y-H*.59,minCam,maxCam); cam+=(target-cam)*(1-Math.exp(-6.5*dt)); cam=clamp(cam,minCam,maxCam);
  if(!p.ground&&(p.vy<-220||p.vy>1050)){p.trailClock-=dt;if(p.trailClock<=0){p.trailClock=.045;fx.push({x:p.x+(Math.random()-.5)*12,y:p.y-10,vx:-p.vx*.14,vy:-p.vy*.06,life:.25,c:p.vy>1050?'#e2a07f':'#dfcba3',s:1.5+Math.random()*2});}} else p.trailClock=0;
  updateParticles(dt);
  if(elapsed>1&&elapsed<9&&!p.ground&&p.vy>0&&p.y<currentTower.base-50&&!visited){visited=true;showHint('Você pode cair e se recuperar. Musgo reduz o impacto.');} if(elapsed>11)$('hint').classList.add('hidden');
