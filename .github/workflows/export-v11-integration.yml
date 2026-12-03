@@ -6,6 +6,10 @@ on:
       - '.github/workflows/export-v11-integration.yml'
       - 'index.html'
       - 'install-v071.js'
+      - 'economy-v110.js'
+      - 'wardrobe-v110.js'
+      - 'form-stats-v110.js'
+      - 'tools/test-economy-rules-v110.cjs'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'hall-v110.js'
@@ -41,6 +45,7 @@ jobs:
           node tools/export-v11-runtime.cjs /tmp/prince-runtime
           printf '%s\n' "$GITHUB_SHA" > /tmp/prince-runtime/SOURCE-COMMIT.txt
           node --check hall-v110.js
+          node tools/test-economy-rules-v110.cjs /tmp/prince-runtime
       - uses: actions/upload-artifact@v4
         with:
           name: prince-v11-integration-runtime
