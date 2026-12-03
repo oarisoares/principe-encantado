@@ -40,7 +40,7 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 - Interface e inventário: [teste do lote em cinco perfis](https://github.com/oarisoares/principe-encantado/actions/runs/47111900266).
 - Infinita: [teste do lote no Chromium e WebKit](https://github.com/oarisoares/principe-encantado/actions/runs/47112231789), fluxo real pelo Salão, salto/pausa/saída, inclusive recurso bloqueado ou atrasado. Emulação não equivale a telefone físico.
 - Casos locais repetíveis no candidato: `node tools/test-campaign-forms-v110.cjs`, `node tools/test-progress-transfer-v110.cjs` e `node tools/test-reward-cues-v110.cjs`. Testam módulos reais com perfis descartáveis e Canvas/DOM simulados, não uma partida humana.
-- Crônicas: mapa editorial privado com 300 entradas e 20 desfechos, dois animáticos sem voz. Os rascunhos narrativos não foram incluídos na branch pública. Próximo passo: provar a renderização do personagem e traje exatos numa crônica piloto.
+- Crônicas: mapa editorial privado com 300 entradas e 20 desfechos, dois animáticos sem voz. Os rascunhos narrativos não foram incluídos na branch pública. Adaptador do personagem/traje exatos integrado e testado com 20 combinações neutras em VM, sem registrar cenas nem vozes provisórias. Próximo passo: cena piloto no navegador. Retorno indisponível do adaptador não deve ser contabilizado como cena assistida.
 
 ## Roteiro de aceite
 
