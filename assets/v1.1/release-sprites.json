@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "status": "candidate_pending_engine_validation",
+  "sets": [
+    {
+      "character": "sapo",
+      "skin_id": "real",
+      "runtime": "assets/v1.1/sprites/sapo/sapo-01-real-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/sapo/sapo-01-real-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "7a9579995909078280f9d5147df73e185ea2b3282a76270527179e88bfb7c417",
+      "original_manifest": "sapo-01-real-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "10281b70a84aa613dbdb4a6ea9f4e385c075c7613bb57a45ad68f4cd7f13c866",
+      "engine_tested": false
+    },
+    {
+      "character": "sapo",
+      "skin_id": "aventureiro",
+      "runtime": "assets/v1.1/sprites/sapo/sapo-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/sapo/sapo-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "6142c73e0fb92b930c04825010631ca25ab361759ab5a98d6ec441cc95a82274",
+      "original_manifest": "sapo-02-aventureiro-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "73be8c07ccd189755de32d0d2202985f1ac3a482d5968f9db98218ac08cf1007",
+      "engine_tested": false
+    },
+    {
+      "character": "sapo",
+      "skin_id": "dourado",
+      "runtime": "assets/v1.1/sprites/sapo/sapo-06-dourado-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/sapo/sapo-06-dourado-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "07dd9dbe3b39c73aac4d2482019bf1641d9707032c0614004a5c3fc366c90b1d",
+      "original_manifest": "sapo-06-dourado-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "d1a0eeb1abb1e68f3962c90fd945ab805600208f59599d1f11240587996d8f50",
+      "engine_tested": false
+    },
+    {
+      "character": "sapo",
+      "skin_id": "lunar",
+      "runtime": "assets/v1.1/sprites/sapo/sapo-09-lunar-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/sapo/sapo-09-lunar-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "d9b85b92c860ef943bc57eec4524425cfcb8172b3783ac892ec644e3af7931f8",
+      "original_manifest": "sapo-09-lunar-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "99d05633a9d5f6c520583820aebd01224852975542a02bf27e695df5b19d28b8",
+      "engine_tested": false
+    },
+    {
+      "character": "coelho",
+      "skin_id": "real",
+      "runtime": "assets/v1.1/sprites/coelho/coelho-01-real-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coelho/coelho-01-real-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "f541c2c0c0434e56f4e903686d95c68ef28084e7e9df7b47c81c80fecd254943",
+      "original_manifest": "coelho-01-real-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "2c9854664c66697932995be79de3a4fe7667aa177e271d76e5853666c926ada6",
+      "engine_tested": false
+    },
+    {
+      "character": "coelho",
+      "skin_id": "aventureiro",
+      "runtime": "assets/v1.1/sprites/coelho/coelho-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coelho/coelho-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "2c2b1edd467109c366a31073a2b8e1ab408ce8d607d2f7a8854e19db5ac77fb6",
+      "original_manifest": "coelho-02-aventureiro-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "534b22f1a033b05a5196794afcd2d84cfb80d816684c10edb930574cdaaf06b0",
+      "engine_tested": false
+    },
+    {
+      "character": "coelho",
+      "skin_id": "dourado",
+      "runtime": "assets/v1.1/sprites/coelho/coelho-06-dourado-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coelho/coelho-06-dourado-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "e2a76ae15a455336dfefb223c71586564e2f19037cc73d2ef34709bc9ddd1056",
+      "original_manifest": "coelho-06-dourado-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "2743007909bb47cd57ba82b236ad4cffeb5d1bf8e801e031f0f0af120d8c4522",
+      "engine_tested": false
+    },
+    {
+      "character": "coelho",
+      "skin_id": "lunar",
+      "runtime": "assets/v1.1/sprites/coelho/coelho-09-lunar-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coelho/coelho-09-lunar-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "d1d85d371f37dc7e303e05d05b1cf5bc5523bfd0793ec70c8d8773bcf9356b3b",
+      "original_manifest": "coelho-09-lunar-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "ca078160638c4f3fa87586b329246f52e6a654b861a5b1bc6502df8391401302",
+      "engine_tested": false
+    },
+    {
+      "character": "raposa",
+      "skin_id": "real",
+      "runtime": "assets/v1.1/sprites/raposa/raposa-01-real-16-poses-official-v1.1-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/raposa/raposa-01-real-16-poses-official-v1.1-runtime-launch-v1/manifest.json",
+      "sha256": "f2889e5e5c8ab92fc4f5a142947c47aa529f6a1b4116d079be8519ada5c52b4d",
+      "original_manifest": "raposa-01-real-16-poses-official-v1.1.manifest.json",
+      "source_sha256": "2f262ed5332ba63d6b8bf8f247e55872a915886e0f9035755458c4fe9a2d02cc",
+      "engine_tested": false
+    },
+    {
+      "character": "raposa",
+      "skin_id": "aventureiro",
+      "runtime": "assets/v1.1/sprites/raposa/raposa-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/raposa/raposa-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "103f4191adc3148e72bcd588de2d4173e0b4ffbd874b0210d81b479875771910",
+      "original_manifest": "raposa-02-aventureiro-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "feebcf976189a7ba404c5502f531b66447a509c6c69a0645268750b5effaa89c",
+      "engine_tested": false
+    },
+    {
+      "character": "raposa",
+      "skin_id": "dourado",
+      "runtime": "assets/v1.1/sprites/raposa/raposa-06-dourado-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/raposa/raposa-06-dourado-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "4a5007c66fcf1d4004ff1a8c5e3123e45e12fd47caba420885b7be9b047ee55b",
+      "original_manifest": "raposa-06-dourado-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "92b69f4857d2e809bea1954bbf56fbc45f7b284809c170387ac71d6690af5ed8",
+      "engine_tested": false
+    },
+    {
+      "character": "raposa",
+      "skin_id": "lunar",
+      "runtime": "assets/v1.1/sprites/raposa/raposa-09-lunar-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/raposa/raposa-09-lunar-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "832e37d629460568de33d049dff74b7bc948b43cc5cef73cb539fb524faf531d",
+      "original_manifest": "raposa-09-lunar-16-poses-candidate-v2.manifest.json",
+      "source_sha256": "88357aec1d7fa9b3829ac2ff18265e1d97323e79173fea06263e726dedebe81b",
+      "engine_tested": false
+    },
+    {
+      "character": "coruja",
+      "skin_id": "real",
+      "runtime": "assets/v1.1/sprites/coruja/coruja-01-real-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coruja/coruja-01-real-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "52c0e374c7210416306a23a092072024c0ebaf70a6042615fa926383c61306de",
+      "original_manifest": "coruja-01-real-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "2bb205a885880f4e09b5ec6819a4f88dbaf603633a1d7fb956bddbb0c3087109",
+      "engine_tested": false
+    },
+    {
+      "character": "coruja",
+      "skin_id": "aventureiro",
+      "runtime": "assets/v1.1/sprites/coruja/coruja-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coruja/coruja-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "34b1dd0bbac507b413b6bb710578f0de26c2128ba498dd76bb77eac2a213644f",
+      "original_manifest": "coruja-02-aventureiro-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "ba6abf9b3b19aade47d9ec31ecfb40e34917dd8bd77104bf4c397caa90d8e429",
+      "engine_tested": false
+    },
+    {
+      "character": "coruja",
+      "skin_id": "dourado",
+      "runtime": "assets/v1.1/sprites/coruja/coruja-06-dourado-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coruja/coruja-06-dourado-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "e45c688d3944eed3b90c430864cc510f0d101b95690eadf424d0d7af044ed504",
+      "original_manifest": "coruja-06-dourado-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "2a759f5454ebc035a512788f3f9f068171feffd51a91f1d4f9062cd37631f98c",
+      "engine_tested": false
+    },
+    {
+      "character": "coruja",
+      "skin_id": "lunar",
+      "runtime": "assets/v1.1/sprites/coruja/coruja-09-lunar-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/coruja/coruja-09-lunar-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "1e57c5d500f9a284c55882ff386a16f4de778f922648caa88c224865655e1952",
+      "original_manifest": "coruja-09-lunar-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "8ebba9b8481060eb297fb82e0f0cd95464d35368acabdf62d0610742bdb1b332",
+      "engine_tested": false
+    },
+    {
+      "character": "bruxa",
+      "skin_id": "real",
+      "runtime": "assets/v1.1/sprites/bruxa/bruxa-01-real-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/bruxa/bruxa-01-real-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "437df31db858f476b25516c2712684ad2080082464c54a5047a6b92c6f2a0eda",
+      "original_manifest": "bruxa-01-real-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "5168f0711b4d91edc701ef8c4b7756e350c2c65a38a482423e6857f405a30b0b",
+      "engine_tested": false
+    },
+    {
+      "character": "bruxa",
+      "skin_id": "aventureiro",
+      "runtime": "assets/v1.1/sprites/bruxa/bruxa-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/bruxa/bruxa-02-aventureiro-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "e991ef8c21c126d7b4e9d4c85a262dd190344d9035f50a35923db3d655b39b26",
+      "original_manifest": "bruxa-02-aventureiro-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "c91c35dc7a44f9025f2048a46406e099a8c90a5e3cad6652ec267d49e2a1d676",
+      "engine_tested": false
+    },
+    {
+      "character": "bruxa",
+      "skin_id": "dourado",
+      "runtime": "assets/v1.1/sprites/bruxa/bruxa-06-dourado-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/bruxa/bruxa-06-dourado-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "f834b0fd598ca541dc8f2766e27eb9ae3bf64e8e02bb4b5eb9f9d9d248862cb0",
+      "original_manifest": "bruxa-06-dourado-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "6318134c0100f6745dcb84162038407d56965fe1f049b9a2b72494cfd7d09f70",
+      "engine_tested": false
+    },
+    {
+      "character": "bruxa",
+      "skin_id": "lunar",
+      "runtime": "assets/v1.1/sprites/bruxa/bruxa-09-lunar-16-poses-candidate-v2-runtime-launch-v1",
+      "manifest": "assets/v1.1/sprites/bruxa/bruxa-09-lunar-16-poses-candidate-v2-runtime-launch-v1/manifest.json",
+      "sha256": "b263dffdc246bd18f61bc66ae3395c582f7fe678cce3e81ebfe38def2168998b",
+      "original_manifest": "bruxa-09-lunar-16-poses-candidate-v2-manifest.json",
+      "source_sha256": "7d0fe75b0f270ed558223461b39ef5cad9be3c9dc5a026e89ef88ebfaf1f0f25",
+      "engine_tested": false
+    }
+  ],
+  "pose_order": [
+    "idle0",
+    "idle1",
+    "idle2",
+    "idle3",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "launch",
+    "rise",
+    "apex",
+    "fall",
+    "land0",
+    "land1",
+    "rest",
+    "hurt"
+  ],
+  "anchor": [
+    64,
+    116
+  ]
+}

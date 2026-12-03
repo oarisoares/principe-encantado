@@ -4,6 +4,13 @@ Jogo de plataforma vertical para navegador, mobile e desktop.
 
 **Jogar:** https://oarisoares.github.io/principe-encantado/
 
+## V1.1 — revisão para o navegador
+- Cinco reinos e quinze torres, Salão Real explorável, modo História e Modo Livre depois de zerar.
+- O endereço do jogo continua o mesmo. O save do navegador mantém a chave original e guarda uma cópia do progresso anterior à atualização.
+- Os filmes canônicos usam a voz original de Afonso onde ela já existe e legendas nas demais cenas. As crônicas alternativas com locução inédita ainda não fazem parte desta versão.
+- Build validado no Edge desktop/móvel emulado e no WebKit em perfil de iPhone. Instalação e áudio em iPhone/Android físicos ainda precisam de homologação.
+- A revisão exata do runtime está em [SOURCE-COMMIT.txt](SOURCE-COMMIT.txt). O [roteiro de homologação](https://github.com/oarisoares/principe-encantado/blob/codex/v1.1-raposa-gelado/tools/QA-MOBILE-V1.1.md) é separado da versão publicada.
+
 ## V0.8.4 — Abertura e bônus de sequência
 
 - Abertura visual de cinco segundos, em toda a área da janela do navegador: apresentação Astra Games, castelo ao fundo, partículas, coroa e revelação do título. Transição automática para o menu, sem botão de pular e com os controles bloqueados durante a abertura. Executada uma vez por carregamento do documento, não ao retornar de uma partida. Respeita a preferência por movimento reduzido. O tempo nominal é de cinco segundos; o navegador pode atrasar temporizadores quando a página está suspensa.

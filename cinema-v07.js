@@ -14,41 +14,65 @@ films.bridge6={title:'A voz das raízes',scenes:[['foxjourney','A trilha das cop
 films.bridge7={title:'O guardião esmeralda',scenes:[['foxomen','A última passagem','O Guardião Esmeralda protege o templo. Cinco golpes por cima podem quebrar sua defesa.',8]]};
 films.forestEnd={title:'A promessa dos dois',scenes:[['foxrescue','Um novo reencontro','A princesa encontrou o príncipe e quebrou a prisão de magia. Os dois estavam juntos novamente.',8],['foxomen','O mistério continua','A bruxa havia desaparecido. O mistério da maldição ainda não estava resolvido.',7],['promise','Uma aventura compartilhada','O príncipe e a princesa prometeram descobrir juntos a origem daquele feitiço.',7]]};
 const portraits={};for(const [k,v] of Object.entries(window.PRINCE_CINEMA_ART||{})){if(k.startsWith('cover/'))continue;const i=new Image();i.src=v;portraits[k]=i;}
-const narration={source:"https://resource2.heygen.ai/text_to_speech/8af7c5915f5147a08abdfae5d6e4d41a/9ce5f601f9e04382bb26141d5a3f839d/id=4545a0e9172f40748069a17b05b8dd26.wav",voice:"Afonso · português brasileiro",clips:{"prologue":[[0.152,5.41],[5.554,12.727],[12.709,17.497],[17.52,22.579],[22.689,29.475]],"bridge0":[[29.588,36.589],[36.677,40.604]],"bridge1":[[40.626,47.077]],"desert":[[47.157,52.203],[52.195,58.362],[58.416,64.007],[64.363,70.09]],"bridge3":[[70.266,74.979],[75.032,78.323]],"bridge4":[[78.346,85.131]],"forest":[[85.335,89.852],[89.784,96.129],[96.044,101.317],[101.309,107.8],[107.943,112.581]],"bridge6":[[112.755,119.209]],"bridge7":[[119.383,125.912]],"forestEnd":[[125.965,132.425],[132.417,138.023],[137.955,143.74]]}};
-let run=null,serial=0,voiceAudio=null,voiceFailed=false,voiceState='off',loading=false,voiceAttempt=0,requestedScene=-1;
-function releaseAudio(){voiceAttempt++;if(voiceAudio){try{voiceAudio.pause();voiceAudio.removeAttribute?.('src');voiceAudio.load?.();}catch(_){}}voiceAudio=null;voiceFailed=false;loading=false;requestedScene=-1;voiceState='off';}
-function stopVoice(){voiceAttempt++;if(voiceAudio){try{voiceAudio.pause();}catch(_){}}loading=false;requestedScene=-1;voiceState=run?.voice?'ready':'off';}
-function segment(){if(!run)return null;return narration.clips[run.key==='moon'?'forest':run.key]?.[run.index]||null;}
-function reportFailure(a){if(a!==voiceAudio||!run||!run.voice)return;voiceAttempt++;voiceFailed=true;loading=false;voiceState='unavailable';try{a.pause();}catch(_){}emit();}
+const voiceAsset='assets/v1.1/cinema/narration-pt-br.mp3';
+const narration={source:window.document?new URL(voiceAsset,window.document.baseURI).href:voiceAsset,voice:"Afonso · português brasileiro",clips:{"prologue":[[0.152,5.41],[5.554,12.727],[12.709,17.497],[17.52,22.579],[22.689,29.475]],"bridge0":[[29.588,36.589],[36.677,40.604]],"bridge1":[[40.626,47.077]],"desert":[[47.157,52.203],[52.195,58.362],[58.416,64.007],[64.363,70.09]],"bridge3":[[70.266,74.979],[75.032,78.323]],"bridge4":[[78.346,85.131]],"forest":[[85.335,89.852],[89.784,96.129],[96.044,101.317],[101.309,107.8],[107.943,112.581]],"bridge6":[[112.755,119.209]],"bridge7":[[119.383,125.912]],"forestEnd":[[125.965,132.425],[132.417,138.023],[137.955,143.74]]}};
+let run=null,serial=0,voiceAudio=null,voiceFailed=false,voiceState='off',loading=false,voiceAttempt=0,requestedScene=-1,clipTimer=null;
+function clearClipTimer(){if(clipTimer!==null){window.clearTimeout?.(clipTimer);clipTimer=null;}}
+function enforceClip(a){
+ clearClipTimer();
+ const clip=segment();if(a!==voiceAudio||!run?.voice||run.paused||voiceFailed||!clip||a.paused)return;
+ const remaining=clip[1]-a.currentTime;
+ if(remaining<=.012){a.pause();loading=false;voiceState='ready';return;}
+ if(window.setTimeout)clipTimer=window.setTimeout(()=>enforceClip(a),Math.max(20,Math.min(750,Math.ceil(remaining*1000))));
+}
+function releaseAudio(){clearClipTimer();voiceAttempt++;if(voiceAudio){try{voiceAudio.pause();voiceAudio.removeAttribute?.('src');voiceAudio.load?.();}catch(_){}}voiceAudio=null;voiceFailed=false;loading=false;requestedScene=-1;voiceState='off';}
+function restingVoice(){return !run?.voice?'off':!run.track?'captions':voiceFailed?'unavailable':run.paused?'paused':'ready';}
+function stopVoice(){clearClipTimer();voiceAttempt++;if(voiceAudio){try{voiceAudio.pause();}catch(_){}}loading=false;requestedScene=-1;voiceState=restingVoice();}
+function voiceTrack(filmKey,data){
+ const canonical=narration.clips[filmKey==='moon'?'forest':filmKey];
+ if(canonical)return {source:narration.source,clips:canonical};
+ const id=/^chronicle:(sapo|coelho|raposa|coruja|bruxa):(real|aventureiro|dourado|lunar):([0-9]|1[0-4]):(enter|win|ending)$/.exec(filmKey),v=data.voice;
+ if(!id||v?.approved!==true||!Array.isArray(v.clips)||v.clips.length!==data.scenes.length)return null;
+ const base='assets/v1.1/chronicles/'+id[1]+'/'+id[2]+'/'+id[3]+'-'+id[4];
+ if(!['.wav','.mp3','.ogg'].some(ext=>v.source===base+ext))return null;
+ if(v.clips.some((c,i)=>!Array.isArray(c)||c.length!==2||!c.every(Number.isFinite)||c[0]<0||c[1]<=c[0]||c[1]-c[0]>data.scenes[i][3]+.25||(i&&c[0]<v.clips[i-1][1])))return null;
+ return {source:v.source,clips:v.clips};
+}
+function segment(){return run?.track?.clips[run.index]||null;}
+function reportFailure(a){if(a!==voiceAudio||!run||!run.voice)return;clearClipTimer();voiceAttempt++;voiceFailed=true;loading=false;voiceState='unavailable';try{a.pause();}catch(_){}emit();}
 function seek(a,clip){if(!run||!clip)return false;let target=clip[0]+Math.max(0,run.elapsed-.18);if(target>=clip[1]-.025)return false;try{if(Math.abs(a.currentTime-target)>.22)a.currentTime=target;return true;}catch(_){return false;}}
 function requestVoice(force=false){
  if(!run||!run.voice||run.paused||voiceFailed)return;
- const clip=segment();if(!clip||run.elapsed>clip[1]-clip[0]+.18){if(voiceAudio)voiceAudio.pause();voiceState='ready';return;}
+ const clip=segment();if(!clip||run.elapsed>clip[1]-clip[0]+.18){if(voiceAudio)voiceAudio.pause();clearClipTimer();voiceState=restingVoice();return;}
  try{
-  if(!voiceAudio){const AudioClass=window.Audio;if(!AudioClass){voiceState='unavailable';voiceFailed=true;return;}const a=new AudioClass();voiceAudio=a;a.preload='metadata';a.volume=.94;a.src=narration.source;
+  if(!voiceAudio){const AudioClass=window.Audio;if(!AudioClass){voiceState='unavailable';voiceFailed=true;return;}const a=new AudioClass();voiceAudio=a;a.preload='metadata';a.volume=.94;a.src=run.track.source;
     a.addEventListener('loadedmetadata',()=>{if(a!==voiceAudio||!run?.voice||run.paused)return;seek(a,segment());});
-    a.addEventListener('error',()=>reportFailure(a));a.addEventListener('playing',()=>{if(a===voiceAudio&&run?.voice&&!run.paused&&!voiceFailed){loading=false;voiceState='playing';}});
+    a.addEventListener('error',()=>reportFailure(a));a.addEventListener('playing',()=>{if(a===voiceAudio&&run?.voice&&!run.paused&&!voiceFailed){loading=false;voiceState='playing';enforceClip(a);}});
     a.addEventListener('waiting',()=>{if(a===voiceAudio&&run?.voice&&!run.paused&&!voiceFailed){voiceState='loading';}});
+    a.addEventListener('timeupdate',()=>{if(a===voiceAudio)enforceClip(a);});
+    a.addEventListener('seeked',()=>{if(a===voiceAudio)enforceClip(a);});
   }
   let a=voiceAudio;const changed=requestedScene!==run.index;
   if(changed||force){requestedScene=run.index;seek(a,clip);}
   if(!force&&!changed)return;
   let attempt=++voiceAttempt;loading=true;voiceState='loading';let p=a.play();
-  if(p&&typeof p.then==='function'){p.then(()=>{if(attempt!==voiceAttempt||a!==voiceAudio)return;if(!run?.voice||run.paused){a.pause();return;}if(voiceFailed)return;loading=false;seek(a,segment());voiceState='playing';}).catch(()=>{if(attempt===voiceAttempt)reportFailure(a);});}else{loading=false;voiceState='playing';}
+  if(p&&typeof p.then==='function'){p.then(()=>{if(attempt!==voiceAttempt||a!==voiceAudio)return;if(!run?.voice||run.paused){a.pause();return;}if(voiceFailed)return;loading=false;seek(a,segment());voiceState='playing';enforceClip(a);}).catch(()=>{if(attempt===voiceAttempt)reportFailure(a);});}else{loading=false;voiceState='playing';}
  }catch(_){if(voiceAudio)reportFailure(voiceAudio);else{voiceState='unavailable';voiceFailed=true;}}
 }
 function syncVoice(){
  if(!run||!run.voice||run.paused||voiceFailed||!voiceAudio)return;
  let a=voiceAudio,clip=segment();if(!clip){stopVoice();return;}
- if(run.elapsed>=clip[1]-clip[0]+.18||a.currentTime>=clip[1]){if(!a.paused)a.pause();voiceState='ready';return;}
+ if(run.elapsed>=clip[1]-clip[0]+.18||a.currentTime>=clip[1]){if(!a.paused)a.pause();clearClipTimer();voiceState='ready';return;}
  if(a.readyState>=1&&!a.paused&&!loading)seek(a,clip);
 }
 function stop(){serial++;releaseAudio();run=null;}
 function finish(){if(!run)return;let cb=run.done;stop();cb();}
-function pause(){if(!run)return false;run.paused=!run.paused;if(run.paused)stopVoice();else requestVoice(true);emit();return run.paused;}
-function voice(v){if(!run)return;run.voice=!!v;if(!v){stopVoice();voiceState='off';}else{if(voiceFailed)releaseAudio();voiceFailed=false;voiceState='loading';requestVoice(true);}emit();}
+function setPaused(value){if(!run)return false;if(run.paused===value)return value;run.paused=value;run.last=null;if(value)stopVoice();else requestVoice(true);emit();return value;}
+function pause(){return setPaused(!run?.paused);}
+function voice(v){if(!run)return;run.voice=!!v;if(!v)stopVoice();else{if(voiceFailed)releaseAudio();voiceFailed=false;voiceState=restingVoice();requestVoice(true);}emit();}
+window.document?.addEventListener('visibilitychange',()=>{if(window.document.hidden&&run)setPaused(true);});
 function voices(){return [];}
-function play(key,canvas,update,done,narrationEnabled=true){stop();const data=films[key];if(!data){done();return;}run={id:++serial,key,data,ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:false,voice:!!narrationEnabled,update,done};if(run.voice){voiceState='loading';requestVoice(true);}emit();let id=run.id;requestAnimationFrame(t=>tick(t,id));}
+function play(key,canvas,update,done,narrationEnabled=true){stop();const data=films[key];if(!data){done();return;}run={id:++serial,key,data,track:voiceTrack(key,data),ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:window.document?.hidden===true,voice:!!narrationEnabled,update,done};if(run.voice){voiceState=restingVoice();requestVoice(true);}emit();let id=run.id;requestAnimationFrame(t=>tick(t,id));}
 function emit(){let f=run;if(!f)return;let d=f.data.scenes,sc=d[f.index],total=d.reduce((a,b)=>a+b[3],0),spent=d.slice(0,f.index).reduce((a,b)=>a+b[3],0)+f.elapsed;f.update({title:sc[1],line:sc[2],index:f.index+1,count:d.length,percent:cl(100*spent/total,0,100),paused:f.paused,voiceEnabled:f.voice,voiceState});}
 function tick(now,id){if(!run||run.id!==id)return;let f=run,dt=f.last==null?0:cl((now-f.last)/1000,0,.12);f.last=now;if(!f.paused)f.elapsed+=dt;let sc=f.data.scenes[f.index];if(f.elapsed>=sc[3]){f.elapsed-=sc[3];f.index++;if(f.index>=f.data.scenes.length){finish();return;}sc=f.data.scenes[f.index];requestVoice(true);f.lastPaint=-Infinity;}syncVoice();if(!f.paused&&now-f.lastPaint>=32){f.lastPaint=now;emit();paint(f.ctx,sc[0],f.elapsed,cl(f.elapsed/sc[3],0,1));}requestAnimationFrame(t=>tick(t,id));}
 function paint(c,kind,t,u){

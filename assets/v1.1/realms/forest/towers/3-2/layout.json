@@ -1,0 +1,33 @@
+{
+  "tower_id": "3-2",
+  "name": "Torre das Copas",
+  "realm": "forest",
+  "stage": 1,
+  "resolution": [
+    768,
+    1364
+  ],
+  "layers": [
+    {
+      "file": "far.webp",
+      "parallax_y": 0.18,
+      "loop_y": true
+    },
+    {
+      "file": "middle.webp",
+      "parallax_y": 0.42,
+      "loop_y": true
+    },
+    {
+      "file": "foreground.webp",
+      "parallax_y": 0.72,
+      "loop_y": true,
+      "draw_before_collisions": true
+    }
+  ],
+  "cover": "cover.webp",
+  "tile_atlas": "../../tiles/atlas.webp",
+  "route_reference": "3-2",
+  "route_changed": false,
+  "decorative_ledges_not_collidable": true
+}

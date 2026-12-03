@@ -1,0 +1,873 @@
+{
+  "schema_version": 2,
+  "status": "R4_continuous_architecture_candidate_pending_visual_approval",
+  "coordinate_system": {
+    "logical_height": 360,
+    "ground_y": 300,
+    "world_width": 3929,
+    "texture_scale": 2,
+    "spacing_rule": "half of original free gap between entrance bounding boxes"
+  },
+  "layers": [
+    {
+      "asset": "layers/far-wall.webp",
+      "y": 0,
+      "width": 3929,
+      "height": 360,
+      "parallax": 1,
+      "repeat_x": false,
+      "x_offset": 0
+    },
+    {
+      "asset": "layers/stained-glass.webp",
+      "y": 0,
+      "width": 3929,
+      "height": 360,
+      "parallax": 1,
+      "repeat_x": false,
+      "x_offset": 0
+    },
+    {
+      "asset": "layers/near-architecture.webp",
+      "y": 0,
+      "width": 3929,
+      "height": 360,
+      "parallax": 1,
+      "repeat_x": false,
+      "x_offset": 0
+    },
+    {
+      "asset": "layers/walkway.webp",
+      "y": 0,
+      "width": 3929,
+      "height": 360,
+      "parallax": 1,
+      "repeat_x": false,
+      "x_offset": 0
+    },
+    {
+      "asset": "layers/foreground.webp",
+      "y": 0,
+      "width": 3929,
+      "height": 360,
+      "parallax": 1,
+      "repeat_x": false,
+      "x_offset": 0
+    }
+  ],
+  "rooms": [
+    {
+      "action": "ward:shop",
+      "title": "Loja Real",
+      "theme": "shop",
+      "x": 200,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/shop.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "daily",
+      "title": "Tesouro diário",
+      "theme": "treasure",
+      "x": 470,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/treasure.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "story",
+      "title": "Cinema Real",
+      "theme": "cinema",
+      "x": 740,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/cinema.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "collection",
+      "title": "Galeria de troféus",
+      "theme": "trophies",
+      "x": 1010,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/trophies.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "profile",
+      "title": "Quarto Real",
+      "theme": "throne",
+      "x": 1280,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/throne.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "ward:characters",
+      "title": "Salão dos heróis",
+      "theme": "heroes",
+      "x": 1550,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/heroes.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "training",
+      "title": "Pátio de treinamento",
+      "theme": "training",
+      "x": 1820,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/training.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "infinite",
+      "title": "Torre Infinita",
+      "theme": "infinite",
+      "x": 2090,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/infinite.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "minigames",
+      "title": "Salão de jogos",
+      "theme": "games",
+      "x": 2360,
+      "kind": "room",
+      "interaction_radius": 65,
+      "entry_asset": "entrances/games.webp",
+      "draw_width": 240,
+      "draw_height": 204,
+      "anchor": [
+        120,
+        204
+      ]
+    },
+    {
+      "action": "realmPortal:0",
+      "title": "Castelo Encantado",
+      "theme": "castle",
+      "x": 2621,
+      "kind": "realm",
+      "world_index": 0,
+      "interaction_radius": 65,
+      "open_asset": "portals/castle-open.webp",
+      "locked_asset": "portals/castle-locked.webp",
+      "draw_width": 204,
+      "draw_height": 204,
+      "anchor": [
+        102,
+        204
+      ],
+      "active_effect": "effects/castle-vortex.webp",
+      "teleport_effect": "effects/castle-teleport.webp",
+      "aperture": {
+        "points": [
+          [
+            -54.292,
+            252.347
+          ],
+          [
+            -54.292,
+            184.116
+          ],
+          [
+            -53.824,
+            180.016
+          ],
+          [
+            -52.43,
+            175.987
+          ],
+          [
+            -50.134,
+            172.096
+          ],
+          [
+            -46.976,
+            168.412
+          ],
+          [
+            -43.012,
+            164.996
+          ],
+          [
+            -38.313,
+            161.907
+          ],
+          [
+            -32.961,
+            159.198
+          ],
+          [
+            -27.051,
+            156.915
+          ],
+          [
+            -20.686,
+            155.098
+          ],
+          [
+            -13.977,
+            153.778
+          ],
+          [
+            -7.042,
+            152.976
+          ],
+          [
+            0.0,
+            152.708
+          ],
+          [
+            7.026,
+            152.976
+          ],
+          [
+            13.918,
+            153.778
+          ],
+          [
+            20.558,
+            155.098
+          ],
+          [
+            26.835,
+            156.915
+          ],
+          [
+            32.645,
+            159.198
+          ],
+          [
+            37.891,
+            161.907
+          ],
+          [
+            42.486,
+            164.996
+          ],
+          [
+            46.354,
+            168.412
+          ],
+          [
+            49.431,
+            172.096
+          ],
+          [
+            51.665,
+            175.987
+          ],
+          [
+            53.021,
+            180.016
+          ],
+          [
+            53.475,
+            184.116
+          ],
+          [
+            53.475,
+            252.347
+          ]
+        ],
+        "center_x": -0.25,
+        "center_y": 202.75,
+        "effect_size": 97.375
+      }
+    },
+    {
+      "action": "realmPortal:1",
+      "title": "Reino das Areias",
+      "theme": "desert",
+      "x": 2873,
+      "kind": "realm",
+      "world_index": 1,
+      "interaction_radius": 65,
+      "open_asset": "portals/desert-open.webp",
+      "locked_asset": "portals/desert-locked.webp",
+      "draw_width": 204,
+      "draw_height": 204,
+      "anchor": [
+        102,
+        204
+      ],
+      "active_effect": "effects/desert-vortex.webp",
+      "teleport_effect": "effects/desert-teleport.webp",
+      "aperture": {
+        "points": [
+          [
+            -52.601,
+            256.679
+          ],
+          [
+            -52.601,
+            190.614
+          ],
+          [
+            -52.152,
+            187.504
+          ],
+          [
+            -50.813,
+            184.447
+          ],
+          [
+            -48.606,
+            181.496
+          ],
+          [
+            -45.57,
+            178.7
+          ],
+          [
+            -41.755,
+            176.109
+          ],
+          [
+            -37.225,
+            173.766
+          ],
+          [
+            -32.058,
+            171.711
+          ],
+          [
+            -26.34,
+            169.979
+          ],
+          [
+            -20.168,
+            168.601
+          ],
+          [
+            -13.647,
+            167.599
+          ],
+          [
+            -6.886,
+            166.991
+          ],
+          [
+            0.0,
+            166.787
+          ],
+          [
+            6.891,
+            166.991
+          ],
+          [
+            13.666,
+            167.599
+          ],
+          [
+            20.209,
+            168.601
+          ],
+          [
+            26.408,
+            169.979
+          ],
+          [
+            32.157,
+            171.711
+          ],
+          [
+            37.355,
+            173.766
+          ],
+          [
+            41.915,
+            176.109
+          ],
+          [
+            45.758,
+            178.7
+          ],
+          [
+            48.817,
+            181.496
+          ],
+          [
+            51.04,
+            184.447
+          ],
+          [
+            52.39,
+            187.504
+          ],
+          [
+            52.842,
+            190.614
+          ],
+          [
+            52.842,
+            256.679
+          ]
+        ],
+        "center_x": 0.25,
+        "center_y": 211.75,
+        "effect_size": 87.875
+      }
+    },
+    {
+      "action": "realmPortal:2",
+      "title": "Floresta Encantada",
+      "theme": "forest",
+      "x": 3125,
+      "kind": "realm",
+      "world_index": 2,
+      "interaction_radius": 65,
+      "open_asset": "portals/forest-open.webp",
+      "locked_asset": "portals/forest-locked.webp",
+      "draw_width": 204,
+      "draw_height": 204,
+      "anchor": [
+        102,
+        204
+      ],
+      "active_effect": "effects/forest-vortex.webp",
+      "teleport_effect": "effects/forest-teleport.webp",
+      "aperture": {
+        "points": [
+          [
+            -50.864,
+            256.679
+          ],
+          [
+            -50.864,
+            190.614
+          ],
+          [
+            -50.428,
+            187.504
+          ],
+          [
+            -49.127,
+            184.447
+          ],
+          [
+            -46.984,
+            181.496
+          ],
+          [
+            -44.036,
+            178.7
+          ],
+          [
+            -40.334,
+            176.109
+          ],
+          [
+            -35.942,
+            173.766
+          ],
+          [
+            -30.936,
+            171.711
+          ],
+          [
+            -25.402,
+            169.979
+          ],
+          [
+            -19.437,
+            168.601
+          ],
+          [
+            -13.141,
+            167.599
+          ],
+          [
+            -6.625,
+            166.991
+          ],
+          [
+            0.0,
+            166.787
+          ],
+          [
+            6.622,
+            166.991
+          ],
+          [
+            13.13,
+            167.599
+          ],
+          [
+            19.411,
+            168.601
+          ],
+          [
+            25.36,
+            169.979
+          ],
+          [
+            30.873,
+            171.711
+          ],
+          [
+            35.858,
+            173.766
+          ],
+          [
+            40.228,
+            176.109
+          ],
+          [
+            43.91,
+            178.7
+          ],
+          [
+            46.841,
+            181.496
+          ],
+          [
+            48.971,
+            184.447
+          ],
+          [
+            50.263,
+            187.504
+          ],
+          [
+            50.697,
+            190.614
+          ],
+          [
+            50.697,
+            256.679
+          ]
+        ],
+        "center_x": 0.0,
+        "center_y": 211.75,
+        "effect_size": 87.875
+      }
+    },
+    {
+      "action": "realmPortal:3",
+      "title": "Reino Celestial",
+      "theme": "celestial",
+      "x": 3377,
+      "kind": "realm",
+      "world_index": 3,
+      "interaction_radius": 65,
+      "open_asset": "portals/celestial-open.webp",
+      "locked_asset": "portals/celestial-locked.webp",
+      "draw_width": 204,
+      "draw_height": 204,
+      "anchor": [
+        102,
+        204
+      ],
+      "active_effect": "effects/celestial-vortex.webp",
+      "teleport_effect": "effects/celestial-teleport.webp",
+      "aperture": {
+        "points": [
+          [
+            -50.027,
+            256.679
+          ],
+          [
+            -50.027,
+            190.614
+          ],
+          [
+            -49.598,
+            187.504
+          ],
+          [
+            -48.319,
+            184.447
+          ],
+          [
+            -46.211,
+            181.496
+          ],
+          [
+            -43.311,
+            178.7
+          ],
+          [
+            -39.67,
+            176.109
+          ],
+          [
+            -35.35,
+            173.766
+          ],
+          [
+            -30.426,
+            171.711
+          ],
+          [
+            -24.983,
+            169.979
+          ],
+          [
+            -19.116,
+            168.601
+          ],
+          [
+            -12.924,
+            167.599
+          ],
+          [
+            -6.516,
+            166.991
+          ],
+          [
+            0.0,
+            166.787
+          ],
+          [
+            6.466,
+            166.991
+          ],
+          [
+            12.735,
+            167.599
+          ],
+          [
+            18.711,
+            168.601
+          ],
+          [
+            24.308,
+            169.979
+          ],
+          [
+            29.447,
+            171.711
+          ],
+          [
+            34.056,
+            173.766
+          ],
+          [
+            38.071,
+            176.109
+          ],
+          [
+            41.436,
+            178.7
+          ],
+          [
+            44.103,
+            181.496
+          ],
+          [
+            46.036,
+            184.447
+          ],
+          [
+            47.207,
+            187.504
+          ],
+          [
+            47.599,
+            190.614
+          ],
+          [
+            47.599,
+            256.679
+          ]
+        ],
+        "center_x": -1.25,
+        "center_y": 211.75,
+        "effect_size": 87.875
+      }
+    },
+    {
+      "action": "realmPortal:4",
+      "title": "Reino das Sombras",
+      "theme": "shadow",
+      "x": 3629,
+      "kind": "realm",
+      "world_index": 4,
+      "interaction_radius": 65,
+      "open_asset": "portals/shadow-open.webp",
+      "locked_asset": "portals/shadow-locked.webp",
+      "draw_width": 204,
+      "draw_height": 204,
+      "anchor": [
+        102,
+        204
+      ],
+      "active_effect": "effects/shadow-vortex.webp",
+      "teleport_effect": "effects/shadow-teleport.webp",
+      "aperture": {
+        "points": [
+          [
+            -58.065,
+            256.679
+          ],
+          [
+            -58.065,
+            190.614
+          ],
+          [
+            -57.605,
+            187.504
+          ],
+          [
+            -56.23,
+            184.447
+          ],
+          [
+            -53.952,
+            181.496
+          ],
+          [
+            -50.795,
+            178.7
+          ],
+          [
+            -46.792,
+            176.109
+          ],
+          [
+            -41.985,
+            173.766
+          ],
+          [
+            -36.426,
+            171.711
+          ],
+          [
+            -30.179,
+            169.979
+          ],
+          [
+            -23.319,
+            168.601
+          ],
+          [
+            -15.933,
+            167.599
+          ],
+          [
+            -8.122,
+            166.991
+          ],
+          [
+            0.0,
+            166.787
+          ],
+          [
+            8.338,
+            166.991
+          ],
+          [
+            16.771,
+            167.599
+          ],
+          [
+            25.132,
+            168.601
+          ],
+          [
+            33.245,
+            169.979
+          ],
+          [
+            40.929,
+            171.711
+          ],
+          [
+            48.01,
+            173.766
+          ],
+          [
+            54.321,
+            176.109
+          ],
+          [
+            59.711,
+            178.7
+          ],
+          [
+            64.048,
+            181.496
+          ],
+          [
+            67.225,
+            184.447
+          ],
+          [
+            69.164,
+            187.504
+          ],
+          [
+            69.815,
+            190.614
+          ],
+          [
+            69.815,
+            256.679
+          ]
+        ],
+        "center_x": 6.0,
+        "center_y": 211.75,
+        "effect_size": 87.875
+      }
+    }
+  ],
+  "portal_states": {
+    "open": "R4 frame + real realm aperture texture + clipped existing animated effect",
+    "locked": "R4 original closed aperture (castle alternate only)",
+    "active": "clipped vortex and existing teleport animation"
+  },
+  "runtime_notes": [
+    "Continuous R4 wall and architectural composition; no overlapping ceiling/middle layers. Railing removed, floor reconstructed from clean original floor. 14 actions, centers, dimensions and interaction radii remain unchanged. Static entrance art is painted into the single background; transparent entry assets prevent double framing. Portal apertures remain independent, with locked/open art and clipped effect. Foreground disabled intentionally. No change to saves or towers."
+  ]
+}

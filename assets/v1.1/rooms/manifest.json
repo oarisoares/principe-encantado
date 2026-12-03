@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "source": "R3 paint references; runtime layers fixed and registered",
+  "rooms": [
+    {
+      "id": "profile",
+      "title": "Quarto Real",
+      "action": "profile",
+      "purpose": "Perfil e titulos do jogador",
+      "layers": [
+        {
+          "file": "profile/background.webp",
+          "sha256": "09fff0c4ec70390143bb7ceba8b8449b83dab34a1e16975acb3a1c88a2b1d255",
+          "bytes": 1034290,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "profile/foreground.webp",
+          "sha256": "63763abd062736fbc7945ab0fd41548275f3664e4aea9d56b009c36c523e85c0",
+          "bytes": 76658,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "profile/middle.webp",
+          "sha256": "0f861e00ea12699b510c0ffa4b6aabc9edf1bf4536359ac39670abc8f4428a59",
+          "bytes": 239696,
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_candidate_aligned_layers_pending_art_review_and_engine_integration",
+      "source": "R3 reference painting; registered pixel extraction and provisional underpainting",
+      "parallax_approved": false
+    },
+    {
+      "id": "cinema",
+      "title": "Cinema Real",
+      "action": "story",
+      "purpose": "Biblioteca de histórias e filmes",
+      "layers": [
+        {
+          "file": "cinema/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 664950,
+          "sha256": "bb554e17bafc380479d4f38e57c4026253d976334e1fee1a2eb8d6fa63327c78"
+        },
+        {
+          "file": "cinema/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 409684,
+          "sha256": "53f41aaa0ac8795a7255c5f519e89aa2ebfe1d5092541bd4257358ca00843a7b"
+        },
+        {
+          "file": "cinema/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 217442,
+          "sha256": "3dffc023dfded7b967d7f2446532f3bbd6c30b24076f8abc632db26af8b3724d"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Cinema Real: Teatro Medieval Fantástico.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "1f6340f5eff46feb698c9eda3f3465fe3c5c9ba6626470621dcd6c6c47897baa",
+      "parallax_approved": false
+    },
+    {
+      "id": "wardrobe",
+      "title": "Guarda-roupa Real",
+      "action": "ward:shop",
+      "purpose": "Seleção dos heróis e trajes",
+      "layers": [
+        {
+          "file": "wardrobe/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 884014,
+          "sha256": "a8a3e9c3fad784c25208f97745820c1f466a5a4f5e97a78cc6c5f5bbd7230f8d"
+        },
+        {
+          "file": "wardrobe/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 365566,
+          "sha256": "fc9873871188a9488641d2dc780311f6376537a299bf8ca850589a50e1d8c2e6"
+        },
+        {
+          "file": "wardrobe/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 314446,
+          "sha256": "0edbdc3f04e9298588dbb8a210b2e96f810364062acdc784b569fca5af4ffbff"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Ateliê Real no Castelo.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "bf284fea5fa7bbbfaabf08b337b16a1653136a4bb2eae4c2f719846f2c085f9c",
+      "parallax_approved": false
+    },
+    {
+      "id": "trophies",
+      "title": "Sala de Troféus",
+      "action": "collection",
+      "purpose": "Coleção de conquistas e recordes; vitrines decorativas sem substituir os dados do jogador",
+      "layers": [
+        {
+          "file": "trophies/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 1088364,
+          "sha256": "39b358b6c40ffc08ec74dad0824ec136ec53ae5fb57c9c20f7ee37c8ed681f8a"
+        },
+        {
+          "file": "trophies/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 265618,
+          "sha256": "1858cc64b05233cf865ba319a83616488140fa433ee42c0b1c59316d64c9d4eb"
+        },
+        {
+          "file": "trophies/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 47828,
+          "sha256": "22c9d51fd4d5c0a813b6150d4e0473dd48eaaae11db57f85de6860308c756d8a"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Salão Real de Troféus em Pixel Art.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "f6e43f3d0d20a45a11334d59c37cb101688d9b63c5d3bd468f5461384829dff3",
+      "parallax_approved": false
+    },
+    {
+      "id": "training",
+      "title": "Pátio de treinamento",
+      "action": "training",
+      "purpose": "Entrada do treino; equipamento lateral não altera a física",
+      "layers": [
+        {
+          "file": "training/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 1079444,
+          "sha256": "94ff4afa82e2931018e763651e772c3cd906f6f9b9e88e2e20e88ff500e33970"
+        },
+        {
+          "file": "training/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 202628,
+          "sha256": "72758f49fd1dc440d546ac8a0827b1c39084ce866e7861a37132e0951164717d"
+        },
+        {
+          "file": "training/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 112444,
+          "sha256": "2ebcfdf44ee418225a4d302fa75e1f04947d504e97057e5a3780887cdd9a13d8"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Arena Medieval do Castelo em Pixel Art.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "eb03c01e129d7ee1ede9aaa27c2df876a06081a89f616b094af33e53f3fbbcf4",
+      "parallax_approved": false
+    },
+    {
+      "id": "infinite",
+      "title": "Torre Infinita",
+      "action": "infinite",
+      "purpose": "Entrada e recordes; portal na pintura é decorativo",
+      "layers": [
+        {
+          "file": "infinite/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 996486,
+          "sha256": "a7d4177464649f6698d036beb395b82e512d0adbcb72a57792770135373c114d"
+        },
+        {
+          "file": "infinite/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 310396,
+          "sha256": "e7b02f01483159ed220d7ab468c8ae4e8fd7d500ace7851f0a0efed88c37b957"
+        },
+        {
+          "file": "infinite/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 100124,
+          "sha256": "d87458c3040eea123247bf6815fa132a0abeee8591d0d5c530343cd772fe61fe"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Salão do Portal Místico en Vórtice.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "faeeee0742fe36e4e8143056d51bbd6f5af0f0d9a8f85855c0416059df1e11a6",
+      "parallax_approved": false
+    },
+    {
+      "id": "games",
+      "title": "Salão de Jogos",
+      "action": "minigames",
+      "purpose": "Entrada dos jogos existentes; mesas decorativas",
+      "layers": [
+        {
+          "file": "games/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 1048698,
+          "sha256": "fc4509bef00c05eb49b9bd4119e01637f6ab8feecfb7bcde1f2312c2e75c79d8"
+        },
+        {
+          "file": "games/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 255582,
+          "sha256": "7027cac620d7d31bbe5fe6bfc6b9612a58c76a1b26982e18beea7ee0ee238e66"
+        },
+        {
+          "file": "games/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 204810,
+          "sha256": "88353abb9b2473a101e71f2bd1998ddd44b89b273ce8f75a1349969a0286fec8"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Salão Medieval de Jogos em Pixel Art.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "0ec0002cb5cbfee7b37e1d82c979e72e59db78ad742198eeb2658835a8ad2d7a",
+      "parallax_approved": false
+    },
+    {
+      "id": "daily",
+      "title": "Tesouro Diário",
+      "action": "daily",
+      "purpose": "Recompensas diárias; três pedestais vazios não simulam baús nem dispensam disponibilidade real",
+      "layers": [
+        {
+          "file": "daily/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 1086570,
+          "sha256": "9446e28c81c2ba717d68ac7d6c6b8da185cc5e253b21ed3d32f6b9e3e4a0c6d5"
+        },
+        {
+          "file": "daily/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 119230,
+          "sha256": "3471697318abc6a359e620fc81565e77e3dd745ee5380afc1ccf14c2c153144b"
+        },
+        {
+          "file": "daily/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 50444,
+          "sha256": "c5a92ab45f5d15de1c6ff7ef5cbe82fb563270f709358c3bce4d34129627ae0f"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Salão Real de Recompensas Fantástico.png; recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "b56971b14a6d08e82bc290f74cbb6b7718b15dc9c317e7598f352d4ef221d209",
+      "parallax_approved": false
+    },
+    {
+      "id": "settings",
+      "title": "Configurações e Ajuda",
+      "action": "settings",
+      "purpose": "Gabinete real; as opções e controles permanecem na interface do jogo",
+      "layers": [
+        {
+          "file": "settings/background.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 1000986,
+          "sha256": "eec78a347cd06903c1cd7c73b43679b223bcb6fc00f17ba7900a8f2741e10a7e"
+        },
+        {
+          "file": "settings/middle.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 123164,
+          "sha256": "5dd6d12c8ea7268ad804f27e206e37eefc86b6875eda370b4ce47d7c29385f7e"
+        },
+        {
+          "file": "settings/foreground.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 39630,
+          "sha256": "70b1a02c1078d9e3625afa9ab2a1463425ac477ed8471fcd07d62b2463c14465"
+        }
+      ],
+      "dynamic_portals": [],
+      "ground_y": 300,
+      "logical_dimensions": [
+        640,
+        360
+      ],
+      "state": "r3_registered_in_dev_aligned_visual_device_review_pending",
+      "source": "Composição inédita do Gabinete Real criada para a integração R3 (imagem-fonte dev); recortes registrados e reconstrução provisória de oclusões",
+      "source_sha256": "f0ad0189b651b2b5330a41350a1ba9cf6f1339acfe86f229f170e4e826912c1f",
+      "parallax_approved": false
+    }
+  ]
+}
