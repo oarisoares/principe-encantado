@@ -16,7 +16,7 @@
 .v11-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .v11-action{min-height:44px;white-space:normal;overflow-wrap:anywhere}
 .v11-quick{position:absolute;top:54px;right:8px;z-index:5;max-width:min(230px,70vw);background:#21192ef2;border:1px solid #c5a36c;border-radius:12px;color:#f6e4c3;padding:7px;pointer-events:auto}
-.v11-quick summary{cursor:pointer;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.v11-quick summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 .v11-quick .v11-actions{max-height:55vh;overflow:auto;overscroll-behavior:contain}
 .v11-quick .btn{font-size:11px;padding:8px 5px}
 .v11-quick:not([open]) .v11-actions{display:none}
@@ -27,3 +27,12 @@
 .v11-section .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:360px){.v11-section{padding:9px}.v11-card{min-height:115px}.v11-actions{gap:5px}.v11-quick{top:48px}.v11-section .ward-portrait{height:72px}}
 @media(prefers-reduced-motion:reduce){.game-page .reward-rays,.game-page .reward-sparks,.game-page .skin-display-orbit{animation:none!important}}
+
+/* Official R1 icon art at the same box size as the inline fallback. */
+.v11-kit-icon{position:relative;overflow:visible}
+.v11-kit-icon>img,.v11-kit-icon>.v11-icon-fallback{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.v11-kit-icon>img,.v11-kit-icon.ready>.v11-icon-fallback{visibility:hidden}
+.v11-kit-icon.ready>img{visibility:visible}
+.v11-quick .v11-action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px}
+.v11-quick .v11-quick-icon:not(.ready){display:none}
+.v11-quick summary:focus-visible{outline:3px solid #fff0b7;outline-offset:2px}

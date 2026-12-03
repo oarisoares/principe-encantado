@@ -106,7 +106,7 @@ html:fullscreen .side,html:-webkit-full-screen .side{display:none}html:fullscree
 <link rel="preload" as="image" href="assets/v1.1/splash/portrait.webp" media="(orientation: portrait)">
 <link rel="preload" as="image" href="assets/v1.1/splash/desktop.webp" media="(orientation: landscape)">
 <link rel="stylesheet" href="hall-v110.css?v=110r6">
-<link rel="stylesheet" href="interface-v110.css?v=110j1">
+<link rel="stylesheet" href="interface-v110.css?v=110kit1">
 <style>
 .overlay.home-view{padding:0!important;background:#272131!important;align-items:stretch!important;justify-content:stretch!important;inset:0!important}
 .overlay.home-view:before{display:none!important}
@@ -642,7 +642,7 @@ window.PrinceWorkshop={cover,html,mount,tower,data,normalize};
 <script src="progress-v110.js?v=110d1"></script>
 <script src="freeplay-v110.js?v=110e1"></script>
 <script src="form-stats-v110.js?v=110f1"></script>
-<script src="interface-v110.js?v=110j1"></script>
+<script src="interface-v110.js?v=110kit1"></script>
 <script src="room-art-v110.js?v=110r2"></script>
 <script src="economy-v110.js?v=110l1"></script>
 <script src="narrative-v110.js?v=110n2"></script>
@@ -706,7 +706,7 @@ function missionRecap(i){if(freeSession){const z=D.summary(save,freeSession.anim
  return `<div class="quest-recap"><b>${gi(M.seal(save,i)?'seal':'book',20)} ${M.seal(save,i)?'Selo da torre conquistado':n+'/'+total+' objetivos da torre'}</b>${runGoals?'<p>+'+runGoals+' objetivos nesta partida</p>':''}${details}${skins}${runForms.length?'<p>Novas formas: '+runForms.join(' · ')+'</p>':''}${rewardCTA()}<button class="btn secondary small" data-action="missionTower:${i}">Ver desafios</button></div>`;
 }
 function btn(text,action,secondary=false,small=false){return `<button class="btn${secondary?' secondary':''}${small?' small':''}" data-action="${action}">${text}</button>`;}
-function show(name,html,game=false){window.PrinceHall?.unmount();E.stop();clearMissionNotice();overlay.dataset.view=name;$('missionTracker')?.classList.add('hidden');if(view==='film'&&name!=='film')window.PrinceCinema.stop();view=name; overlay.classList.remove('hidden'); overlay.classList.toggle('in-game',game); overlay.classList.toggle('home-view',name==='home'); if(name==='home') overlay.style.setProperty('--cover',`url("${cinArt['cover/'+C.worlds[C.towers[save.lastTower].worldIndex].biome]||window.assetURL('cutscenes/journey.webp')}")`); screen.innerHTML=html;window.PrinceRoomArt?.mount(name,screen); screen.scrollTop=0; screen.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.action)));}
+function show(name,html,game=false){window.PrinceHall?.unmount();E.stop();clearMissionNotice();overlay.dataset.view=name;$('missionTracker')?.classList.add('hidden');if(view==='film'&&name!=='film')window.PrinceCinema.stop();view=name; overlay.classList.remove('hidden'); overlay.classList.toggle('in-game',game); overlay.classList.toggle('home-view',name==='home'); if(name==='home') overlay.style.setProperty('--cover',`url("${cinArt['cover/'+C.worlds[C.towers[save.lastTower].worldIndex].biome]||window.assetURL('cutscenes/journey.webp')}")`); screen.innerHTML=html;U.mountIcons(screen);window.PrinceRoomArt?.mount(name,screen); screen.scrollTop=0; screen.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.action)));}
 function hide(){window.PrinceHall?.unmount();E.stop();clearMissionNotice();overlay.dataset.view='game';window.PrinceCinema.stop();view='game'; overlay.classList.add('hidden');}
 
 function gi(kind,size=32){
@@ -736,7 +736,8 @@ function gi(kind,size=32){
  clock:'<circle cx="18" cy="18" r="14" fill="#d1b682" stroke="#ffe8b9" stroke-width="1.6"/><circle cx="18" cy="18" r="10.5" fill="#5c5360" stroke="#f3cf90"/><path d="M18 9V18L23 22" stroke="#f8d99a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="18" cy="18" r="1.5" fill="#f4deb0"/>',
  check:'<circle cx="18" cy="18" r="13" fill="#4f8e71" stroke="#b7e4b1" stroke-width="1.6"/><path d="m11 18 5 6 10-13" stroke="#e0f5c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
  };
- return '<svg class="game-icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 36 36" stroke-linejoin="round">'+(art[kind]||art.flag)+'</svg>';
+ const fallback='<svg class="game-icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 36 36" stroke-linejoin="round">'+(art[kind]||art.flag)+'</svg>';
+ return U.icon(kind,size,fallback);
 }
 function wallet(){
  return '<div class="wallet-group"><span class="wallet-amount" aria-label="'+save.coins+' moedas">'+gi('coin',21)+'<b>'+save.coins+'</b></span><span class="wallet-amount" aria-label="'+E.gemBalance(save)+' gemas">'+gi('gem',21)+'<b>'+E.gemBalance(save)+'</b></span><span class="wallet-amount" aria-label="'+maxHearts()+' corações">'+gi('heart',21)+'<b>'+maxHearts()+'</b></span></div>';
@@ -782,7 +783,7 @@ function challengeMenu(reward=0){
   (open?U.action('Ir para o Modo Livre','freeMap'):'')+'</main>');
  if(reward)$('challengeReceipt').focus({preventScroll:true});
 }
-function quickNav(){let links=[[freeUnlocked()?'Mapa da aventura':'Continuar campanha','play'],['Mapa dos reinos','map'],['Heróis e trajes','ward:characters'],['Torre Infinita','infinite'],['Cinema Real','story'],['Quarto Real','profile'],['Conquistas','collection'],['Desafios','challenges'],['Treinamento','training'],['Recompensa diária','daily'],['Minijogos','minigames']];if(freeUnlocked())links.splice(2,0,['Modo Livre','freeMap'],['A Verdade Encantada','truth']);return '<details class="v11-quick"><summary>✦ Acesso rápido</summary><div class="v11-actions">'+links.map(([l,a])=>U.action(l,a)).join('')+'</div></details>';}
+function quickNav(){let links=[[freeUnlocked()?'Mapa da aventura':'Continuar campanha','play'],['Mapa dos reinos','map'],['Heróis e trajes','ward:characters'],['Torre Infinita','infinite'],['Cinema Real','story'],['Quarto Real','profile'],['Conquistas','collection'],['Desafios','challenges'],['Treinamento','training'],['Recompensa diária','daily'],['Minijogos','minigames']];if(freeUnlocked())links.splice(2,0,['Modo Livre','freeMap'],['A Verdade Encantada','truth']);return '<details class="v11-quick"><summary>✦ Acesso rápido</summary><div class="v11-actions">'+links.map(([l,a])=>U.action(l,a,false,U.quickIcon(a))).join('')+'</div></details>';}
 function home(){freeSession=null;if(G.tower?.infinite&&G.mode==='paused')settleInfinite(G.stats());
  G.setMode('menu');$('hud').classList.add('hidden');let a=availableAnimal(save.animal)?save.animal:C.worlds[C.towers[save.lastTower].worldIndex].animal,currentWorld=C.towers[save.lastTower].worldIndex;
  show('home','<div id="royalHall"></div><div class="royal-wallet">'+wallet()+'<button class="game-round" data-action="settings" aria-label="Configurações">'+gi('settings',23)+'</button></div><div class="hall-heading"><h1 style="font-size:clamp(17px,4vw,24px);margin:0">Salão Real</h1><small>'+C.animals[a].name+'</small></div><div class="hall-footer"><button class="shortcut-link" data-action="install">'+window.PrinceInstall.shortcutLabel()+'</button> · V1.1 DEV</div>'+quickNav()+'');
