@@ -24,7 +24,7 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 | 04.5 | Magos, arqueiros, guardas frágeis, Coração da Sorte e economia testados. | Aprovar equilíbrio de combate e requisitos de domínio sem fingir que cenário modelado é teste com jogadores. |
 | 04.6 | Arte exclusiva das cinco zonas integrada na candidata, com transições e fallback; recordes e câmera testados separadamente. | Teste manual prolongado em iPhone e Android, com leitura de plataformas e transições. |
 | 04.7 | Canon, render 4:3 com fallback, pausa/replay/legendas e seleção de áudio preservados. | Encaixar e reproduzir as crônicas finais sem compartilhar narração errada ou liberar trajetória fora das regras. |
-| 04.8 | Teste de exportar/restaurar isolado cobre cancelamento, backups inválidos, carteira, trajes e recordes sem duplicação; saves reais não usados. | Teste físico em perfis descartáveis/dispositivos diferentes, sem usar save real como fixture. |
+| 04.8 | Exportação/restauração pela interface real passou do Chromium para WebKit com perfil iPhone; cancelamento, backup anterior, carteira, trajes e recordes preservados. | Teste físico em perfis descartáveis/dispositivos diferentes, sem usar save real como fixture. |
 | 04.9 | Edge, Chromium móvel e WebKit perfil iPhone já testados. | Safari/iPhone e Chrome/Android físicos, instalar no início, abrir instalado, áudio após gesto, rotação, retorno e reabrir. |
 | 04.10 | Publicação R5 confirmada; pós-hotfix visual já teve campanha automatizada passando. | Encerrar aceite de release só depois da homologação que restar acima, sem ocultar bloqueios nem mudar o histórico. |
 
@@ -40,7 +40,7 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 - Interface e inventário: [teste do lote em cinco perfis](https://github.com/oarisoares/principe-encantado/actions/runs/47111900266).
 - Infinita: [teste do lote no Chromium e WebKit](https://github.com/oarisoares/principe-encantado/actions/runs/47112231789), fluxo real pelo Salão, salto/pausa/saída, inclusive recurso bloqueado ou atrasado. Emulação não equivale a telefone físico.
 - Casos locais repetíveis no candidato: `node tools/test-campaign-forms-v110.cjs`, `node tools/test-progress-transfer-v110.cjs` e `node tools/test-reward-cues-v110.cjs`. Testam módulos reais com perfis descartáveis e Canvas/DOM simulados, não uma partida humana.
-- Crônicas: mapa editorial privado com 300 entradas e 20 desfechos, dois animáticos sem voz. Os rascunhos narrativos não foram incluídos na branch pública. Adaptador do personagem/traje exatos integrado e testado com 20 combinações neutras em VM, sem registrar cenas nem vozes provisórias. Próximo passo: cena piloto no navegador. Retorno indisponível do adaptador não deve ser contabilizado como cena assistida.
+- Crônicas: mapa editorial privado com 300 entradas e 20 desfechos, dois animáticos sem voz. Os rascunhos narrativos não foram incluídos na branch pública. Adaptador do personagem/traje exatos integrado e testado com 20 combinações neutras em VM, sem registrar cenas nem vozes provisórias. Próximo passo: cena piloto no navegador. Uma falha de mídia não marca a cena como assistida e não interrompe o jogo, verificado no teste de estado.
 
 ## Roteiro de aceite
 
