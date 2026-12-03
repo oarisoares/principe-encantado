@@ -1,0 +1,57 @@
+{
+  "scene_dimensions": [
+    480,
+    360
+  ],
+  "asset_dimensions": [
+    960,
+    720
+  ],
+  "status": "review-pilot-no-voice-changes",
+  "plates": [
+    {
+      "key": "celestial:owlcurse",
+      "file": "transformation.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "iv-01-transformacao.png",
+      "source_sha256": "2c59f94c1b1d53c2591b0f1d2cac131bc8ef03cdc0854b7b0d6393022727c41d",
+      "sha256": "602fe5a5a47ed4d8e356e88db8bef458dd4859cc26c86a2a0b74a0cd90224a9e"
+    },
+    {
+      "key": "celestial:owlflight",
+      "file": "first-flight.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "iv-02-descoberta-das-asas.png",
+      "source_sha256": "fcda958f50b16f22d0ec34d53ac13d2b9dad2b61b0e67648cf1cf97265456cdb",
+      "sha256": "fcabfec21af957b3d2616354a8159d47f7e90e6b8b9c3cb2e22faa1f2026fd2f"
+    },
+    {
+      "key": "bridge9:owlflight",
+      "file": "suspended-towers.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "iv-03-torres-suspensas.png",
+      "source_sha256": "c403b1bfb4d564fa567dc087eb024a3e4c4d4cce6dee8c662f6a359444f8ce8b",
+      "sha256": "52284f7618bd4b6e89304a18612690cf2f7ace4e944cf8aefdaaf69795b9cef9"
+    },
+    {
+      "key": "bridge10:owlguardian",
+      "file": "last-portal.webp",
+      "size": [
+        960,
+        720
+      ],
+      "filename_source": "iv-04-ultimo-portal.png",
+      "source_sha256": "57550a0a9549e97b361440d4a90840764054e26c54fa195f4fd0287b384124ad",
+      "sha256": "595b366f6f86bcf08915748349f9685df88ef1862a18a6ab26aab2d30320f12f"
+    }
+  ]
+}

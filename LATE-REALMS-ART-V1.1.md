@@ -45,6 +45,7 @@ All six have distinct files but current compositions repeat framing motifs. Each
 ## P2: Films, covers, rooms, and mix
 
 - Chapter IV: `celestial` (2 scenes) + `bridge9`, `bridge10` (1 each); use the approved words while refreshing flight, staging and the guard confrontation.
+- Review build: IV's four separate plates are `celestial:owlcurse`, `celestial:owlflight`, `bridge9:owlflight` and `bridge10:owlguardian`. Each displays as 4:3 (logical 480×360, stored 960×720) under the original animated actors, captions and timing. Painted platforms replace the old scenery layer; no duplication with the old vector islands. A plate unavailable on the first frame keeps the old scenery through that shot, preventing a mid-take flash.
 - Chapter V: `shadow`, `bridge12`, `bridge13`, `shadowEnd` (1 short scene each). The reveal after the finale is a text card, not a validated animated cutscene. Do not invent new dialogue, actors or sequel canon.
 - Existing narrated master only covers through `forestEnd`; IV/V are captions-only. Keep narration from leaking from another chapter, protect timings, and only produce/reassign approved voice. Preserve existing music; later art pass can propose separate ambience/score with independently approved audio.
 - Nine current interiors already have painted layered art; do not redo them just to fix enemy sprites. Audit the old procedural chapter covers against the newer six stage covers and align menus after concept approval.

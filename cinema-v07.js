@@ -72,7 +72,7 @@ function pause(){return setPaused(!run?.paused);}
 function voice(v){if(!run)return;run.voice=!!v;if(!v)stopVoice();else{if(voiceFailed)releaseAudio();voiceFailed=false;voiceState=restingVoice();requestVoice(true);}emit();}
 window.document?.addEventListener('visibilitychange',()=>{if(window.document.hidden&&run)setPaused(true);});
 function voices(){return [];}
-function play(key,canvas,update,done,narrationEnabled=true){stop();const data=films[key];if(!data){done();return;}run={id:++serial,key,data,track:voiceTrack(key,data),ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:window.document?.hidden===true,voice:!!narrationEnabled,update,done};if(run.voice){voiceState=restingVoice();requestVoice(true);}emit();let id=run.id;requestAnimationFrame(t=>tick(t,id));}
+function play(key,canvas,update,done,narrationEnabled=true){stop();const data=films[key];if(!data){done();return;}run={id:++serial,key,data,track:voiceTrack(key,data),newScenery:window.PrinceCelestialFilmScenery?.prepare(key),ctx:canvas.getContext('2d'),index:0,elapsed:0,last:null,lastPaint:-Infinity,paused:window.document?.hidden===true,voice:!!narrationEnabled,update,done};if(run.voice){voiceState=restingVoice();requestVoice(true);}emit();let id=run.id;requestAnimationFrame(t=>tick(t,id));}
 function emit(){let f=run;if(!f)return;let d=f.data.scenes,sc=d[f.index],total=d.reduce((a,b)=>a+b[3],0),spent=d.slice(0,f.index).reduce((a,b)=>a+b[3],0)+f.elapsed;f.update({title:sc[1],line:sc[2],index:f.index+1,count:d.length,percent:cl(100*spent/total,0,100),paused:f.paused,voiceEnabled:f.voice,voiceState});}
 function tick(now,id){if(!run||run.id!==id)return;let f=run,dt=f.last==null?0:cl((now-f.last)/1000,0,.12);f.last=now;if(!f.paused)f.elapsed+=dt;let sc=f.data.scenes[f.index];if(f.elapsed>=sc[3]){f.elapsed-=sc[3];f.index++;if(f.index>=f.data.scenes.length){finish();return;}sc=f.data.scenes[f.index];requestVoice(true);f.lastPaint=-Infinity;}syncVoice();if(!f.paused&&now-f.lastPaint>=32){f.lastPaint=now;emit();paint(f.ctx,sc[0],f.elapsed,cl(f.elapsed/sc[3],0,1));}requestAnimationFrame(t=>tick(t,id));}
 function paint(c,kind,t,u){
@@ -87,9 +87,11 @@ function line(x,y,xx,yy,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.s
 function glow(x,y,r,col){rect(x-r,y-r,r*2,r*2,rad(x,y,r,col));}
 function arch(x,y,w,h){return 'M'+x+' '+(y+h)+' V'+(y+w*.6)+' Q'+x+' '+(y+w*.14)+' '+(x+w*.5)+' '+y+' Q'+(x+w)+' '+(y+w*.14)+' '+(x+w)+' '+(y+w*.6)+' V'+(y+h)+' Z';}
 if(kind.startsWith('owl')){
- window.PrinceArt.background(c,'celestial',kind==='owlguardian'?2:kind==='owlflight'?1:0,90+q*160,t,W,H,{});
- const island=(x,y,w)=>{path('M'+x+' '+y+' H'+(x+w)+' L'+(x+w-18)+' '+(y+22)+' L'+(x+w*.52)+' '+(y+39)+' L'+(x+16)+' '+(y+20)+' Z','#49547e','#8195bb',1.4);rect(x,y,w,4,'#d8e9ff');};
- island(20,ground,180);island(270,ground-12,190);if(kind==='owlflight')island(192,ground-96,94);
+ if(!run?.newScenery?.(c,kind)){
+  window.PrinceArt.background(c,'celestial',kind==='owlguardian'?2:kind==='owlflight'?1:0,90+q*160,t,W,H,{});
+  const island=(x,y,w)=>{path('M'+x+' '+y+' H'+(x+w)+' L'+(x+w-18)+' '+(y+22)+' L'+(x+w*.52)+' '+(y+39)+' L'+(x+16)+' '+(y+20)+' Z','#49547e','#8195bb',1.4);rect(x,y,w,4,'#d8e9ff');};
+  island(20,ground,180);island(270,ground-12,190);if(kind==='owlflight')island(192,ground-96,94);
+ }
 }else if(!window.PrinceCinemaScenery?.paint(c,kind,run?.key||'',t,u)){
 const forest=/fox|promise|princeabduct/i.test(kind);const sky=gradient(0,0,0,H,dark?['#18142e','#54344e','#a26778']:desert?['#9d6578','#eeb081','#ffe4b3']:['#283650','#81677b','#eab48f']);rect(0,0,W,H,sky);
 if(forest&&window.PrinceArt){window.PrinceArt.background(c,'forest',kind==='foxomen'?2:0,80+q*130,t,W,H,{});}else if(desert&&outside&&window.PrinceArt){window.PrinceArt.background(c,'desert',kind==='moonomen'?2:0,60+q*95,t,W,H,{});}else if(outside){let sx=355,sy=68;glow(sx,sy,100,dark?'#d4bcff85':'#ffe1a99b');ellipse(sx,sy,28,28,dark?'#f5e5ee':'#fff0c8');if(dark){for(let j=0;j<39;j++){let x=(j*127+11)%W,y=(j*53+19)%164;c.globalAlpha=.35+.6*Math.abs(Math.sin(t*.7+j));ellipse(x,y,j%8===0?1.5:.65,j%8===0?1.5:.65,'#fff2dc');}c.globalAlpha=1;}

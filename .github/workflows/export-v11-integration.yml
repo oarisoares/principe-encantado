@@ -1,7 +1,7 @@
 name: Export V1.1 integration candidate
 on:
   push:
-    branches: ['codex/v1.1-raposa-gelado']
+    branches: ['codex/v1.1-raposa-gelado','codex/v1.1-late-realms-art']
     paths:
       - '.github/workflows/export-v11-integration.yml'
       - 'index.html'
@@ -14,6 +14,7 @@ on:
       - 'sw.js'
       - 'hall-v110.js'
       - 'cinema-v07.js'
+      - 'cinema-celestial-plates-v110.js'
       - 'assets/v1.1/cinema/**'
       - 'tools/test-chronicle-voice-contract.cjs'
       - 'hall-v110.css'

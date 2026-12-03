@@ -43,6 +43,15 @@ for(const [biome,boss] of [['celestial','guardiao-celestial'],['shadow','guardia
 }
 copy(base+'rewards/effects/collect/atlas.webp');
 copy(base+'cinema/narration-pt-br.mp3');
+const celestialPlates=base+'cinema/celestial/';
+const iv=read(celestialPlates+'scenes.json');
+assert.equal(iv.plates.length,4);
+copy(celestialPlates+'scenes.json');
+for(const {file,sha256} of iv.plates){
+ const rel=celestialPlates+file;
+ assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex'),sha256);
+ copy(rel);
+}
 for(const icon of ['back','settings'])copy(base+'ui/icons/'+icon+'.svg');
 const release=read(base+'release-sprites.json');
 assert.equal(release.sets.length,20);
