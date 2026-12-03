@@ -13,6 +13,8 @@ const roles=Object.freeze(Object.fromEntries(Object.entries(realmSpecs).flatMap(
   ...[['guarda','patrol'],['arqueiro','archer'],['mago','contact-mage']].map(([kind,style])=>[actorKey(biome,kind),['enemies/'+biome+'/'+kind,style]]),
   [actorKey(biome,'guardian'),['bosses/'+spec.bossFile,spec.bossKind==='mago'?'caster':'guardian']]
 ])));
+// Refresh only the five atlases whose decorative backing was removed.
+const refreshedAtlases=new Set(['guardian','desert:guardian','desert:guarda','desert:arqueiro','desert:mago']);
 const entries=new Map(), painted=Object.create(null);
 const normalize=(name)=>typeof name==='string'?name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim():'';
 function role(tower,e){
@@ -29,7 +31,9 @@ function load(key){
   entries.set(key,entry);
   im.onload=()=>{entry.state=im.naturalWidth===512&&im.naturalHeight===256?'ready':'fallback';};
   im.onerror=()=>{entry.state='fallback';};
-  im.src=new URL(roles[key][0]+'/atlas.webp',root).href;
+  const asset=new URL(roles[key][0]+'/atlas.webp',root);
+  if(refreshedAtlases.has(key))asset.searchParams.set('v','clear-backing-1');
+  im.src=asset.href;
   return entry;
 }
 const phase=(t,id,hz,count)=>((Math.floor(Math.max(0,t)*hz)+(Number.isFinite(id)?Math.trunc(id):0))%count+count)%count;

@@ -77,7 +77,7 @@ function platform(ctx,tower,q,y){
  if(!q||!tileIndex.has(q.type)||!Number.isFinite(y)||!(q.w>0))return false;
  const entry=scene(tower);if(!entry)return false;
  if(q.broken>0)return true;
- // Keep the first drawn row at the collider top. Tiling only the base avoids stretching art over the whole floor.
+ // Register the atlas at the collider top without drawing over transparent decorative edges.
  const x=Math.round(q.x),py=Math.round(y);
  const height=q.type==='wood'?24:q.type==='moving'?25:30;
  const sx=tileIndex.get(q.type)*192;
@@ -88,8 +88,6 @@ function platform(ctx,tower,q,y){
   const cutWidth=q.ground?Math.max(1,Math.round(width*2)):192;
   ctx.drawImage(entry.images.tiles,sx,0,cutWidth,64,x+off,py,width,height);
  }
- ctx.fillStyle=q.type==='moss'?'#d1e6a39c':'#f2dca08c';
- ctx.fillRect(x+1,py,Math.max(0,q.w-2),1);
  if(q.type==='wood'&&q.crack>0){
   const cx=x+q.w*.52;
   ctx.strokeStyle='#301c2a';ctx.lineWidth=2;
