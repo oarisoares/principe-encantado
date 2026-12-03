@@ -33,6 +33,7 @@ function load(key){
   im.onerror=()=>{entry.state='fallback';};
   const asset=new URL(roles[key][0]+'/atlas.webp',root);
   if(refreshedAtlases.has(key))asset.searchParams.set('v','clear-backing-1');
+  else if(key.startsWith('forest:'))asset.searchParams.set('v','clear-shards-1');
   im.src=asset.href;
   return entry;
 }
