@@ -1,0 +1,22 @@
+name: QA da crônica piloto
+on:
+  push:
+    branches: [codex/qa-v1.1-cronica-piloto]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          node tools/test-chronicle-availability-v110.cjs
+          node tools/test-chronicle-cast-v110.cjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - run: node tools/test-chronicle-browser-v110.cjs
