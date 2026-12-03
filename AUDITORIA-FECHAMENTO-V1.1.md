@@ -44,6 +44,8 @@ Ponto de partida: [main f7235ea](https://github.com/oarisoares/principe-encantad
 
 - **Primeiro piloto editorial:** render separado de 11,2 s em 4:3, com atlas do traje exato, dois enquadramentos, movimento próprio e legendas. Validado por decodificação e revisão de quadros. Sem faixa de voz aprovada e sem registro no jogo. O material de revisão não está no repositório e a régua oficial não muda.
 
+- **Encenação em jogo (candidata):** dois planos no mesmo eixo, fundo existente e traje exato precedem a reprodução; não há quadro neutro intermediário. A ausência de cenário e o salto voluntário retornam sem marcar a crônica como assistida. Teste de navegação com diálogos neutros; legenda editorial, voz aprovada e registro de produção ficam fora da candidata.
+
 ## Roteiro de aceite
 
 1. Em cada telefone, anotar aparelho, versão de SO/navegador e commit informado. Usar um perfil/teste independente, instalar pela opção nativa e reabrir pelo ícone. Não redefinir nem importar sobre um save que tenha valor.

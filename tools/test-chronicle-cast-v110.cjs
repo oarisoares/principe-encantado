@@ -61,7 +61,7 @@ async function test(name,fn){await fn();caseNames.push(name);}
   }
   assert.equal(new Set(H.paths).size,20);
   assert.equal(H.fetches,1);assert.equal(H.scenery.length,0);assert.equal(H.audio.length,0);
-  assert.equal(H.done.length,20);assert(H.done.every(v=>v===undefined));
+  assert.equal(H.done.length,20);assert(H.done.every(v=>v?.status==='skipped'));
  });
  await test('Traje ausente, marcador ausente ou divergente e ID inválido não desenham outro personagem',async()=>{
   const H=harness();
